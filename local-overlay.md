@@ -67,3 +67,10 @@ Everything else is a merge ask. Releases and requires.cli bumps are always Garth
 - Truncated notifications: an agent's final message arrives cut at about 4,000 characters.
   Read the rest with `paseo_get_agent_activity` (limit 1).
 - Orchestrator state files now live here: `handoff.md` and `reports/` (both gitignored).
+
+## Added 2026-11-28 (Grenda)
+
+- Grenda now has `~/.paseo-remote.env` (chmod 600) for the MacBook daemon, so Paseo
+  messages work in both directions. Same rules as the MacBook copy: source it in a
+  subshell, never print it, never pass it to workers. The inbox/ directory is now only for
+  long documents.
