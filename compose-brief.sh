@@ -35,7 +35,7 @@ Gate: tools/pr-gate/pr-gate.sh after your last commit and after every merge of o
 
 $(cat "$task")
 
-Report: write the FULL report to ${report}, (gitignored: this repo is public; never commit reports).
+Report: write the FULL report to ${report} (gitignored: this repo is public; never commit reports).
 Final message ORDER: Questions for Garth (or 'none'), then PR URL, result, gate summary, top risks, report path.
 EOF
 elif [ "$role" = reviewer ]; then
@@ -49,7 +49,7 @@ Run tools/pr-gate/pr-gate.sh on the PR head and compare its table with the one i
 
 $(cat "$task")
 
-Report: write the FULL review to ${report}, (gitignored: this repo is public; never commit reports).
+Report: write the FULL review to ${report} (gitignored: this repo is public; never commit reports).
 Final message ORDER: first line VERDICT: APPROVE | CHANGES | BLOCK; then severity-ranked findings, each tagged with a category from ~/orch-kit/retro.md; then Questions for Garth (or 'none'); then report path.
 EOF
 else
