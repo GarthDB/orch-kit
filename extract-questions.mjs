@@ -48,12 +48,32 @@ if (!Array.isArray(items)) {
   process.exit(1);
 }
 
+// Accept the shapes workers actually produce:
+//   q | question | title
+//   options: ["a: text", ...] | [{key?, label, prompt?}, ...] | {a: "text", ...}
+function normalizeOptions(raw) {
+  if (Array.isArray(raw)) {
+    return raw.map((o, i) => {
+      if (typeof o === "string") return o;
+      if (o && typeof o === "object") {
+        const k = o.key ?? o.id ?? String.fromCharCode(97 + i);
+        const label = o.label ?? o.text ?? o.title ?? "";
+        return label.match(/^\s*\w+\s*:/) ? label : `${k}: ${label}`;
+      }
+      return String(o);
+    });
+  }
+  if (raw && typeof raw === "object") return Object.entries(raw).map(([k, v]) => `${k}: ${v}`);
+  return [];
+}
+
 const problems = [];
 const source = [pr && `PR #${pr}`, agent && `agent ${agent}`].filter(Boolean).join(", ");
 const asks = items.map((it, n) => {
   const where = `question ${n + 1}`;
-  if (!it || typeof it.q !== "string" || !it.q.trim()) problems.push(`${where}: missing q`);
-  const options = Array.isArray(it?.options) ? it.options.map(String) : [];
+  const q = it?.q ?? it?.question ?? it?.title;
+  if (typeof q !== "string" || !q.trim()) problems.push(`${where}: missing q`);
+  const options = normalizeOptions(it?.options);
   if (options.length < 2 || options.length > 4) problems.push(`${where}: needs 2 to 4 options, has ${options.length}`);
   const key = (o) => o.split(":")[0].trim();
   const keys = options.map(key);
@@ -63,7 +83,7 @@ const asks = items.map((it, n) => {
   const blocksList = Array.isArray(it?.blocks) ? it.blocks.filter((b) => b && b !== "none") : [];
 
   const body = [
-    it?.q,
+    q,
     "",
     ...options.map((o) => `- ${o}${key(o) === String(it?.recommend) ? "  (recommended)" : ""}`),
     "",
@@ -76,7 +96,7 @@ const asks = items.map((it, n) => {
   // source-conflict items become one flat gap-bead proposal; the orchestrator files the bead.
   const askKind = kind === "decision" && options.length >= 2 ? "decision" : "followup";
   return {
-    title: `[${priority}] ${String(it?.q ?? "").slice(0, 90)}`,
+    title: `[${priority}] ${String(q ?? "").slice(0, 90)}`,
     kind: askKind,
     question_kind: kind,
     body,
@@ -85,8 +105,10 @@ const asks = items.map((it, n) => {
     blocks: blocksList,
     actions:
       askKind === "decision"
-        ? options.map((o) => ({ type: "resolve", label: o, recommended: key(o) === String(it?.recommend) }))
-        : [{ type: "send", label: "Reply", prompt: `Answer to: ${it?.q}` }],
+        ? options
+            .map((o) => ({ type: "resolve", label: o, recommended: key(o) === String(it?.recommend) }))
+            .sort((x, y) => Number(y.recommended) - Number(x.recommended))
+        : [{ type: "send", label: "Reply", prompt: `Answer to: ${q}` }],
   };
 });
 

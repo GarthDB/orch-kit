@@ -36,6 +36,32 @@ longer prompt.
   agent one line asking it to fix the block). File each payload with ask_create and record
   the answer in the bead notes in the same turn.
 
+### Questions block schema (copy this example)
+
+Workers emit it FIRST in the final message (reviewers: right after `VERDICT:`). `[]` when
+there are no questions. compose-brief.sh already puts this in every prompt.
+
+    ```json questions
+    [
+      {
+        "q": "Should a nested item reset flags its entry leaves unset?",
+        "options": ["a: keep, entries write explicit false", "b: engine fix in sdk/"],
+        "recommend": "b",
+        "blocks": ["p6ga.60"],
+        "if_unanswered": "a",
+        "evidence": "tree-view golden nested-single, PR 2242",
+        "kind": "decision"
+      }
+    ]
+    ```
+
+- `options`: 2 to 4 strings, each `"<key>: <text>"`. The parser also accepts
+  `[{key?, label}]` objects and a `{"a": "text"}` map, and `question` or `title` in place of `q`.
+- `recommend` and `if_unanswered` are option keys. `kind` is `decision`, `followup` or
+  `source-conflict`. A source-conflict becomes a followup ask, and you file the gap bead.
+- Output: actions come with the recommended option first. A decision with fewer than 2
+  options becomes a followup with one send action.
+
 ## After each PR closes (merged, or abandoned)
 
 The nightly `orch-retro-sweep` schedule (`retro-sweep.md`) does steps 1, 2 and 4 below.

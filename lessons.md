@@ -6,6 +6,13 @@ PR number. Keep each rule under 40 words.
 
 Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines).
 
+## In review (PR #2248, needs Garth's review of the rule text)
+
+PR #2248 (pr-gate) also adds L-1, L-5, L-6, L-7, L-9 and L-10 to orchestrated-work.md.
+Do NOT also file promotion asks for them. Do NOT auto-merge #2248 under A707: it changes
+the standing rules, so Garth's merge click is the promotion approval. When it merges, move
+these six to `## Promoted`.
+
 ## Candidates
 
 ### L-1 Gate = pr-gate, not hand-picked commands
@@ -49,7 +56,7 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
   false positive"; #2241 "add one line … explaining the baseline raise".
 - Proposed rule (Author: changesets and PR): "Every change to a `*-baseline.json` gets one
   line in the PR body: which rule, old and new count, and why it is not a real error."
-- Ready to promote.
+- In PR #2248 (awaiting Garth).
 
 ### L-6 Copy the precedent exactly
 - Count: 3 (661d, 64ee, #2242). Category: precedent-not-copied.
@@ -57,7 +64,7 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
   container`" that the records do not carry.
 - Proposed rule: "When the task names a precedent PR or component, diff your recipe
   against it before you report and explain every structural difference."
-- Ready to promote.
+- In PR #2248 (awaiting Garth).
 
 ### L-7 No dead or duplicate bindings
 - Count: 2 (64ee, 661d). Category: dead-binding.
@@ -65,7 +72,7 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
   … duplicate the per-entry flags".
 - Proposed rule: "A binding or option whose mutation check survives is dead or duplicate:
   remove it, or explain why it is an equivalent mutant."
-- Ready to promote.
+- In PR #2248 (awaiting Garth).
 
 ### L-8 Re-run after the final merge of main
 - Count: 3 (#2242, 64ee, 1b59). Category: gate-skipped-after-merge.
@@ -77,13 +84,13 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Count: orchestrator-reported (notifications cut at ~4,000 chars). Category: env-friction.
 - Proposed rule (Author: report, and Reviewer): "Start the final message with `VERDICT:`
   (reviewer) and the Questions block, then the summary. Notifications are truncated."
-- Ready to promote.
+- In PR #2248 (awaiting Garth).
 
 ### L-10 Do not add anatomy parts against a reviewed decision
 - Count: 2 (#2241, #2242). Category: meaning (decision ignored).
 - Proposed rule: "Before you add or rename an anatomy part, check the component's
   anatomyReview notes. If a reviewed decision covers it, follow it or ask."
-- Ready to promote.
+- In PR #2248 (awaiting Garth).
 
 ### L-11 pr-gate prints the failing target's errors
 - Count: 1 (retro trial on #2242: the agent could not find round 1's failing step in a CI
