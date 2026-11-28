@@ -14,7 +14,7 @@ from the new origin/main and regenerates fixtures, with no merge conflicts.
 | G1 recipe fixtures | sdk/core/tests/fixtures/recipe-snapshots.json, sdk/core/tests/recipe_snapshots.rs, sdk/core/tests/visual_goldens.rs, golden SVG/PNG dirs | Serialize recipe slices that ADD cases. Pure data edits to different components can run in parallel if they only regenerate. |
 | G2 baselines | component-status-baseline.json, recipe-lint-baseline.json, relationship-option-ties-baseline.json | Serialize. Each baseline change needs a one-line reason in the changeset or PR body. |
 | G3 shared relationships | relationships/body.json, relationships/title.json, intents.json, facets.json | Serialize: typography and any slice that re-scopes shared records. |
-| G4 engine | sdk/core/src/** (behavior.rs, the recipe engine, lib.rs rule list) | One engine slice at a time. A data slice that needs an engine change depends on that slice. |
+| G4 engine | sdk/core/src/** (behavior.rs, visual.rs, the recipe engine, lib.rs rule list) | One slice per source FILE at a time (two slices editing different files may run together). A data slice that needs an engine change depends on that slice. |
 | G5 CLI version | sdk/cli/Cargo.toml, sdk/Cargo.lock | At most one bumping PR in flight. The second CLI-visible PR depends on the first, or does not bump. |
 | G6 release | requires.cli in dataset.json, Version Packages PR | Garth only. Never parallel with G5. |
 

@@ -15,6 +15,24 @@ Do these in order at the start of every session, before spawning anyone.
 5. `bd ready`, then check every pair of tasks you plan to run in parallel against
    `conflicts.md` before you spawn.
 
+## Fill to capacity (standing rule, 2026-11-28)
+
+Keep every author slot busy: up to 6 authors on Grenda and 3 on the MacBook (see
+local-overlay.md). Whenever an agent finishes, or you wake for any reason, count the running
+authors per host and start the next ready beads until each host is full. Do not wait for a
+previous review, merge or ask to land before starting unrelated work.
+
+- Pick from `bd ready` by priority (P1 epics first), skipping beads whose files overlap an
+  open PR or a running author (conflicts.md groups, plus the files the task names).
+- Engine work is serial PER SOURCE FILE, not globally: two sdk/core slices may run at once if
+  they edit different files (for example visual.rs and behavior.rs).
+- Placement: Figma or data and recipe work on the MacBook (HOST=local), engine and heavy Rust
+  on Grenda (HOST=grenda).
+- A slice blocked on a decision parks (WIP branch, bead note, dependency edge) and frees its
+  slot; it does not hold the slot while waiting.
+- If you cannot brief fast enough, that is the bottleneck: brief several task files at once
+  (tasks/<slug>.md) and start them together.
+
 ## Composing prompts
 
 Use `~/orch-kit/compose-brief.sh` (see its header). The prompt carries only the task
