@@ -28,13 +28,14 @@ longer prompt.
 3. When a candidate reaches 2 PRs of evidence, file one ask: "Promote lesson L-N into
    orchestrated-work.md?" with the exact proposed text. On approval, a quick-fix author
    opens the PR to the rule file.
-4. Commit and push `~/orch-kit` (reports, metrics, lessons).
+4. Commit and push `~/orch-kit` (metrics, lessons, conflicts; never reports).
 
 ## Reports
 
-Tell authors and reviewers to write reports to `~/orch-kit/reports/<pr>-<role>-r<round>.md`
-and to `git -C ~/orch-kit add`, commit and push them. Grenda can then read reviewer
-reports, which it could not do with the temp orch dir.
+Authors and reviewers write reports to `~/orch-kit/reports/<pr>-<role>-r<round>.md`.
+That directory is gitignored because this repo is PUBLIC: reports can contain Figma
+comparisons and unreleased design data. Never commit them. To give a Grenda author a
+reviewer's findings, paste them into the round message (as today) or use a private channel.
 
 Put `VERDICT:` and `Questions for Garth` at the TOP of every report and every final
 message. Notifications are cut at about 4,000 characters, and the end gets lost.

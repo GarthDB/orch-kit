@@ -31,7 +31,7 @@ Reports: ~/orch-kit/reports/<pr>-*.md
 4. If a shared-file conflict cost time and the file is not in ~/orch-kit/conflicts.md,
    propose a row (under "## Proposed rows" at the end of that file).
 5. Append the PR's row to ~/orch-kit/metrics.csv if it is missing.
-6. Commit in ~/orch-kit with message "retro: PR #<n>" and push.
+6. Commit lessons.md, conflicts.md and metrics.csv in ~/orch-kit with message "retro: PR #<n>" and push. Never commit reports/ (this repo is public).
 
 Final message, in this order: (a) candidates that reached Count >= 2 with their exact
 proposed rule text, (b) ignored rules, (c) new candidates, (d) metrics row. At most 25 lines.

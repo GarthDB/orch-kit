@@ -1,6 +1,6 @@
 # orch-kit
 
-Private, versioned state for the spectrum-design-data orchestrator. It replaces
+Public, versioned process files for the spectrum-design-data orchestrator. It replaces
 `/private/var/folders/.../T/opencode/orch` (an OS temp dir that can be wiped and
 that Grenda cannot read). Clone it on both Macs at `~/orch-kit`.
 
@@ -23,7 +23,7 @@ This repo holds what is specific to Garth's setup:
 | `retro.md` | Prompt for the retro agent that runs after each PR closes. |
 | `lessons.md` | Candidate and promoted lessons, with evidence counts. |
 | `metrics.csv` | One row per PR: rounds, first-pass CI, finding categories. |
-| `reports/` | Author and reviewer reports (committed and pushed, so both hosts can read them). |
+| `reports/` | Author and reviewer reports. Gitignored: this repo is public. |
 | `handoff.md` | Session handoff (moved from the temp orch dir). |
 
 ## The loop as a graph
