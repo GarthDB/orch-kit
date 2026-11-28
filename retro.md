@@ -15,7 +15,7 @@ Reports: ~/orch-kit/reports/<pr>-*.md (reviewer reports may be named review-<pr>
    Agent timelines (paseo logs / get_agent_activity) are a fallback only: closed opencode
    agents often fail with "Cannot connect the Paseo tool bridge". If a round has neither a
    file nor a readable timeline, say so and add `timeline-unread` to the metrics notes.
-   Also read and the failed CI logs
+   Also read the failed CI logs
    (`gh run view <id> -R adobe/spectrum-design-data --log-failed`, not `gh api .../logs`, which refuses escape sequences) for every red run on the PR. A failure may sit in a job other than the one named in the check. If the log has no error line, say so and use the author's account as the only evidence.
 2. List each finding that cost a round or a red CI run. For each one give:
    - category, from this list (add a new one only if none fits):
