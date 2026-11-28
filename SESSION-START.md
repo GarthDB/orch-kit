@@ -45,6 +45,11 @@ It uses your `PASEO_AGENT_ID`, so the asks are yours and the answers come back t
 
 ## When an author or reviewer finishes
 
+- Save its full final message (from `paseo_get_agent_activity`, limit 1, or the notification
+  plus the rest) to `~/orch-kit/reports/<pr>-<role>-r<N>.md`, and each round message you
+  send to `<pr>-orchestrator-r<N>-message.md`. The retro reads these files first: closed
+  opencode agents' timelines often cannot be read later (first sweep, 2026-11-28).
+
 - File its questions in one step: put its final message (from `paseo_get_agent_activity`,
   limit 1) in a file, then
   `node ~/orch-kit/extract-questions.mjs --pr <n> --agent <id> < msg.txt | node ~/orch-kit/asks-cli.mjs create-many`.
