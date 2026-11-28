@@ -45,7 +45,7 @@ report="~/orch-kit/reports/${pr:-$slug}-${role}-${round}.md"
 # Grenda cannot reach it, so they put the FULL report in the final message instead.
 if [ "$role" = reviewer ]; then HOST=${HOST:-local}; else HOST=${HOST:-grenda}; fi
 case "$HOST" in
-  grenda) env_line="Env (Grenda): export PATH=\$HOME/.cargo/bin:\$PATH; export CARGO_TARGET_DIR=/Volumes/FERRIS-DATA/targets/${slug}. FIGMA_TOKEN is NOT available: list Figma checks as 'not verified'." ;;
+  grenda) env_line="Env (Grenda): export PATH=\$HOME/.cargo/bin:\$PATH; export CARGO_TARGET_DIR=/Volumes/FERRIS-DATA/targets/${slug} RUSTC_WRAPPER=sccache SCCACHE_DIR=/Volumes/FERRIS-DATA/sccache SCCACHE_CACHE_SIZE=60G (shared compile cache on the build disk: a cold build reuses compiled crates). FIGMA_TOKEN is NOT available: list Figma checks as 'not verified'." ;;
   local)  env_line="Env (MacBook): export PATH=\$HOME/.cargo/bin:/opt/homebrew/bin:\$PATH; export CARGO_TARGET_DIR=\$HOME/sdd-targets/${slug} RUSTC_WRAPPER=sccache (shared compile cache: a cold build reuses compiled crates). This is Garth's personal disk: pr-gate stops below 15 GB free; the orchestrator deletes \$HOME/sdd-targets/${slug} when the PR merges. FIGMA_TOKEN: read it from /Users/garthdb/repos/spectrum-design-data/.env (never print it) and compare against Figma yourself; differences are gap proposals, not data edits." ;;
   *) echo "HOST must be grenda or local" >&2; exit 2 ;;
 esac
