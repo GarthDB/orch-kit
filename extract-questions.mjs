@@ -9,10 +9,10 @@
 // to stdout; problems go to stderr. Exit codes: 0 ok (array may be empty),
 // 1 block missing or invalid, 2 usage.
 //
-// Each ask follows the orchestrator's rules: one per question, recommended default,
-// Blocks and If unanswered in the body. A decision needs >= 2 resolve actions, or it
-// becomes a followup with a send action. Map the fields onto ask_create; the shape is
-// kept neutral because the Asks fork's schema may change.
+// Each item is a valid ask_create input for GarthDB/paseo-asks (local/stock-paseo): one
+// per question, recommended action first, Blocks / If unanswered / Evidence in the body.
+// A decision needs >= 2 resolve actions; anything else becomes a followup with a send
+// action. File them with: ... | node asks-cli.mjs create-many
 
 import { readFileSync } from "node:fs";
 
@@ -93,22 +93,25 @@ const asks = items.map((it, n) => {
     source && `Source: ${source}`,
   ].filter((l) => l !== undefined && l !== "").join("\n");
 
-  // source-conflict items become one flat gap-bead proposal; the orchestrator files the bead.
+  // Output matches the Asks plugin's ask_create input exactly, so it can go straight to
+  // `asks-cli.mjs create-many`. A resolve click reports back "<id> (<title>) resolved: <label>",
+  // so each label carries the option key; the full option text is in the body.
   const askKind = kind === "decision" && options.length >= 2 ? "decision" : "followup";
+  const label = (o) => (o.length <= 60 ? o : o.slice(0, 57) + "...");
   return {
-    title: `[${priority}] ${String(q ?? "").slice(0, 90)}`,
     kind: askKind,
-    question_kind: kind,
-    body,
-    recommend: it?.recommend ?? null,
-    if_unanswered: it?.if_unanswered ?? null,
-    blocks: blocksList,
+    title: `[${priority}] ${String(q ?? "").trim()}`.slice(0, 200),
+    body: kind === "source-conflict" ? `${body}\n\nSource conflict: the orchestrator files one gap bead.` : body,
+    priority: Number(priority.replace(/\D/g, "")) || 2,
+    ...(blocksList.length ? { blocks: blocksList.map((b) => String(b).slice(0, 100)).slice(0, 20) } : {}),
     actions:
       askKind === "decision"
         ? options
-            .map((o) => ({ type: "resolve", label: o, recommended: key(o) === String(it?.recommend) }))
+            .map((o) => ({ label: label(o), kind: "resolve", recommended: key(o) === String(it?.recommend) }))
             .sort((x, y) => Number(y.recommended) - Number(x.recommended))
-        : [{ type: "send", label: "Reply", prompt: `Answer to: ${q}` }],
+        : kind === "source-conflict"
+          ? [{ label: "File the gap bead", kind: "send", prompt: `File one source-conflict gap bead for: ${String(q ?? "").trim()}` }]
+          : [], // the human answers with Reply (free text), which reaches the owner as an [asks] message
   };
 });
 
