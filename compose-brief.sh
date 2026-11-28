@@ -24,6 +24,14 @@ esac
 
 round=r1
 report="~/orch-kit/reports/${pr:-$slug}-${role}-${round}.md"
+# Grenda has no ~/orch-kit: authors there (the default) report in the final message.
+# Set HOST=local for an author on the MacBook, which can write the report file.
+HOST=${HOST:-grenda}
+if [ "$role" = author ] && [ "$HOST" = grenda ]; then
+  report_line="This host has no ~/orch-kit: there is NO report file. Put the FULL report in the final message."
+else
+  report_line="Report: write the FULL $( [ "$role" = reviewer ] && echo review || echo report ) to ${report} (gitignored: this repo is public; never commit reports)."
+fi
 
 if [ "$role" = author ]; then
 cat <<EOF
@@ -35,8 +43,8 @@ Gate: tools/pr-gate/pr-gate.sh after your last commit and after every merge of o
 
 $(cat "$task")
 
-Report: write the FULL report to ${report} (gitignored: this repo is public; never commit reports).
-Final message ORDER: Questions for Garth (or 'none'), then PR URL, result, gate summary, top risks, report path.
+${report_line}
+Final message ORDER: Questions for Garth (or 'none'), then PR URL, result, gate summary, top risks.
 EOF
 elif [ "$role" = reviewer ]; then
   [ -n "$pr" ] || { echo "reviewer needs a PR number" >&2; exit 2; }
@@ -49,7 +57,7 @@ Run tools/pr-gate/pr-gate.sh on the PR head and compare its table with the one i
 
 $(cat "$task")
 
-Report: write the FULL review to ${report} (gitignored: this repo is public; never commit reports).
+${report_line}
 Final message ORDER: first line VERDICT: APPROVE | CHANGES | BLOCK; then severity-ranked findings, each tagged with a category from ~/orch-kit/retro.md; then Questions for Garth (or 'none'); then report path.
 EOF
 else

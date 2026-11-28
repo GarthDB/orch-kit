@@ -44,3 +44,26 @@ Everything else is a merge ask. Releases and requires.cli bumps are always Garth
   new or changed rule is registered in default_rules() and disabling it fails a test.
   wasm-visual budget: report the size delta, never raise it."
 - quick-fix: "Quick fix: no sdk/ change, no render matrix. Run pr-gate and report."
+
+## Added 2026-11-28 (session 10)
+
+- The shared MacBook checkout is a stale branch. `.ai/rules/orchestrated-work.md` and
+  `.ai/prompts/*` exist on origin/main (PR 2205) but not in that checkout: read them with
+  `git show origin/main:<path>`. Session 10 wrongly reported them missing for this reason.
+- Local `paseo_*` MCP tools need FULL agent ids (short ids fail). Paseo agent titles: at
+  most 60 characters.
+- Authors on Grenda have no ~/orch-kit: their report is the final message
+  (`compose-brief.sh` does this by default; `HOST=local` for a MacBook author). Reviewers
+  run on the MacBook and write `~/orch-kit/reports/<pr>-reviewer-rN.md`.
+- Archive on merge. MacBook: `paseo_archive_workspace <wks>` (removes the worktree and
+  archives its agents). Grenda: `(set -a; . ~/.paseo-remote.env; set +a; paseo --host
+  "$PASEO_REMOTE_PAIR_URL" workspace archive <wks>; ... agent archive <id>)`. Never print
+  the pair URL.
+- The asks MCP tools (`asks_*`) have vanished from an orchestrator session twice
+  (session 9; session 10 for a while). `paseo plugin reload paseo-asks` reports "running"
+  but did not restore them in the live session; the tools came back later. At session start
+  call `asks_ask_list`; if it fails, say so and keep notes in beads until it works, or hand
+  off.
+- Truncated notifications: an agent's final message arrives cut at about 4,000 characters.
+  Read the rest with `paseo_get_agent_activity` (limit 1).
+- Orchestrator state files now live here: `handoff.md` and `reports/` (both gitignored).
