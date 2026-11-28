@@ -1,7 +1,9 @@
 # Nightly retro sweep (Paseo schedule)
 
 This replaces "remember to spawn retro after each PR". A schedule starts a fresh agent
-every night. That agent runs `retro.md` for every orchestrated PR that merged or closed in
+every night. Schedule id on the MacBook: 87572da5. After editing the prompt below, push the
+change to the schedule with `paseo schedule update 87572da5 --prompt "$(...)"` (same
+extraction as the create command); the schedule keeps its own copy of the prompt. That agent runs `retro.md` for every orchestrated PR that merged or closed in
 the last 26 hours and has no row in `metrics.csv` yet. It messages the orchestrator ONLY
 if a candidate reached Count >= 2 or a rule was ignored. Otherwise it stays silent: no
 turn is spent in the orchestrator's context.
@@ -27,16 +29,15 @@ asks_* use.
 
 ```text
 HARD RULES: never call asks_*, never run gh pr merge, never git stash, never edit any spectrum-design-data worktree. You write only inside ~/orch-kit.
-You are the nightly RETRO SWEEP.
+You are the nightly RETRO SWEEP. Do ALL the work yourself, in this one turn. NEVER start another agent and never end your turn while work is pending: Paseo archives this run's workspace when your turn ends, which kills any agent you started (first run, 2026-11-28, lost its whole retro that way).
 
-1. cd ~/orch-kit && git pull --ff-only.
-2. List orchestrated PRs that merged or closed in the last 26 hours:
-   gh pr list -R adobe/spectrum-design-data --state merged --search "merged:>=$(date -v-26H +%Y-%m-%dT%H:%M)" --json number,title,mergedAt
-   gh pr list -R adobe/spectrum-design-data --state closed --search "closed:>=$(date -v-26H +%Y-%m-%dT%H:%M) -is:merged" --json number,title
-   Keep only PRs that have agents: paseo ls -g -a --label orch.pr=<n> -q (the MacBook) and the same with --host "$PASEO_REMOTE_PAIR_URL" after sourcing ~/.paseo-remote.env in a subshell (Grenda; never print the URL). PRs created before orch.* labels existed: match agent titles from paseo ls -g -a --json against the PR title.
-3. Skip PRs that already have a row in metrics.csv.
-4. For each remaining PR, follow ~/orch-kit/retro.md exactly. The agent ids come from step 2.
-5. Commit lessons.md, conflicts.md and metrics.csv with "retro sweep: PR #a, #b" and push. Never commit reports/.
-6. Find the current orchestrator: the newest agent from `paseo ls -g --label orch.role=orchestrator --json`; if there is none, the newest agent whose name starts with "Orchestrator session" in `paseo ls -g --json`. Sessions change, so never hard-code an id. Message it (paseo send <id> --no-wait) ONLY if a candidate reached Count >= 2, a rule was ignored, or a step failed. One message, at most 15 lines: candidates with their proposed rule text, ignored rules, failures. If nothing qualifies, send nothing.
-Final message: PRs processed, rows added, candidates changed, whether you messaged the orchestrator.
+1. cd ~/orch-kit && git status --short. If lessons.md, conflicts.md or metrics.csv have uncommitted edits, they are a killed run's leftovers: git checkout -- those files. Then git pull --ff-only.
+2. List PRs that merged or closed in the last 26 hours (filter on mergedAt/closedAt yourself; the gh search date filter is loose):
+   gh pr list -R adobe/spectrum-design-data --state merged --limit 50 --json number,title,mergedAt
+   gh pr list -R adobe/spectrum-design-data --state closed --limit 50 --json number,title,closedAt,mergedAt
+   Keep only PRs that had orchestrator agents: paseo ls -g -a --label orch.pr=<n> -q (this MacBook) and the same against Grenda with --host "$PASEO_REMOTE_PAIR_URL" after sourcing ~/.paseo-remote.env in a subshell (never print the URL). PRs from before orch.* labels existed: match agent names from paseo ls -g -a --json (both hosts) against the PR title.
+3. Skip PRs that already have a row in metrics.csv. Take at most 4 of the rest, OLDEST first. Leave the others for the next nights and list them in your final message.
+4. For each of those PRs, one at a time: follow ~/orch-kit/retro.md steps 1-5, then commit lessons.md, conflicts.md and metrics.csv with "retro sweep: PR #<n>" and push. Commit after each PR, so a cut-off run keeps what it finished. Never commit reports/.
+5. Find the current orchestrator: the newest agent from paseo ls -g --label orch.role=orchestrator --json; if there is none, the newest agent named "Orchestrator session N". Never hard-code an id. Message it (paseo send <id> --no-wait) ONLY if a candidate reached Count >= 2, a rule was ignored, or a step failed. One message, at most 15 lines. If nothing qualifies, send nothing.
+Final message: PRs processed (with their metrics rows), PRs left for later, candidates changed, whether you messaged the orchestrator.
 ```
