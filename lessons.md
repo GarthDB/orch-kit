@@ -36,13 +36,6 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Proposed change (tooling, not a rule): pr-gate's summary prints, for each failed target,
   its `error` lines (up to 20) under the table, and `--log-failed`-style hints for CI.
 
-### L-12 Point `$ref` at the token of the record's own scale or state
-- Count: 2 (#2217, #2222). Category: meaning-wrong-render.
-- Evidence: #2217 review H1: records `$ref` a stack-item relationship-record uuid, "inert in
-  the real engine ... opaque emphasised blue"; #2222 M1: scale records `$ref` the concept id,
-  "spec sheet then shows the DESKTOP value on mobile rows". Source: reviewer reports only.
-- Proposed rule (Author: render changes): "Point each record's `$ref` at the token uuid of its own scale or state, not a concept or relationship-record id. Render without `--path` and open the goldens."
-
 ### L-13 No-key / no-emit test vectors must assert every step
 - Count: 1 (#2223). Category: vacuous-test.
 - Evidence: "`emit` is per step ... only `PageDown` is checked" (review-2223 M1).
@@ -73,5 +66,9 @@ under Ignored rules.
 - L-8 Re-run after the final merge of main: PR #2248, merged 2026-11-28 (f341108a9).
 - L-9 Report order: verdict and questions first: PR #2248, merged 2026-11-28 (f341108a9).
 - L-10 Do not add anatomy parts against a reviewed decision: PR #2248, merged 2026-11-28 (f341108a9).
+<<<<<<< HEAD
   Later evidence (before the rule existed, so not an ignore): #2218 B4 added a `header` part
   against reviewed anatomy (review-2218.md).
+=======
+- L-12 Point `$ref` at the token uuid of its own scale or state: PR #2254, merged 2026-11-28.
+>>>>>>> 14d016e (promote L-12 (PR 2254))
