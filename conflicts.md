@@ -11,8 +11,8 @@ from the new origin/main and regenerates fixtures, with no merge conflicts.
 
 | Group | Files | Rule |
 |---|---|---|
-| G1 recipe fixtures | sdk/core/tests/fixtures/recipe-snapshots.json, sdk/core/tests/recipe_snapshots.rs, sdk/core/tests/visual_goldens.rs, golden SVG/PNG dirs | Serialize recipe slices that ADD cases. Pure data edits to different components can run in parallel if they only regenerate. |
-| G2 baselines | component-status-baseline.json, recipe-lint-baseline.json, relationship-option-ties-baseline.json | Serialize. Each baseline change needs a one-line reason in the changeset or PR body. |
+| G1 recipe fixtures | Snapshots and baselines are per component since #2261 and #2262: `fixtures/components/<name>/` (snapshots.json, baselines.json). Until fixture-split PR 3 merges, `sdk/core/tests/visual_goldens.rs` is still shared. | Recipe slices for DIFFERENT components run in parallel. Until PR 3 merges, serialize only slices that add golden cases to visual_goldens.rs. After PR 3, golden cases are per-component data too and G1 only covers the same component. |
+| G2 baselines | relationship-option-ties-baseline.json (still one file), plus context-selector-baseline.json until fixture-split 2b merges | Serialize only these. Per-component baselines.json files conflict only for the same component. Each baseline change still needs a one-line reason in the PR body. |
 | G3 shared relationships | relationships/body.json, relationships/title.json, intents.json, facets.json | Serialize: typography and any slice that re-scopes shared records. |
 | G4 engine | sdk/core/src/** (behavior.rs, visual.rs, the recipe engine, lib.rs rule list) | One slice per source FILE at a time (two slices editing different files may run together). A data slice that needs an engine change depends on that slice. |
 | G5 CLI version | sdk/cli/Cargo.toml, sdk/Cargo.lock | At most one bumping PR in flight. The second CLI-visible PR depends on the first, or does not bump. |
