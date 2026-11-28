@@ -2,7 +2,9 @@
 
 Do these in order at the start of every session, before spawning anyone.
 
-1. `git -C ~/orch-kit pull --ff-only`.
+1. `git -C ~/orch-kit pull --ff-only`. Label yourself so scheduled agents and the Grenda
+   session can find you: update_agent your own id with labels `{"orch.role": "orchestrator"}`
+   and a title "Orchestrator session N". Session ids change, so nothing hard-codes them.
 2. Read, from origin/main of spectrum-design-data (`git show origin/main:<path>`):
    - `.ai/rules/orchestrated-work.md`: the standing author and reviewer rules. Do NOT
      retype these into prompts. Workers read the file from their own worktree.

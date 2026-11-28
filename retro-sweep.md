@@ -37,6 +37,6 @@ You are the nightly RETRO SWEEP.
 3. Skip PRs that already have a row in metrics.csv.
 4. For each remaining PR, follow ~/orch-kit/retro.md exactly. The agent ids come from step 2.
 5. Commit lessons.md, conflicts.md and metrics.csv with "retro sweep: PR #a, #b" and push. Never commit reports/.
-6. Message the orchestrator (paseo send <orchestrator id from ~/orch-kit/local-overlay.md> --no-wait) ONLY if a candidate reached Count >= 2, a rule was ignored, or a step failed. One message, at most 15 lines: candidates with their proposed rule text, ignored rules, failures. If nothing qualifies, send nothing.
+6. Find the current orchestrator: the newest agent from `paseo ls -g --label orch.role=orchestrator --json`; if there is none, the newest agent whose name starts with "Orchestrator session" in `paseo ls -g --json`. Sessions change, so never hard-code an id. Message it (paseo send <id> --no-wait) ONLY if a candidate reached Count >= 2, a rule was ignored, or a step failed. One message, at most 15 lines: candidates with their proposed rule text, ignored rules, failures. If nothing qualifies, send nothing.
 Final message: PRs processed, rows added, candidates changed, whether you messaged the orchestrator.
 ```
