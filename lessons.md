@@ -66,9 +66,6 @@ under Ignored rules.
 - L-8 Re-run after the final merge of main: PR #2248, merged 2026-11-28 (f341108a9).
 - L-9 Report order: verdict and questions first: PR #2248, merged 2026-11-28 (f341108a9).
 - L-10 Do not add anatomy parts against a reviewed decision: PR #2248, merged 2026-11-28 (f341108a9).
-<<<<<<< HEAD
   Later evidence (before the rule existed, so not an ignore): #2218 B4 added a `header` part
   against reviewed anatomy (review-2218.md).
-=======
 - L-12 Point `$ref` at the token uuid of its own scale or state: PR #2254, merged 2026-11-28.
->>>>>>> 14d016e (promote L-12 (PR 2254))
