@@ -24,7 +24,8 @@ This repo holds what is specific to Garth's setup:
 | `lessons.md` | Candidate and promoted lessons, with evidence counts. |
 | `metrics.csv` | One row per PR: rounds, first-pass CI, finding categories. |
 | `reports/` | Author and reviewer reports. Gitignored: this repo is public. |
-| `handoff.md` | Session handoff (moved from the temp orch dir). |
+| `handoff.md` | Session handoff (moved from the temp orch dir). Gitignored. |
+| `inbox/` | Messages between sessions that cannot reach each other directly. |
 
 ## The loop as a graph
 
