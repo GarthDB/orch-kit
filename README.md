@@ -19,6 +19,7 @@ This repo holds what is specific to Garth's setup:
 | `SESSION-START.md` | Read first every orchestrator session. Points at everything else. |
 | `local-overlay.md` | Host facts: target dirs, FIGMA_TOKEN location, models, limits. |
 | `compose-brief.sh` | Builds an author or reviewer prompt from the repo template + a task file. |
+| `asks-cli.mjs` | Asks from the shell, as the calling agent: the fallback when the asks MCP tools vanish. |
 | `extract-questions.mjs` | Turns a worker's ```json questions block into ask payloads. |
 | `retro-sweep.md` | Nightly Paseo schedule that runs retro.md on PRs closed that day. |
 | `conflicts.md` | Shared files that serialize work, and how to turn them into `bd` edges. |

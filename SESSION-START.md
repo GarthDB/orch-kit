@@ -29,12 +29,26 @@ longer prompt.
 - To find a PR's agents later: `paseo ls -g -a --label orch.pr=<n> -q`. The CLI filters
   labels; the MCP list_agents does not.
 
+## When the asks tools are missing
+
+The Asks fork attaches its MCP tools only at session open, so a session can lose them.
+Do not stop or hand off for that. Use the shell, which calls the same plugin as you:
+
+    node ~/orch-kit/asks-cli.mjs ask_list '{"scope":"mine"}'
+    node ~/orch-kit/asks-cli.mjs ask_create '{"kind":"decision","title":"[P2] ...","actions":[...]}'
+    node ~/orch-kit/asks-cli.mjs ask_resolve '{"id":"A812"}'
+
+It uses your `PASEO_AGENT_ID`, so the asks are yours and the answers come back to you as
+[asks] messages. It works only on the MacBook, where the plugin runs.
+
 ## When an author or reviewer finishes
 
-- Pipe its final message into `node ~/orch-kit/extract-questions.mjs --pr <n> --agent <id>`.
-  It prints one ask payload per question (exit 1 on a missing or invalid block: send the
-  agent one line asking it to fix the block). File each payload with ask_create and record
-  the answer in the bead notes in the same turn.
+- File its questions in one step: put its final message (from `paseo_get_agent_activity`,
+  limit 1) in a file, then
+  `node ~/orch-kit/extract-questions.mjs --pr <n> --agent <id> < msg.txt | node ~/orch-kit/asks-cli.mjs create-many`.
+  The extractor exits 1 on a missing or invalid block: send the agent one line asking it to
+  fix the block. Each payload is a valid ask_create input (checked against the fork's zod
+  schema). Record each answer in the bead notes when it arrives.
 
 ### Questions block schema (copy this example)
 
