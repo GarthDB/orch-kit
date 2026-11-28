@@ -113,10 +113,16 @@ Do them by hand only if the schedule is not set up or a PR needs a same-day retr
    orchestrated-work.md?" with the exact proposed text. On approval, a quick-fix author
    opens the PR to the rule file.
 4. Commit and push `~/orch-kit` (metrics, lessons, conflicts; never reports).
-5. Delete the PR's build dir when you archive its workspace: MacBook
-   `rm -rf ~/sdd-targets/<slug>`; Grenda, over the remote,
-   `rm -rf /Volumes/FERRIS-DATA/targets/<slug>`. Use the exact path, never a glob, and skip
-   it while any agent with that slug is still running. The nightly sweep catches any you miss.
+5. Cleanup, in this order, when a PR merges or is abandoned:
+   a. Send its author (if it is not archived) exactly: "PR merged: clean up". Its brief tells it
+      to delete its own CARGO_TARGET_DIR and scratch and report the GB freed. Wait for that
+      one-line reply (one turn).
+   b. Then archive its workspace (removes the worktree and archives its agents): MacBook
+      `paseo_archive_workspace <wks>`; Grenda `paseo --host "$PASEO_REMOTE_PAIR_URL" workspace
+      archive <wks>`.
+   c. If the author was already archived, MacBook: `rm -rf ~/sdd-targets/<slug>` (exact path).
+      Grenda: leave it; the nightly Grenda build-dir sweep (`sweep-targets.sh`) deletes dirs
+      whose worktree is gone. Never depend on the Grenda Claude session for cleanup.
 
 ## Reports
 

@@ -63,6 +63,7 @@ Read .ai/rules/orchestrated-work.md (from origin/main if your branch predates it
 ${env_line}
 ${variant_line}
 Gate: tools/pr-gate/pr-gate.sh after your last commit and after every merge of origin/main; paste its summary table in the PR body.
+Cleanup: keep your build dir and worktree between rounds. When the orchestrator sends "PR merged: clean up", delete exactly your CARGO_TARGET_DIR (rm -rf on that one path, never a glob) and your own mktemp scratch, report the GB freed and df -h of that volume in one line, and end your turn. The orchestrator then archives your workspace, which removes the worktree.
 
 $(cat "$task")
 
