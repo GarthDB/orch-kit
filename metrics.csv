@@ -11,3 +11,7 @@ pr,date,slice,kind,rounds,reviewer_verdicts,ci_first_pass,findings,notes
 2242,2026-11-28,tree-view items slot + recipe,data,2,CHANGES;own-diff-check,no,gate-mismatch;meaning-wrong-render;state-precedence;pr-body-or-changeset,
 2243,2026-11-28,typography cjk records,data,1,APPROVE,yes,baseline-unjustified,
 2248,2026-11-28,pr-gate + six author rules,quick-fix,2,APPROVE;APPROVE,yes,,wording round from Grenda second read; promotes L-1 L-5 L-6 L-7 L-8 L-9 L-10
+2217,2026-11-27,list-view visual recipe,data,2,CHANGES;APPROVE,no,meaning-wrong-render;env-friction,agent timelines unavailable (paseo bridge down): rounds from reviewer reports; first CI red = Rust job (rustup/checksum log)
+2218,2026-11-27,takeover-dialog visual recipe,data,1,CHANGES,no,meaning-wrong-render;anatomy-vs-decision;env-friction,agent timelines unavailable; rounds and first-pass from review-2218.md only; Rust job red
+2222,2026-11-27,illustrated-message visual recipe,data,1,CHANGES,no,meaning-wrong-render;pr-body-or-changeset,agent timelines unavailable; Changeset Lint red (1 warning); Render compare fail = known vacuous NEUTRAL (p6ga.43.5)
+2223,2026-11-27,behavior contracts text field/area/search field,data,1,CHANGES,yes,not-worker-caused,agent timelines unavailable; Render compare fail advisory only; vacuous no-key test vectors
