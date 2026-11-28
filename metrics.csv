@@ -10,3 +10,4 @@ pr,date,slice,kind,rounds,reviewer_verdicts,ci_first_pass,findings,notes
 2241,2026-11-28,minimal typography recipes,data,3,CHANGES;CHANGES,yes,decision-id-leak;baseline-unjustified;shared-file-conflict;anatomy-vs-decision,round 3 caused by #2243 landing first
 2242,2026-11-28,tree-view items slot + recipe,data,2,CHANGES;own-diff-check,no,gate-mismatch;meaning-wrong-render;state-precedence;pr-body-or-changeset,
 2243,2026-11-28,typography cjk records,data,1,APPROVE,yes,baseline-unjustified,
+2248,2026-11-28,pr-gate + six author rules,quick-fix,2,APPROVE;APPROVE,yes,,wording round from Grenda second read; promotes L-1 L-5 L-6 L-7 L-8 L-9 L-10
