@@ -25,7 +25,16 @@ Facts that are true for this setup but do not belong in the public repo.
 
 - Authors and reviewers: opencode, github-copilot/claude-sonnet-5.5. Opus only for
   read-only plan memos (owner rule 2026-11-19).
-- At most 3 cold cargo builds at once across hosts; at most 4 authors on Grenda.
+- Capacity per host (2026-11-28; replaces "3 cold builds across hosts, 4 authors on Grenda"):
+
+  | Host | Hardware | Build dir | Run here | Limit |
+  |---|---|---|---|---|
+  | Grenda | 16 cores, 32 GB, FERRIS-DATA 1.5 TB | /Volumes/FERRIS-DATA/targets/<slug> | engine (sdk/) slices, heavy Rust, render-compare runs | 6 authors; raise after watching memory |
+  | MacBook | M4 Max 16 cores, 48 GB, 110 GB free on Garth's personal disk | ~/sdd-targets/<slug> + sccache | data slices (recipes, contracts) that need Figma, reviewers, orchestrator, epic leads | 3 builds at once; delete ~/sdd-targets/<slug> on merge |
+
+  Placement: work that needs Figma goes to the MacBook (the token is only there, so the author
+  compares Figma itself and source conflicts surface before review, not after). Engine and
+  long Rust work goes to Grenda. Pass HOST=local or HOST=grenda to compose-brief.sh.
 - One engine (`sdk/core`) slice at a time; see `conflicts.md`.
 - Paseo agent titles: at most 60 characters.
 

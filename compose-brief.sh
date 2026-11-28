@@ -8,7 +8,8 @@
 # <slug>     short name: CARGO_TARGET_DIR (Grenda) and report file names
 # <task.md>  Goal / Bead / In scope / Out of scope / Constraints / Precedent / Stop if,
 #            plus Focus and Required checks for a reviewer. Paste decisions, not ids.
-# Env: HOST=grenda|local (author report location), ROUND=1.., BEAD=<id> (labels only).
+# Env: HOST=grenda|local (where the agent runs: build dir, Figma, report location),
+#      ROUND=1.., BEAD=<id> (labels only). Reviewers default to local, authors to grenda.
 # stdout is the prompt. stderr prints the labels JSON to pass to create_agent.
 # Example:
 #   compose-brief.sh author data datepicker tasks/date-picker.md | pbcopy
@@ -40,11 +41,17 @@ a fenced block that starts with ```json questions and ends with ```, holding a J
 options: 2 to 4. kind source-conflict is a Figma/S2 vs token gap proposal.
 Q
 report="~/orch-kit/reports/${pr:-$slug}-${role}-${round}.md"
-# Grenda has no ~/orch-kit: authors there (the default) report in the final message.
-# Set HOST=local for an author on the MacBook, which can write the report file.
-HOST=${HOST:-grenda}
-if [ "$role" = author ] && [ "$HOST" = grenda ]; then
-  report_line="This host has no ~/orch-kit: there is NO report file. Put the FULL report in the final message."
+# Reports go to the MacBook's ~/orch-kit/reports (gitignored, never synced). Agents on
+# Grenda cannot reach it, so they put the FULL report in the final message instead.
+if [ "$role" = reviewer ]; then HOST=${HOST:-local}; else HOST=${HOST:-grenda}; fi
+case "$HOST" in
+  grenda) env_line="Env (Grenda): export PATH=\$HOME/.cargo/bin:\$PATH; export CARGO_TARGET_DIR=/Volumes/FERRIS-DATA/targets/${slug}. FIGMA_TOKEN is NOT available: list Figma checks as 'not verified'." ;;
+  local)  env_line="Env (MacBook): export PATH=\$HOME/.cargo/bin:/opt/homebrew/bin:\$PATH; export CARGO_TARGET_DIR=\$HOME/sdd-targets/${slug} RUSTC_WRAPPER=sccache (shared compile cache: a cold build reuses compiled crates). This is Garth's personal disk: pr-gate stops below 15 GB free; the orchestrator deletes \$HOME/sdd-targets/${slug} when the PR merges. FIGMA_TOKEN: read it from /Users/garthdb/repos/spectrum-design-data/.env (never print it) and compare against Figma yourself; differences are gap proposals, not data edits." ;;
+  *) echo "HOST must be grenda or local" >&2; exit 2 ;;
+esac
+echo "labels+host: $HOST" >&2
+if [ "$HOST" = grenda ]; then
+  report_line="This host cannot reach ~/orch-kit/reports: there is NO report file. Put the FULL report in the final message."
 else
   report_line="Report: write the FULL $( [ "$role" = reviewer ] && echo review || echo report ) to ${report} (gitignored: this repo is public; never commit reports)."
 fi
@@ -53,7 +60,7 @@ if [ "$role" = author ]; then
 cat <<EOF
 HARD RULES: never call asks_*, never run gh pr merge, never git stash. You are an AUTHOR in your own worktree only.
 Read .ai/rules/orchestrated-work.md (from origin/main if your branch predates it) first and follow it. It is the full rule set; this prompt does not repeat it.
-Env (Grenda): export PATH=\$HOME/.cargo/bin:\$PATH; export CARGO_TARGET_DIR=/Volumes/FERRIS-DATA/targets/${slug}. FIGMA_TOKEN is NOT available: list Figma checks as 'not verified'.
+${env_line}
 ${variant_line}
 Gate: tools/pr-gate/pr-gate.sh after your last commit and after every merge of origin/main; paste its summary table in the PR body.
 
@@ -68,7 +75,7 @@ elif [ "$role" = reviewer ]; then
 cat <<EOF
 HARD RULES: never call asks_*, never run gh pr merge, never git stash. You are a REVIEWER of PR #${pr}: no edits, additions or deletions inside the repo worktree; scratch under mktemp outside it.
 Read .ai/rules/orchestrated-work.md (Reviewer section, and the Author gates it refers to) and follow it.
-FIGMA_TOKEN: read it from /Users/garthdb/repos/spectrum-design-data/.env (never print it) and compare against Figma; differences are gap proposals, not data edits.
+${env_line}
 Variant: ${variant_line}
 Run tools/pr-gate/pr-gate.sh on the PR head and compare its table with the one in the PR body.
 
