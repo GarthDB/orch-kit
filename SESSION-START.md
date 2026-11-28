@@ -95,6 +95,10 @@ Do them by hand only if the schedule is not set up or a PR needs a same-day retr
    orchestrated-work.md?" with the exact proposed text. On approval, a quick-fix author
    opens the PR to the rule file.
 4. Commit and push `~/orch-kit` (metrics, lessons, conflicts; never reports).
+5. Delete the PR's build dir when you archive its workspace: MacBook
+   `rm -rf ~/sdd-targets/<slug>`; Grenda, over the remote,
+   `rm -rf /Volumes/FERRIS-DATA/targets/<slug>`. Use the exact path, never a glob, and skip
+   it while any agent with that slug is still running. The nightly sweep catches any you miss.
 
 ## Reports
 
