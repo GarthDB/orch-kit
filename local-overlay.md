@@ -18,7 +18,7 @@ Facts that are true for this setup but do not belong in the public repo.
 
 - FIGMA_TOKEN exists only in the MacBook repo `.env`. Figma comparison happens at the
   reviewer. Authors on Grenda list Figma checks as "not verified".
-- cargo-nextest: needed by `pr-gate` when `sdk:test` is affected. Install on Grenda once
+- cargo-nextest 0.9.114 is INSTALLED on Grenda (2026-11-28, ~/.cargo/bin; matches CI). Needed by `pr-gate` when `sdk:test` is affected. Was: install on Grenda once
   (`cargo install cargo-nextest --locked`; CI pins 0.9.114).
 
 ## Models and limits
