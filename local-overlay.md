@@ -74,3 +74,11 @@ Everything else is a merge ask. Releases and requires.cli bumps are always Garth
   messages work in both directions. Same rules as the MacBook copy: source it in a
   subshell, never print it, never pass it to workers. The inbox/ directory is now only for
   long documents.
+
+## Disk on Grenda (2026-11-28)
+
+- Builds on Grenda write to /Volumes/FERRIS-DATA (CARGO_TARGET_DIR, 1.5 TB free). Grenda's
+  internal disk (/System/Volumes/Data) can be nearly full without blocking any build.
+  pr-gate (#2253) and the disk rule (branch fix/disk-rule-build-volume) check the build
+  volume. Never delete target dirs to fix a full internal disk: they are not on it.
+  Report internal-disk space to Garth; it holds his personal data.
