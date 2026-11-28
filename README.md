@@ -21,6 +21,7 @@ This repo holds what is specific to Garth's setup:
 | `compose-brief.sh` | Builds an author or reviewer prompt from the repo template + a task file. |
 | `asks-cli.mjs` | Asks from the shell, as the calling agent: the fallback when the asks MCP tools vanish. |
 | `extract-questions.mjs` | Turns a worker's ```json questions block into ask payloads. |
+| `sweep-targets.sh` | Deletes Grenda build dirs no work needs (nightly schedule grenda-build-dir-sweep). |
 | `retro-sweep.md` | Nightly Paseo schedule that runs retro.md on PRs closed that day. |
 | `conflicts.md` | Shared files that serialize work, and how to turn them into `bd` edges. |
 | `retro.md` | Prompt for the retro agent that runs after each PR closes. |

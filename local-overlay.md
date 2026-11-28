@@ -91,3 +91,13 @@ Everything else is a merge ask. Releases and requires.cli bumps are always Garth
   pr-gate (#2253) and the disk rule (branch fix/disk-rule-build-volume) check the build
   volume. Never delete target dirs to fix a full internal disk: they are not on it.
   Report internal-disk space to Garth; it holds his personal data.
+
+## Schedules (2026-11-28)
+
+| Host | Schedule | When | What |
+|---|---|---|---|
+| MacBook | orch-retro-sweep (87572da5) | 02:30 Denver | retro.md on up to 4 closed PRs; deletes merged ~/sdd-targets/<slug> dirs |
+| Grenda | grenda-build-dir-sweep (597cb573) | 03:40 Denver | sweep-targets.sh --apply: deletes build dirs under /Volumes/FERRIS-DATA/targets whose worktree is gone and that no live agent uses (unmapped scratch after 7 days); messages the orchestrator only on an error or under 20 GB free on the internal disk |
+
+Cleanup never depends on a Claude session on Grenda: authors delete their own build dir on
+"PR merged: clean up" (SESSION-START step 5), and the Grenda schedule catches the rest.
