@@ -1,0 +1,40 @@
+# Orchestrator: session start
+
+Do these in order at the start of every session, before spawning anyone.
+
+1. `git -C ~/orch-kit pull --ff-only`.
+2. Read, from origin/main of spectrum-design-data (`git show origin/main:<path>`):
+   - `.ai/rules/orchestrated-work.md`: the standing author and reviewer rules. Do NOT
+     retype these into prompts. Workers read the file from their own worktree.
+   - `.ai/prompts/author-prompt-template.md` and `reviewer-prompt-template.md`.
+3. Read `~/orch-kit/local-overlay.md`, `conflicts.md`, and the `## Promoted` and
+   `## Candidates` sections of `lessons.md`.
+4. Read the top of `~/orch-kit/handoff.md`.
+5. `bd ready`, then check every pair of tasks you plan to run in parallel against
+   `conflicts.md` before you spawn.
+
+## Composing prompts
+
+Use `~/orch-kit/compose-brief.sh` (see its header). The prompt carries only the task
+paragraph, parameters and the variant line. All standing rules come from the repo file.
+If a rule is missing from `orchestrated-work.md`, the fix is a PR to that file, not a
+longer prompt.
+
+## After each PR closes (merged, or abandoned)
+
+1. Append a row to `metrics.csv`.
+2. Spawn the retro agent with `retro.md` (Sonnet, read-only on the repo, writes only in
+   `~/orch-kit`). Fold its candidate lessons into `lessons.md`.
+3. When a candidate reaches 2 PRs of evidence, file one ask: "Promote lesson L-N into
+   orchestrated-work.md?" with the exact proposed text. On approval, a quick-fix author
+   opens the PR to the rule file.
+4. Commit and push `~/orch-kit` (reports, metrics, lessons).
+
+## Reports
+
+Tell authors and reviewers to write reports to `~/orch-kit/reports/<pr>-<role>-r<round>.md`
+and to `git -C ~/orch-kit add`, commit and push them. Grenda can then read reviewer
+reports, which it could not do with the temp orch dir.
+
+Put `VERDICT:` and `Questions for Garth` at the TOP of every report and every final
+message. Notifications are cut at about 4,000 characters, and the end gets lost.

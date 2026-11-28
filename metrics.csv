@@ -1,0 +1,12 @@
+pr,date,slice,kind,rounds,reviewer_verdicts,ci_first_pass,findings,notes
+2230,2026-11-27,behavior hardening,sdk,1,APPROVE,yes,,
+2232,2026-11-27,content-controls host count,quick-fix,1,none,yes,not-worker-caused,stale hard-coded count
+2233,2026-11-27,drop-zone + select-box recipes,data,2,CHANGES;APPROVE,yes,precedent-not-copied;dead-binding;pr-body-or-changeset,
+2234,2026-11-27,figma-spec-plugin changelog split,quick-fix,1,none,yes,not-worker-caused,release-only CI failure
+2235,2026-11-27,list-view per-item focus,data,1,APPROVE,yes,,
+2238,2026-11-27,requires.cli 0.63.9,release,1,none,yes,,Garth click
+2239,2026-11-27,date/time segments,data,2,CHANGES,no,missing-presentWhen;dead-binding;baseline-unjustified,AVA flake round 2
+2240,2026-11-28,render-compare neutral for new recipes,quick-fix,1,none,yes,,
+2241,2026-11-28,minimal typography recipes,data,3,CHANGES;CHANGES,yes,decision-id-leak;baseline-unjustified;shared-file-conflict;anatomy-vs-decision,round 3 caused by #2243 landing first
+2242,2026-11-28,tree-view items slot + recipe,data,2,CHANGES,no,gate-mismatch;meaning-wrong-render;state-precedence;pr-body-or-changeset,
+2243,2026-11-28,typography cjk records,data,1,APPROVE,yes,baseline-unjustified,

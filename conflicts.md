@@ -1,0 +1,30 @@
+# Shared-file conflicts
+
+Two tasks that both write to a file in the same group must not run at the same time.
+Before spawning, list the groups each task will touch. If two ready tasks share a group,
+add an edge so the scheduler orders them:
+
+    bd dep add <later-task> <earlier-task>     # later is blocked by earlier
+
+Pick the earlier one by priority. When the earlier PR merges, the later author starts
+from the new origin/main and regenerates fixtures, with no merge conflicts.
+
+| Group | Files | Rule |
+|---|---|---|
+| G1 recipe fixtures | sdk/core/tests/fixtures/recipe-snapshots.json, sdk/core/tests/recipe_snapshots.rs, sdk/core/tests/visual_goldens.rs, golden SVG/PNG dirs | Serialize recipe slices that ADD cases. Pure data edits to different components can run in parallel if they only regenerate. |
+| G2 baselines | component-status-baseline.json, recipe-lint-baseline.json, relationship-option-ties-baseline.json | Serialize. Each baseline change needs a one-line reason in the changeset or PR body. |
+| G3 shared relationships | relationships/body.json, relationships/title.json, intents.json, facets.json | Serialize: typography and any slice that re-scopes shared records. |
+| G4 engine | sdk/core/src/** (behavior.rs, the recipe engine, lib.rs rule list) | One engine slice at a time. A data slice that needs an engine change depends on that slice. |
+| G5 CLI version | sdk/cli/Cargo.toml, sdk/Cargo.lock | At most one bumping PR in flight. The second CLI-visible PR depends on the first, or does not bump. |
+| G6 release | requires.cli in dataset.json, Version Packages PR | Garth only. Never parallel with G5. |
+
+## Parked work
+
+An author blocked by another task's file (for example C-act waiting on the behavior.rs
+runner) parks: a WIP commit on its branch, no PR, and a `bd dep add <parked> <blocker>`
+edge plus a bead note naming the branch. When the blocker merges, `bd ready` surfaces it again.
+
+## Keep this table current
+
+The retro agent proposes new rows when a review round or a merge of main hit a
+conflict that is not covered here.
