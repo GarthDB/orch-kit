@@ -8,6 +8,8 @@
 # <slug>     short name: CARGO_TARGET_DIR (Grenda) and report file names
 # <task.md>  Goal / Bead / In scope / Out of scope / Constraints / Precedent / Stop if,
 #            plus Focus and Required checks for a reviewer. Paste decisions, not ids.
+# Env: HOST=grenda|local (author report location), ROUND=1.., BEAD=<id> (labels only).
+# stdout is the prompt. stderr prints the labels JSON to pass to create_agent.
 # Example:
 #   compose-brief.sh author data datepicker tasks/date-picker.md | pbcopy
 set -euo pipefail
@@ -22,7 +24,21 @@ case "$variant" in
   *) echo "variant must be data, sdk or quick-fix" >&2; exit 2 ;;
 esac
 
-round=r1
+ROUND=${ROUND:-1}
+round=r${ROUND}
+
+# Labels for create_agent. Keep role=worker: the Asks fork gives role=worker agents no
+# asks MCP. orch.* labels let `paseo ls -g -a --label orch.pr=<n>` find every agent of a PR.
+labels=$(printf '{"role":"worker","orch.role":"%s","orch.kind":"%s","orch.slug":"%s","orch.round":"%s","orch.pr":"%s","orch.bead":"%s"}' \
+  "$role" "$variant" "$slug" "$ROUND" "${pr:-}" "${BEAD:-}")
+echo "labels: $labels" >&2
+
+# Machine-readable questions: extract-questions.mjs turns this block into ask payloads.
+read -r -d '' questions_spec <<'Q' || true
+a fenced block that starts with ```json questions and ends with ```, holding a JSON array ([] when you have no questions). One object per question, never bundled:
+{"q": "one-line question", "options": ["a: ...", "b: ..."], "recommend": "a", "blocks": ["bead or PR ids"], "if_unanswered": "a", "evidence": "file:line, PR or bead", "kind": "decision|followup|source-conflict"}
+options: 2 to 4. kind source-conflict is a Figma/S2 vs token gap proposal.
+Q
 report="~/orch-kit/reports/${pr:-$slug}-${role}-${round}.md"
 # Grenda has no ~/orch-kit: authors there (the default) report in the final message.
 # Set HOST=local for an author on the MacBook, which can write the report file.
@@ -44,7 +60,8 @@ Gate: tools/pr-gate/pr-gate.sh after your last commit and after every merge of o
 $(cat "$task")
 
 ${report_line}
-Final message ORDER: Questions for Garth (or 'none'), then PR URL, result, gate summary, top risks.
+Final message, FIRST: ${questions_spec}
+Then: PR URL, result, gate summary, top risks.
 EOF
 elif [ "$role" = reviewer ]; then
   [ -n "$pr" ] || { echo "reviewer needs a PR number" >&2; exit 2; }
@@ -58,7 +75,8 @@ Run tools/pr-gate/pr-gate.sh on the PR head and compare its table with the one i
 $(cat "$task")
 
 ${report_line}
-Final message ORDER: first line VERDICT: APPROVE | CHANGES | BLOCK; then severity-ranked findings, each tagged with a category from ~/orch-kit/retro.md; then Questions for Garth (or 'none'); then report path.
+Final message: first line VERDICT: APPROVE | CHANGES | BLOCK. Next: ${questions_spec}
+Then severity-ranked findings, each tagged with a category from ~/orch-kit/retro.md, then the report path.
 EOF
 else
   echo "role must be author or reviewer" >&2; exit 2

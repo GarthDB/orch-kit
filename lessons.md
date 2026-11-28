@@ -85,6 +85,12 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
   anatomyReview notes. If a reviewed decision covers it, follow it or ask."
 - Ready to promote.
 
+### L-11 pr-gate prints the failing target's errors
+- Count: 1 (retro trial on #2242: the agent could not find round 1's failing step in a CI
+  log full of SPEC-009 warnings). Category: env-friction.
+- Proposed change (tooling, not a rule): pr-gate's summary prints, for each failed target,
+  its `error` lines (up to 20) under the table, and `--log-failed`-style hints for CI.
+
 ## Ignored rules (already in orchestrated-work.md, broken anyway)
 
 - "Never `git stash`": 9315 "I ran `git stash` by mistake". 1 occurrence.

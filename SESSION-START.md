@@ -20,7 +20,26 @@ paragraph, parameters and the variant line. All standing rules come from the rep
 If a rule is missing from `orchestrated-work.md`, the fix is a PR to that file, not a
 longer prompt.
 
+## Spawning
+
+- `compose-brief.sh` prints the prompt on stdout and a `labels:` JSON on stderr. Pass that
+  JSON as `labels` to create_agent. It keeps `role=worker` (the Asks fork gives those agents
+  no asks MCP) and adds `orch.role`, `orch.kind`, `orch.slug`, `orch.round`, `orch.pr` and
+  `orch.bead`. When a PR number is known, update_agent the author's `orch.pr`.
+- To find a PR's agents later: `paseo ls -g -a --label orch.pr=<n> -q`. The CLI filters
+  labels; the MCP list_agents does not.
+
+## When an author or reviewer finishes
+
+- Pipe its final message into `node ~/orch-kit/extract-questions.mjs --pr <n> --agent <id>`.
+  It prints one ask payload per question (exit 1 on a missing or invalid block: send the
+  agent one line asking it to fix the block). File each payload with ask_create and record
+  the answer in the bead notes in the same turn.
+
 ## After each PR closes (merged, or abandoned)
+
+The nightly `orch-retro-sweep` schedule (`retro-sweep.md`) does steps 1, 2 and 4 below.
+Do them by hand only if the schedule is not set up or a PR needs a same-day retro.
 
 1. Append a row to `metrics.csv`.
 2. Spawn the retro agent with `retro.md` (Sonnet, read-only on the repo, writes only in
