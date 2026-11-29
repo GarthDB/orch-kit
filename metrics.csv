@@ -15,3 +15,7 @@ pr,date,slice,kind,rounds,reviewer_verdicts,ci_first_pass,findings,notes
 2218,2026-11-27,takeover-dialog visual recipe,data,1,CHANGES,no,meaning-wrong-render;anatomy-vs-decision;env-friction,agent timelines unavailable; rounds and first-pass from review-2218.md only; Rust job red
 2222,2026-11-27,illustrated-message visual recipe,data,1,CHANGES,no,meaning-wrong-render;pr-body-or-changeset,agent timelines unavailable; Changeset Lint red (1 warning); Render compare fail = known vacuous NEUTRAL (p6ga.43.5)
 2223,2026-11-27,behavior contracts text field/area/search field,data,1,CHANGES,yes,not-worker-caused,agent timelines unavailable; Render compare fail advisory only; vacuous no-key test vectors
+2246,2026-11-28,select-box-group component,data,1,APPROVE,yes,pr-body-or-changeset;precedent-not-copied,no author timeline or round files; reviewer report only; low findings (body warning claim, no demo)
+2247,2026-11-28,collection slot demo,data,2,APPROVE,yes,shared-file-conflict;env-friction,author r2 nits; Render compare cancelled at 25 min cap; Cargo 0.63.10 bump race with #2244 (G5)
+2244,2026-11-28,behavior contract relations,data,2,CHANGES,yes,vacuous-test;pr-body-or-changeset;shared-file-conflict,round 2 verdict not recorded (author r2 file only); mutation rule ignored; Cargo bump race (G5)
+2250,2026-11-28,date-picker closed state recipe,data,2,CHANGES,yes,pr-body-or-changeset;gate-mismatch,r2 sent for body counts/pr-gate table/stale notes; CI green first pass; 2 pr-gate failures were reviewer-host env

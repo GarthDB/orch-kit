@@ -41,10 +41,22 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Evidence: "`emit` is per step ... only `PageDown` is checked" (review-2223 M1).
 - Proposed rule (Author: behavior contracts): "A vector asserting nothing fires needs an `expect` after every step, not only the last. Mutate: bind a key to submit and confirm the suite fails."
 
+### L-14 PR body claims come from output of this head
+- Count: 3 (#2244, #2246, #2250). Category: pr-body-or-changeset.
+- Evidence: #2250 "PR body '1116 warnings before and after' is not true ... 1389 vs 1393"; #2246 "body says 'no new warning mentions select-box-group'. Validate gives two"; #2244 "body numbers differ from what I measured" (all reviewer reports).
+- Existing rule nearby: "Gates, with the commands actually run" (orchestrated-work.md); too general. #2250 also lacked a pr-gate table and left stale anatomyReview.notes.
+- Proposed rule (Author: PR body): "Every number or 'no new X' claim in the PR body is pasted from a command run on the final head, before and after. Re-check after merging main. Update anatomyReview.notes when the data reverses them."
+
+### L-15 New runner/validator checks need a negative test per branch
+- Count: 1 (#2244). Category: vacuous-test.
+- Evidence: "`check_relations` has no negative test ... Remove the call: 58 passed (SURVIVES)" (2244-reviewer-r1).
+- Proposed rule (Author: behavior contracts): "Each new runner assertion or validation branch gets a failing fixture or tmp-suite test; removing the call or ignoring one field must fail a test."
+
 ## Ignored rules (already in orchestrated-work.md, broken anyway)
 
 - "Never `git stash`": 9315 "I ran `git stash` by mistake". 1 occurrence.
 - "Report only commands you actually ran": 1b59 "I did not diff the list" (disclosed). OK.
+- "Mutation check for every new behavior or binding" (rule since #2205, 2026-11-26): #2244 opened 2026-11-28; survived mutations in check_relations (2244-reviewer-r1). 1 occurrence.
 
 
 ## Not worker-caused (route to beads, not lessons)
