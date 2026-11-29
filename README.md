@@ -16,6 +16,7 @@ This repo holds what is specific to Garth's setup:
 
 | File | Purpose |
 |---|---|
+| `skills/handoff/SKILL.md` | The /handoff skill: one orchestrator writes its handoff and starts the next. Link it to ~/.agents/skills/handoff on the MacBook. |
 | `HANDOFF-PROTOCOL.md` | How one orchestrator session hands over to the next (handoff.md sections, bootstrap prompt, self-check). |
 | `SESSION-START.md` | Read first every orchestrator session. Points at everything else. |
 | `local-overlay.md` | Host facts: target dirs, FIGMA_TOKEN location, models, limits. |
