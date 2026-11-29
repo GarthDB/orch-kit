@@ -1,0 +1,16 @@
+## @adobe/spectrum-design-data@4.12.0
+## @adobe/design-data-spec@7.11.0
+## @adobe/spectrum-component-api-schemas@7.1.11
+## @adobe/design-system-registry@5.0.99
+## @adobe/design-data-wasm@0.41.3
+## @adobe/design-data@3.5.3
+## @adobe/design-data-agent-mcp@1.16.25
+## @adobe/design-data-mcp@1.19.3
+## @adobe/design-data-skill@2.2.40
+## @adobe/spectrum-design-data-mcp@1.1.142
+## @adobe/design-data-tui@0.25.0
+## s2-tokens-viewer@0.3.56
+## component-options-editor@1.1.118
+## markdown-generator@0.1.136
+## @adobe/token-corpus-migrate@0.1.105
+## @adobe/token-naming-audit@0.1.125
