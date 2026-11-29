@@ -17,7 +17,7 @@ Do these in order at the start of every session, before spawning anyone.
 
 ## Fill to capacity (standing rule, 2026-11-28)
 
-Keep every author slot busy: up to 6 authors on Grenda and 3 on the MacBook (see
+Keep every author slot busy: up to 4 authors on Grenda and 3 on the MacBook (see
 local-overlay.md). Whenever an agent finishes, or you wake for any reason, count the running
 authors per host and start the next ready beads until each host is full. Do not wait for a
 previous review, merge or ask to land before starting unrelated work.

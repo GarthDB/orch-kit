@@ -29,7 +29,7 @@ Facts that are true for this setup but do not belong in the public repo.
 
   | Host | Hardware | Build dir | Run here | Limit |
   |---|---|---|---|---|
-  | Grenda | 16 cores, 32 GB, FERRIS-DATA 1.5 TB | /Volumes/FERRIS-DATA/targets/<slug> | engine (sdk/) slices, heavy Rust, render-compare runs | 6 authors; raise after watching memory |
+  | Grenda | 16 cores, 32 GB, FERRIS-DATA 1.5 TB | /Volumes/FERRIS-DATA/targets/<slug> | engine (sdk/) slices, heavy Rust, render-compare runs | 4 authors, each capped at 4 build jobs and 4 test threads, render-compare --jobs 2. On 2026-11-28, 3 uncapped authors plus a gate drove the load average to 144 and the daemon dropped off the relay. Raise only while `uptime` stays under about 24. |
   | MacBook | M4 Max 16 cores, 48 GB, 110 GB free on Garth's personal disk | ~/sdd-targets/<slug> + sccache | data slices (recipes, contracts) that need Figma, reviewers, orchestrator, epic leads | 3 builds at once; delete ~/sdd-targets/<slug> on merge |
 
   Placement: work that needs Figma goes to the MacBook (the token is only there, so the author
