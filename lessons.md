@@ -42,6 +42,7 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Proposed rule (Author: behavior contracts): "A vector asserting nothing fires needs an `expect` after every step, not only the last. Mutate: bind a key to submit and confirm the suite fails."
 
 ### L-14 PR body claims come from output of this head
+- PROMOTED 2026-11-29 (A887, PR #2288 merged).
 - Count: 3 (#2244, #2246, #2250). Category: pr-body-or-changeset.
 - Evidence: #2250 "PR body '1116 warnings before and after' is not true ... 1389 vs 1393"; #2246 "body says 'no new warning mentions select-box-group'. Validate gives two"; #2244 "body numbers differ from what I measured" (all reviewer reports).
 - Existing rule nearby: "Gates, with the commands actually run" (orchestrated-work.md); too general. #2250 also lacked a pr-gate table and left stale anatomyReview.notes.
