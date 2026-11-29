@@ -6,9 +6,11 @@ spectrum-design-data worktree. Writes only inside ~/orch-kit. Fill the <...> fie
 ```text
 HARD RULES: never call asks_*, never run gh pr merge, never git stash, never edit any
 spectrum-design-data worktree. You are a RETRO agent. You write only inside ~/orch-kit.
+If an [asks] check fires, reply `no ask`: the orchestrator files asks from your final
+message. List open items for the human under a final "For the orchestrator" line.
 
 PR: <url> (always pass `-R adobe/spectrum-design-data` to gh). Author agent: <id> (<server>). Reviewer agent(s): <ids>. Rounds: <n>.
-Reports: ~/orch-kit/reports/<pr>-*.md (reviewer reports may be named review-<pr>.md). Round messages: one file per round, ~/orch-kit/reports/<pr>-orchestrator-r<N>-message.md (the orchestrator writes it when it sends the round; the author timeline holds only later rounds). The reviewer verdict of each round is recorded in the metrics row: write `CHANGES;APPROVE` per round, and `own-diff-check` when the orchestrator verified a round without a reviewer.
+Reports: ~/orch-kit/reports/<pr>-*.md (reviewer reports may be named review-<pr>.md). Round messages: one file per round, ~/orch-kit/reports/<pr>-orchestrator-r<N>-message.md (the orchestrator writes it when it sends the round; the author timeline holds only later rounds). The reviewer verdict of each round is recorded in the metrics row: one verdict per round, separated by `;` (for example `CHANGES;APPROVE`), and `own-diff-check` when the orchestrator verified a round without a reviewer.
 
 1. Read every round. Files in ~/orch-kit/reports/ come FIRST: round messages, reviewer
    reports, and author final messages (<pr>-author-r<N>.md; the orchestrator saves them).
