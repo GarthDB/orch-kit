@@ -1,0 +1,8 @@
+# Review PR 2285: SPEC-058 repoints of 5 refs whose old and new values are identical (xd4v)
+
+Goal: review PR 2285, branch fix/spec-058-workflow-icon-replacedby. Data-only: 5 relationship refs repointed off deprecated tokens to their replacedBy targets: action-bar (56px), rating (24px and 32px), segmented-control (32px), tabs (48px); SPEC-058 warnings 306 to 301. Author report: ~/orch-kit/reports/wf-icon-replacedby-author-r1.md.
+Bead: xd4v
+In scope: that diff and its changeset.
+Focus: (1) independently confirm each of the 5 old and new token values are identical in every scheme and scale (desktop and mobile, light/dark where relevant) from the token data, and that each new target is live (no lifecycle.deprecatedIn) and is really the old token's replacedBy; (2) render-compare segmented-control and tabs --same-cli: expect no svg/scene diffs except token label strings in spec-sheet rows (the tool reports FAIL for labels: state whether a label-only difference is the only diff); action-bar and rating have no recipe: confirm that; (3) spec-sheet --all before/after: only label changes in rows of those 5 components; (4) validate warnings 306 to 301 and no new errors; legacy output unchanged; (5) changeset lint; (6) the author deliberately left out static-color alphas, avatar/thumbnail/in-field-progress-circle size changes, coach-mark and number-field semantic swaps, menu (loses a sheet row): confirm none slipped in.
+Required checks: CI green on the final head. The pr-gate moon ci failure in platform-capture:test comes from an old design-data 0.53 on PATH: run it with the freshly built CLI first on PATH and report.
+Stop if: a value differs or a render changes beyond labels.

@@ -1,7 +1,3 @@
-STATUS: ready
-HOST: local
-VARIANT: quick-fix
-CONFLICT: none
 
 # Release notes: point at Homebrew, not cargo install
 

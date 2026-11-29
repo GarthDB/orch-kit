@@ -1,7 +1,3 @@
-STATUS: ready
-HOST: local
-VARIANT: data
-CONFLICT: none (tools/design-data-agent-mcp only)
 
 # MCP query/suggest: show the resolved value of alias tokens
 

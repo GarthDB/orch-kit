@@ -1,7 +1,3 @@
-STATUS: ready
-HOST: grenda
-VARIANT: sdk
-CONFLICT: G4 (sdk/core/src/data_source/fetch.rs only), G5 (CLI-visible error)
 
 # Fail when an expected data folder is missing after a github fetch
 

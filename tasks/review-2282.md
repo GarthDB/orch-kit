@@ -1,0 +1,9 @@
+# Review PR 2282: calendar title and weekday get their own content-color relationships
+
+Goal: review PR 2282 (bead qkj5.347), branch fix/calendar-title-weekday-color. Author report: ~/orch-kit/reports/calendar-title-weekday-color-author-r1.md. Data-only (plus one golden SVG all-on-dark-mobile and calendar recipe snapshots updated).
+Bead: qkj5.347
+In scope: relationships/calendar.json: new content-color relationships for parts title and weekday-label (same token as the default day color, neutral-content-color-default); the recipe's title and weekday text parts bind them; all-on-dark-mobile golden SVG; calendar recipe snapshots; changeset.
+Out of scope: size/type-style/gap (qkj5.338), prev/next buttons (qkj5.344), anatomy (qkj5.345), line-through (qkj5.341), 8 vs 4 gap (qkj5.337), any sdk/ change.
+Focus: (1) THE MEANING QUESTION: the author reports 64 changed SVGs in calendar: 32 isSelected cases (title/weekday no longer turn white: the intended fix) and 32 isDISABLED cases where title and weekday letters used to turn grey and now stay the default color. Check the Figma Web POC (FIGMA_TOKEN in the repo .env) .Calendar popover/Calendar and the Disabled state, and RSP/SWC calendar disabled: do title and weekday go grey when the calendar is disabled? If yes the PR regresses disabled and needs a disabled variant (CHANGES, with exact records); (2) render-compare independent re-run for calendar and date-picker, then --changed --sample 10 for every other component: byte-identical; (3) the updated golden SVG diff is only the intended fill; (4) mutation: remove one new relationship, show a calendar render changes; (5) the author did no Figma color comparison and no mutation check: do both; (6) validate, legacy output; pr-gate vs CI.
+Required checks: CI green on final head (Render compare red by design for the intended diffs: state which).
+Stop if: any component other than calendar changes.

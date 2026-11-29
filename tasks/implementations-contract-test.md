@@ -1,7 +1,3 @@
-STATUS: ready
-HOST: local
-VARIANT: data
-CONFLICT: none
 
 # Contract test: implementations[] entries resolve to real exports
 
