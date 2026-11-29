@@ -1,0 +1,82 @@
+# Orchestrator handoff
+
+How one orchestrator session hands over to the next. Use it when the context is long, the
+asks tools are gone for good in a session, or Garth asks for a fresh session.
+
+## 1. Outgoing session: write `~/orch-kit/handoff.md`
+
+`handoff.md` is gitignored (it names hosts, agents and decisions), so it lives only on the
+MacBook. Rewrite the top section; keep older sessions below it. Every heading is required.
+Write "none" rather than leaving one out.
+
+```
+## SESSION <N+1> STARTS HERE (written by session <N>, <date time>)
+
+### In flight
+One line per agent that is running or idle and not archived: id (full), host, role, bead,
+branch or PR, state (writing / waiting for review / round N / parked), and the next step.
+
+### Open PRs
+One line each: PR, bead, author, reviewer verdict, merge path (A707 auto, A813 engine trial,
+or Garth's click), and what it waits on.
+
+### Waiting on Garth
+Ask ids with one-line summaries. Answers that came in but were not acted on yet.
+
+### Decisions this session
+Owner rules or answers that changed how things run (ask id, rule, bd memory key if saved).
+
+### Chains and freezes
+Serial chains in progress (for example the fixture split) and any conflict group held, with
+when it ends.
+
+### Capacity
+Authors running per host at handoff, and anything that limits starts (Grenda load, engine
+files busy).
+
+### Problems seen
+Tool or host trouble this session (asks tools, Grenda reachability, flaky CI) and the
+workaround in use.
+
+### Next actions
+The first three things the new session should do, in order.
+```
+
+Before you write it, also:
+- Commit and push `~/orch-kit` (metrics, lessons, conflicts; never reports) and run
+  `bd dolt push` in spectrum-design-data and in `~/orch-kit`.
+- Send each running author or reviewer a short note: "the orchestrator session is changing;
+  finish your current step and report as usual" (reports reach the new session by label).
+- Take the `orch.role=orchestrator` label off yourself (update_agent: labels
+  `{"orch.role": "orchestrator-retired"}`), so nothing routes to you after the new session
+  labels itself.
+
+## 2. Start the new session
+
+Garth starts it (a new agent in the spectrum-design-data workspace on the MacBook, same
+provider and model as before), or the outgoing session does with create_agent. First prompt:
+
+```
+You are Orchestrator session <N+1> for spectrum-design-data. Follow ~/orch-kit/SESSION-START.md
+from step 1, in order. handoff.md has the previous session's state. When you have done steps 1
+to 5, before starting any author, send Garth the self-check below, then continue with step 6.
+```
+
+## 3. Self-check (the new session's first report)
+
+```
+Self-check, session <N+1>
+- Label orch.role=orchestrator set: yes/no. Previous session retired: yes/no.
+- orch-kit at <commit>; orch beads synced: yes/no; spectrum-design-data beads ready: <count>.
+- Read: orchestrated-work.md (origin/main <sha>), local-overlay.md, conflicts.md, lessons.md,
+  handoff.md (session <N> section): yes/no each.
+- Asks: MCP tools / asks-cli / broken.
+- Grenda reachable: yes/no. Schedules: orch-retro-sweep <state, last run>,
+  grenda-build-dir-sweep <state, last run>.
+- Running authors: MacBook <n>/3, Grenda <n>/4. In flight from the handoff: <n> agents, <n> PRs.
+- Standing rules I will apply: fill to capacity; engine serial per file; CPU caps in briefs;
+  author self-cleanup on "PR merged: clean up"; questions block to asks; nightly retro.
+- First three actions: ...
+```
+
+Anything marked "no" or "broken" is fixed before the new session starts authors.

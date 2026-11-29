@@ -9,7 +9,7 @@ Do these in order at the start of every session, before spawning anyone.
    - update_agent your own id: labels `{"orch.role": "orchestrator"}`, title
      "Orchestrator session N". Scheduled agents and other hosts find you by that label;
      session ids change, so nothing hard-codes them.
-   - If the previous session is still running, it hands off to you (HANDOFF.md); do not
+   - If the previous session is still running, it hands off to you (HANDOFF-PROTOCOL.md); do not
      start work it still owns.
 2. Read, from origin/main of spectrum-design-data (`git show origin/main:<path>`, never the
    stale shared checkout):
@@ -18,7 +18,7 @@ Do these in order at the start of every session, before spawning anyone.
    - `.ai/prompts/author-prompt-template.md` and `reviewer-prompt-template.md`.
 3. Read `~/orch-kit/local-overlay.md` (hosts, capacity and CPU caps, schedules, merge
    policy), `conflicts.md`, and the `## Promoted` and `## Candidates` sections of `lessons.md`.
-4. Read `~/orch-kit/handoff.md` (written by the previous session; HANDOFF.md says what is in it).
+4. Read `~/orch-kit/handoff.md` (written by the previous session; HANDOFF-PROTOCOL.md says what is in it).
 5. Health checks; report a failure in your first message to Garth:
    - asks: `asks_ask_list`. If the tools are missing, use `node ~/orch-kit/asks-cli.mjs`
      (section below) and keep going.
