@@ -1,0 +1,27 @@
+render-compare: base-cli.sh src origin/main
+render-compare: BASE /Users/garthdb/.cache/sdd-render-compare/4f1b66c2e1f0/bin/design-data
+                 root /Users/garthdb/.cache/sdd-render-compare/4f1b66c2e1f0/src (4f1b66c2e1f0)
+                PR   /Users/garthdb/.cache/sdd-render-compare/4f1b66c2e1f0/bin/design-data
+                 root /Users/garthdb/.paseo/worktrees/059m7b51/fix-breadcrumbs-size-records-1 (same CLI for both)
+components: 1 (--components)
+collections: 28 cases (items selected, unselected, disabled, mixed x selection options) in breadcrumbs 28
+matrix: 1056 cases total, 1056 run; option-pair cover: 415 of 415 value pairs covered by the cases run
+
+component                      cases  svg  scene  label-only  error  diag
+breadcrumbs                     1056   0    0      0           0      0
+
+cases run: 1056; identical (byte): 1056; label/gradient-id only: 0; failed identically on both: 0
+distinct SVG outputs: BASE 184, PR 184; rendered ok: BASE 1056, PR 1056; binding warnings: BASE 0, PR 0
+diffs: svg 0, scene 0, outcome 0, diagnostics 0, stderr 0 component(s), exit code 0 component(s)
+png sample: 20 compared, 0 differ
+spec-sheet --all: 1 components compared; rows lost 2, gained 2, regrouped 0; sheets differing outside rows 0
+  lost row in breadcrumbs: {"conditions":{"scale":"desktop"},"items":[{"label":"Default","marker":5,"size":null,"source":"token","states":[],"token":{"name":"font-size-200","property":"fo
+  lost row in breadcrumbs: {"conditions":{"scale":"mobile"},"items":[{"label":"Default","marker":5,"size":null,"source":"token","states":[],"token":{"name":"font-size-200","property":"fon
+  gained row in breadcrumbs: {"conditions":{"scale":"desktop","size":"l"},"items":[{"label":"Default","marker":5,"size":null,"source":"token","states":[],"token":{"name":"font-size-200","pr
+  gained row in breadcrumbs: {"conditions":{"scale":"mobile","size":"l"},"items":[{"label":"Default","marker":5,"size":null,"source":"token","states":[],"token":{"name":"font-size-200","pro
+
+timings (s): render 38.3, compare 1.0, png 7.7, spec-sheet 27.1, total 74.1
+
+render-compare: FAIL
+outputs kept in /var/folders/lv/cnbsxznj0z3c_3r74g6xr0h40000gq/T/render-compare-dsIr92
+done 1

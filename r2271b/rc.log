@@ -1,0 +1,9 @@
+render-compare: base-cli.sh src 2246a098788c616b5f31a49b991de224d58c5a97
+render-compare: BASE /Users/garthdb/.cache/sdd-render-compare/2246a098788c/bin/design-data
+                 root /Users/garthdb/.cache/sdd-render-compare/2246a098788c/src (2246a098788c)
+                PR   /Users/garthdb/.cache/sdd-render-compare/2246a098788c/bin/design-data
+                 root /Users/garthdb/.paseo/worktrees/059m7b51/feat-field-error-icons-1 (same CLI for both)
+components: 7 (--components)
+collections: 6 cases (items selected, unselected, disabled, mixed x selection options) in date-field 6
+matrix: 20131 cases total, 5020 run (--sample 4, seed 0); option-pair cover: 6165 of 8151 value pairs covered by the cases run
+NOTE: PR is 4 commit(s) behind origin/main: BASE is the merge base 2246a098788c, not the main tip, so main's own changes do not show as PR diffs.
