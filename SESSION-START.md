@@ -2,18 +2,36 @@
 
 Do these in order at the start of every session, before spawning anyone.
 
-1. `git -C ~/orch-kit pull --ff-only`. Label yourself so scheduled agents and the Grenda
-   session can find you: update_agent your own id with labels `{"orch.role": "orchestrator"}`
-   and a title "Orchestrator session N". Session ids change, so nothing hard-codes them.
-2. Read, from origin/main of spectrum-design-data (`git show origin/main:<path>`):
+1. Sync and identify yourself:
+   - `git -C ~/orch-kit pull --ff-only` and `(cd ~/orch-kit && bd dolt pull)` (orch-kit's
+     own beads, prefix `orch`; first time on this host:
+     `bd init --remote git+ssh://git@github.com/GarthDB/orch-kit.git -p orch --non-interactive`).
+   - update_agent your own id: labels `{"orch.role": "orchestrator"}`, title
+     "Orchestrator session N". Scheduled agents and other hosts find you by that label;
+     session ids change, so nothing hard-codes them.
+   - If the previous session is still running, it hands off to you (HANDOFF.md); do not
+     start work it still owns.
+2. Read, from origin/main of spectrum-design-data (`git show origin/main:<path>`, never the
+   stale shared checkout):
    - `.ai/rules/orchestrated-work.md`: the standing author and reviewer rules. Do NOT
      retype these into prompts. Workers read the file from their own worktree.
    - `.ai/prompts/author-prompt-template.md` and `reviewer-prompt-template.md`.
-3. Read `~/orch-kit/local-overlay.md`, `conflicts.md`, and the `## Promoted` and
-   `## Candidates` sections of `lessons.md`.
-4. Read the top of `~/orch-kit/handoff.md`.
-5. `bd ready`, then check every pair of tasks you plan to run in parallel against
-   `conflicts.md` before you spawn.
+3. Read `~/orch-kit/local-overlay.md` (hosts, capacity and CPU caps, schedules, merge
+   policy), `conflicts.md`, and the `## Promoted` and `## Candidates` sections of `lessons.md`.
+4. Read `~/orch-kit/handoff.md` (written by the previous session; HANDOFF.md says what is in it).
+5. Health checks; report a failure in your first message to Garth:
+   - asks: `asks_ask_list`. If the tools are missing, use `node ~/orch-kit/asks-cli.mjs`
+     (section below) and keep going.
+   - Grenda: `paseo --host "$PASEO_REMOTE_PAIR_URL" status` (env from `~/.paseo-remote.env`,
+     never printed) answers. If not, Grenda is probably overloaded: start nothing there until
+     it answers.
+   - schedules: `orch-retro-sweep` on the MacBook and `grenda-build-dir-sweep` on Grenda both
+     show as active (`paseo schedule ls`, with `--host` for Grenda), and their last runs
+     succeeded (`paseo schedule logs <id>`).
+   - There is NO Claude session on Grenda to do cleanup or fixes for you. Cleanup goes through
+     the authors and the Grenda schedule (After each PR closes, step 5).
+6. Count running authors per host (`paseo ls -g` and the same with `--host`), then fill to
+   capacity from `bd ready` (next section), checking each start against `conflicts.md`.
 
 ## Fill to capacity (standing rule, 2026-11-28)
 
