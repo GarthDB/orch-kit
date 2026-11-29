@@ -1,9 +1,5 @@
 # CLI: render and site honor manifest mode-set restrictions (load_visual_env)
 
-STATUS: ready
-HOST: grenda
-VARIANT: sdk
-CONFLICT: G5 (CLI-visible fix: bump only if no other CLI bump is in flight, else do not bump). G4 not touched (sdk/cli/src/main.rs only).
 
 Goal: a mode-set restriction in a platform manifest takes effect for render and site, as it already does in other commands.
 Bead: p6ga.8.43. Bead is not on Grenda: this text is the task. Verified on origin/main 2026-11-29: sdk/cli/src/main.rs line ~1621 (load_visual_env_for) calls manifest::apply_configured and drops the returned restrictions; lines ~2011, ~3632, ~3761, ~4905 capture them and loop over `for (mode_set, allowed) in &restrictions`.

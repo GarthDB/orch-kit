@@ -1,0 +1,10 @@
+# text-field: resolve the value content-color tie between the focus and keyboard-focus records
+
+Goal: the diagnostic 'ambiguous: 2 candidates remain after narrowing' for text-field value content-color goes away, with no pixel change.
+Bead: qkj5.293 (bd show qkj5.293: notes carry the decision)
+Decision (Garth A878 (a), 2026-11-28): keep the keyboard-focus record (token c2c538e0) as the text-field value content-color; pin the focus record (3a99a586, token f218dfd0) and the focus-hover record as the 'focus, not hover' and 'focus + hover' prop states, as the border records are. All candidates resolve to the same color (19,19,19 light, 242,242,242 dark): no pixel change expected. The pair named in the bead description (ce4a3827, 7a935bad) was corrected in the notes: re-derive the real tied records from the CLI diagnostic, do not trust the description.
+In scope: packages/design-data/relationships/text-field.json (value content-color records for part value: add the missing state/option pins the way the border records do: see text-field.json around lines 1661-1781 from #1949); components/text-field.json only if a state must be declared.
+Out of scope: any sdk/ change, other components, recipes, the focus naming question (A863: both names stay, a refines link is a separate task).
+Constraints: use the FRESH CLI first on PATH (the Homebrew 0.53 on this machine misreads data); first reproduce the diagnostic ('design-data render text-field' with a value set at keyboard focus, or the validate/relationship check that prints it) and show it gone after; renders byte-identical (render-compare text-field full matrix + --changed --sample 10); spec sheet before/after (rows may be restated by state: say each); legacy-verify and legacy-output unchanged; validate warnings before/after from commands on the final head; mutation check: remove one new pin and show the diagnostic returns.
+Precedent: #1949 (text-field border states), #2293 (tag-field state restatement), #2008 (where the tie was found).
+Stop if: the tie cannot be broken without changing a resolved color.

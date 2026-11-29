@@ -1,9 +1,5 @@
 # Number-field: add helpText option, bind value and help text in the recipe
 
-STATUS: ready
-HOST: local
-VARIANT: data
-CONFLICT: G1 (number-field fixtures only)
 
 Goal: stop the number-field recipe from borrowing the request label for the value (stopgap, PR 2026); the stepper/help-text parts get drawn in a follow-up slice.
 Bead: qkj5.296 (decision A252, 2026-11-21: add value and helpText options). Related, NOT this slice: qkj5.368 (stepper buttons, in-field-button, error icon, placeholder).

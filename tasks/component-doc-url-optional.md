@@ -1,9 +1,5 @@
 # component.schema: make meta.documentationUrl optional for platform-owned components
 
-STATUS: ready
-HOST: local
-VARIANT: data
-CONFLICT: none (schema + one platform component). Not G6.
 
 Goal: a platform-owned component with no public page (button-ios) omits documentationUrl, as proposal 014 says, instead of the foundation Button page stand-in.
 Bead: p6ga.8.56 (found in p6ga.8.47). Verified on origin/main 2026-11-29: packages/design-data-spec/schemas/component.schema.json line ~115 still has "required": ["category", "documentationUrl"].
