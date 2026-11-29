@@ -47,6 +47,14 @@ Before you write it, also:
   `bd dolt push` in spectrum-design-data and in `~/orch-kit`.
 - Send each running author or reviewer a short note: "the orchestrator session is changing;
   finish your current step and report as usual" (reports reach the new session by label).
+- Heartbeats belong to the agent that created them: yours stop working when you are
+  archived. List each one in handoff.md (id, cadence, prompt) so the new session recreates it,
+  then delete yours. Prefer a schedule that messages the orchestrator found by label, which
+  survives every handoff.
+- Finish notifications go to an agent's creator, so the new session does NOT get them from
+  agents you started. List those agents under In flight; the new session checks them with
+  get_agent_status / get_agent_activity whenever it wakes, until each one reports. Never give a
+  Grenda agent the pair URL to message the MacBook.
 - Take the `orch.role=orchestrator` label off yourself (update_agent: labels
   `{"orch.role": "orchestrator-retired"}`), so nothing routes to you after the new session
   labels itself.
@@ -73,7 +81,9 @@ Self-check, session <N+1>
 - Asks: MCP tools / asks-cli / broken.
 - Grenda reachable: yes/no. Schedules: orch-retro-sweep <state, last run>,
   grenda-build-dir-sweep <state, last run>.
-- Running authors: MacBook <n>/3, Grenda <n>/4. In flight from the handoff: <n> agents, <n> PRs.
+- Running authors: MacBook <n>/3, Grenda <n>/4. In flight from the handoff: <n> agents, <n> PRs
+  (checked by status, since their notifications go to the old session).
+- Heartbeats recreated from the handoff: <ids>, or none needed.
 - Standing rules I will apply: fill to capacity; engine serial per file; CPU caps in briefs;
   author self-cleanup on "PR merged: clean up"; questions block to asks; nightly retro.
 - First three actions: ...
