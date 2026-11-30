@@ -59,6 +59,25 @@ Before you write it, also:
   `{"orch.role": "orchestrator-retired"}`), so nothing routes to you after the new session
   labels itself.
 
+## Archiving the old session (read before you archive anything)
+
+Every orchestrator session lives in the SAME Paseo workspace ("Orchestrator", the repo checkout),
+and that workspace also holds scoping-memo agents. Archiving a workspace archives every agent in
+it, so one wrong call retires the old and the new session together (it has happened).
+
+- Archive the old session ONLY with `paseo_archive_agent <old agent id>` (agent id, never a
+  workspace). Do it from the NEW session, after the old one has confirmed it retired its label.
+- NEVER call `paseo_archive_workspace` (or `paseo workspace archive`) on the Orchestrator
+  workspace, and never on any workspace that contains your own agent. Check
+  `paseo_list_workspaces` first: if the target is the workspace whose cwd is the shared repo
+  checkout, stop.
+- Do not archive the old session until its last open ask is answered or moved (an ask answers to
+  its creator); the old session may be needed to forward one answer.
+- After archiving, confirm yourself with `paseo_get_agent_status <your id>` (not archived) and
+  `paseo ls -g` shows your agent running. If you are archived, Garth can restore you from the app.
+- Put scoping-memo and other helper agents in their own workspace, not the Orchestrator one, so
+  archiving them (agent or workspace) can never touch an orchestrator.
+
 ## 2. Start the new session
 
 Garth starts it (a new agent in the spectrum-design-data workspace on the MacBook, same
