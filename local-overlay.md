@@ -108,3 +108,9 @@ Engine PRs keep the A813 trial rules (to 2026-12-12). List every auto-merged PR 
 
 Cleanup never depends on a Claude session on Grenda: authors delete their own build dir on
 "PR merged: clean up" (SESSION-START step 5), and the Grenda schedule catches the rest.
+
+## Grenda concurrency (A940, 2026-11-30)
+Grenda (Mac Pro, Xeon W-3223, 8 cores / 16 threads, 32 GB) showed load 59/89/84. Cap: at most 3 agents
+(authors and reviewers together) running builds, tests or render-compare at once; briefs set
+CARGO_BUILD_JOBS=3 NEXTEST_TEST_THREADS=3 and render-compare --jobs 2. Replaces the earlier "4 authors".
+Before starting anything on Grenda count running build agents (idle ones do not count); check `uptime`.
