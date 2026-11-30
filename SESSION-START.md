@@ -11,6 +11,9 @@ Do these in order at the start of every session, before spawning anyone.
      session ids change, so nothing hard-codes them.
    - If the previous session is still running, it hands off to you (HANDOFF-PROTOCOL.md); do not
      start work it still owns.
+   - You retire the previous session by AGENT id only, never by workspace (HANDOFF-PROTOCOL.md,
+     "Archiving the old session"). Start scoping-memo agents in their own workspace, not the
+     Orchestrator one.
 2. Read, from origin/main of spectrum-design-data (`git show origin/main:<path>`, never the
    stale shared checkout):
    - `.ai/rules/orchestrated-work.md`: the standing author and reviewer rules. Do NOT
@@ -135,7 +138,9 @@ Do them by hand only if the schedule is not set up or a PR needs a same-day retr
    a. Send its author (if it is not archived) exactly: "PR merged: clean up". Its brief tells it
       to delete its own CARGO_TARGET_DIR and scratch and report the GB freed. Wait for that
       one-line reply (one turn).
-   b. Then archive its workspace (removes the worktree and archives its agents): MacBook
+   b. Then archive its workspace (removes the worktree and archives its agents). NEVER the shared
+      Orchestrator workspace or any workspace containing your own agent (HANDOFF-PROTOCOL.md,
+      "Archiving the old session"); check the cwd first. MacBook
       `paseo_archive_workspace <wks>`; Grenda `paseo --host "$PASEO_REMOTE_PAIR_URL" workspace
       archive <wks>`.
    c. If the author was already archived, MacBook: `rm -rf ~/sdd-targets/<slug>` (exact path).
