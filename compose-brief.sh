@@ -62,6 +62,7 @@ HARD RULES: never call asks_*, never run gh pr merge, never git stash. You are a
 Read .ai/rules/orchestrated-work.md (from origin/main if your branch predates it) first and follow it. It is the full rule set; this prompt does not repeat it.
 ${env_line}
 ${variant_line}
+Long jobs: the shell tool moves a command that exceeds its timeout to the background. For anything that can run longer than 2 minutes (render-compare, pr-gate, builds) pass an explicit long timeout (milliseconds, e.g. 3600000) or start it with nohup writing to a log and poll with sleep inside the SAME turn until it exits, then read the log. NEVER end your turn while a job runs: the result is lost and the orchestrator must re-prompt you.
 Gate: tools/pr-gate/pr-gate.sh after your last commit and after every merge of origin/main; paste its summary table in the PR body.
 Cleanup: keep your build dir and worktree between rounds. When the orchestrator sends "PR merged: clean up", delete exactly your CARGO_TARGET_DIR (rm -rf on that one path, never a glob) and your own mktemp scratch, report the GB freed and df -h of that volume in one line, and end your turn. The orchestrator then archives your workspace, which removes the worktree.
 
@@ -78,12 +79,13 @@ HARD RULES: never call asks_*, never run gh pr merge, never git stash. You are a
 Read .ai/rules/orchestrated-work.md (Reviewer section, and the Author gates it refers to) and follow it.
 ${env_line}
 Variant: ${variant_line}
+Long jobs: the shell tool moves a command that exceeds its timeout to the background. For anything that can run longer than 2 minutes (render-compare, pr-gate, builds) pass an explicit long timeout (milliseconds, e.g. 3600000) or start it with nohup writing to a log and poll with sleep inside the SAME turn until it exits, then read the log. NEVER end your turn while a job runs: the result is lost and the orchestrator must re-prompt you.
 Run tools/pr-gate/pr-gate.sh on the PR head and compare its table with the one in the PR body.
 
 $(cat "$task")
 
 ${report_line}
-Final message: first line VERDICT: APPROVE | CHANGES | BLOCK. Next: ${questions_spec}
+Final message: the VERY FIRST line is VERDICT: APPROVE | CHANGES | BLOCK (nothing before it; a message without it is re-requested). Next: ${questions_spec}
 Then severity-ranked findings, each tagged with a category from ~/orch-kit/retro.md, then the report path.
 EOF
 else
