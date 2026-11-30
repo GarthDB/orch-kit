@@ -45,6 +45,13 @@ tooling only (no sdk/ engine change, no Cargo bump, no requires.cli, not a relea
 mergeStateStatus CLEAN and checks green, re-checked right before; no open decision ask.
 Everything else is a merge ask. Releases and requires.cli bumps are always Garth's click.
 
+Widened 2026-11-30 (A936 yes): data-only and docs-only PRs may also merge when the only non-green
+check is the advisory Render compare (red or cancelled at its cap), provided the reviewer's
+APPROVE verdict lists the expected render and sheet diffs and says they match the intent, every
+required check is green (Rust, Node, CLI minimum gate, Lint Changesets, CI Targets Guard, CLA),
+there is no spec or schema text, no Cargo or requires.cli change and no open decision ask.
+Engine PRs keep the A813 trial rules (to 2026-12-12). List every auto-merged PR in the next reply.
+
 ## Variant lines for compose-brief.sh
 
 - data: "Data-only PR: no sdk/ source change (sdk/core/tests fixtures are fine), no Cargo
