@@ -53,6 +53,11 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Evidence: "`check_relations` has no negative test ... Remove the call: 58 passed (SURVIVES)" (2244-reviewer-r1).
 - Proposed rule (Author: behavior contracts): "Each new runner assertion or validation branch gets a failing fixture or tmp-suite test; removing the call or ignoring one field must fail a test."
 
+### L-16 Strip GitHub autolinks pasted into rule files
+- Count: 1 (#2314). Category: pr-body-or-changeset.
+- Evidence: "contain `[`3600000`](https://github.com/adobe/spectrum-design-data/commit/3600000)`: GitHub's commit-hash autolink got pasted into the rule file" (2314-reviewer-r1).
+- Proposed rule (Author: rule/doc edits): "After pasting text from GitHub, grep the diff for `](https://github.com/` autolinks around bare numbers and replace them with plain text before `pnpm ai:sync`."
+
 ## Ignored rules (already in orchestrated-work.md, broken anyway)
 
 - "Never `git stash`": 9315 "I ran `git stash` by mistake". 1 occurrence.

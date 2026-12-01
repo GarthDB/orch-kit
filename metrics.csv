@@ -22,3 +22,4 @@ pr,date,slice,kind,rounds,reviewer_verdicts,ci_first_pass,findings,notes
 2310,2026-12-01,side-navigation behavior contract,data,1,unknown,yes,not-worker-caused,timeline-unread; no round files; reviewer agent 111feba unreadable (tool bridge); CI final state green, no red-run findings available
 2311,2026-12-01,item-addressed key fallthrough,sdk,1,unknown,yes,not-worker-caused,timeline-unread; no round files; reviewer agent e79ed3d unreadable; cancelled runs are superseded pushes
 2312,2026-12-01,behavior contracts breadcrumbs+steplist,data,1,unknown,yes,not-worker-caused,timeline-unread; no round files; reviewer agent 29e9eeb unreadable; several cancelled CI runs (superseded)
+2314,2026-12-01,pr-gate long-job rule + latency flake row,tooling,1,CHANGES,yes,pr-body-or-changeset,reviewer r1 only (1 should-fix: autolink in rule file); no author timeline; no later verdict recorded; pr-gate rows not headed with sha
