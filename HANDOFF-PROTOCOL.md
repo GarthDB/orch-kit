@@ -80,8 +80,12 @@ it, so one wrong call retires the old and the new session together (it has happe
 
 ## 2. Start the new session
 
-Garth starts it (a new agent in the spectrum-design-data workspace on the MacBook, same
-provider and model as before), or the outgoing session does with create_agent. First prompt:
+Garth starts it (a new agent on the MacBook, same provider and model as before), or the outgoing
+session does with create_agent. Put the successor in its OWN new workspace (paseo_create_workspace,
+local checkout of the repo or a worktree), NOT in the shared "Orchestrator" workspace: sessions that
+share a workspace can be archived together, and every slice workspace is a child of the
+"Orchestrator" workspace (parentWorkspaceId), which `workspace archive` ("archive a workspace and
+everything it owns") may take with it. First prompt:
 
 ```
 You are Orchestrator session <N+1> for spectrum-design-data. Follow ~/orch-kit/SESSION-START.md
