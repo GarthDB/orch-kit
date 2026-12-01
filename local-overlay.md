@@ -121,3 +121,13 @@ building. Cap: at most 3 agents (authors and reviewers together; raised from 2 o
 once; briefs set CARGO_BUILD_JOBS=3 NEXTEST_TEST_THREADS=3 and render-compare --jobs 2. Idle agents and read-only
 memo agents do not count. Before starting a build-running agent check `uptime`: if the 1-minute load is above 10,
 wait for one to finish. Garth chose 3 (A946); watch the load: if it stays above 10 with 3, tell him.
+
+## Merge-race check before any auto-merge (2026-12-01)
+Two contract PRs each added a facet with id `current` to registry/facets.json, each passed its own CI, and I merged
+them back to back: main failed `Duplicate IDs found: current` (design-data:validate-registry) and every open PR's
+Rust job failed until a fix landed. Rule: before ANY merge by the orchestrator, (1) `git fetch` and compare the PR's
+merge-base with origin/main; if main has moved since the PR's last CI run AND the PR touches a shared registry file
+(packages/design-data/registry/*.json, sdk/core/src/registry_data.rs, behaviors/bindings/web.json, a changeset-free
+shared fixture), update the branch (merge origin/main into it, or ask the author to) and wait for the Rust job to pass
+on the new head; (2) after each merge that touches those files, wait for main's CI before merging the next such PR
+(one at a time). Applies to every auto-merge (A707, A813, A936).
