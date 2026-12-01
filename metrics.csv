@@ -19,3 +19,4 @@ pr,date,slice,kind,rounds,reviewer_verdicts,ci_first_pass,findings,notes
 2247,2026-11-28,collection slot demo,data,2,APPROVE,yes,shared-file-conflict;env-friction,author r2 nits; Render compare cancelled at 25 min cap; Cargo 0.63.10 bump race with #2244 (G5)
 2244,2026-11-28,behavior contract relations,data,2,CHANGES,yes,vacuous-test;pr-body-or-changeset;shared-file-conflict,round 2 verdict not recorded (author r2 file only); mutation rule ignored; Cargo bump race (G5)
 2250,2026-11-28,date-picker closed state recipe,data,2,CHANGES,yes,pr-body-or-changeset;gate-mismatch,r2 sent for body counts/pr-gate table/stale notes; CI green first pass; 2 pr-gate failures were reviewer-host env
+2310,2026-12-01,side-navigation behavior contract,data,1,unknown,yes,not-worker-caused,timeline-unread; no round files; reviewer agent 111feba unreadable (tool bridge); CI final state green, no red-run findings available
