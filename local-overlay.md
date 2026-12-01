@@ -30,7 +30,7 @@ Facts that are true for this setup but do not belong in the public repo.
   | Host | Hardware | Build dir | Run here | Limit |
   |---|---|---|---|---|
   | Grenda | 16 cores, 32 GB, FERRIS-DATA 1.5 TB | /Volumes/FERRIS-DATA/targets/<slug> | engine (sdk/) slices, heavy Rust, render-compare runs | 4 authors, each capped at 4 build jobs and 4 test threads, render-compare --jobs 2. On 2026-11-28, 3 uncapped authors plus a gate drove the load average to 144 and the daemon dropped off the relay. Raise only while `uptime` stays under about 24. Enforced for cargo by `~/.cargo/config.toml` ([build] jobs = 6, all cargo on Grenda); nextest threads and render-compare --jobs are still instructions in the brief. |
-  | MacBook | M4 Max 16 cores, 48 GB, 110 GB free on Garth's personal disk | ~/sdd-targets/<slug> + sccache | data slices (recipes, contracts) that need Figma, reviewers, orchestrator, epic leads | at most 2 agents building, testing or running render-compare at once (cap 2026-12-01); delete ~/sdd-targets/<slug> on merge |
+  | MacBook | M4 Max 16 cores, 48 GB, 110 GB free on Garth's personal disk | ~/sdd-targets/<slug> + sccache | data slices (recipes, contracts) that need Figma, reviewers, orchestrator, epic leads | at most 3 agents building, testing or running render-compare at once (cap raised to 3 on 2026-12-01, A946); delete ~/sdd-targets/<slug> on merge |
 
   Placement: work that needs Figma goes to the MacBook (the token is only there, so the author
   compares Figma itself and source conflicts surface before review, not after). Engine and
@@ -117,7 +117,7 @@ Before starting anything on Grenda count running build agents (idle ones do not 
 
 ## MacBook concurrency (2026-12-01)
 The MacBook (M4 Max, 16 threads, 48 GB) is Garth's working machine and showed load 13 to 17 with three agents
-building. Cap: at most 2 agents (authors and reviewers together) building, testing or running render-compare at
+building. Cap: at most 3 agents (authors and reviewers together; raised from 2 on 2026-12-01 by A946) building, testing or running render-compare at
 once; briefs set CARGO_BUILD_JOBS=3 NEXTEST_TEST_THREADS=3 and render-compare --jobs 2. Idle agents and read-only
 memo agents do not count. Before starting a build-running agent check `uptime`: if the 1-minute load is above 10,
-wait for one to finish. Replaces the earlier "3 builds at once".
+wait for one to finish. Garth chose 3 (A946); watch the load: if it stays above 10 with 3, tell him.
