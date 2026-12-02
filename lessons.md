@@ -58,6 +58,16 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Evidence: "contain `[`3600000`](https://github.com/adobe/spectrum-design-data/commit/3600000)`: GitHub's commit-hash autolink got pasted into the rule file" (2314-reviewer-r1).
 - Proposed rule (Author: rule/doc edits): "After pasting text from GitHub, grep the diff for `](https://github.com/` autolinks around bare numbers and replace them with plain text before `pnpm ai:sync`."
 
+### L-17 No internal ids in the PR body
+- Count: 1 (#2327). Category: decision-id-leak.
+- Evidence: "should-fix (process/public-repo hygiene): PR body contains internal ids (A953, bead id); pr-gate body scan fails" (2327-reviewer-r1). Reviewer verdict APPROVE, so cost was a fix, not a round.
+- Proposed rule (Author: PR body): "The repo is public: no ask ids (A###), bead ids or decision ids in the PR body or changeset. Run the pr-gate body scan and read its result before opening."
+
+### L-18 render-compare FAILs on an expected new spec-sheet row
+- Count: 1 (#2327). Category: engine-gap.
+- Evidence: "render-compare --changed ... FAIL flag comes only from picker and combo-box spec sheets gaining one row (`items | array`)" (CI Render compare job red, run 46668528141).
+- Proposed change (tooling, not a rule): render-compare treats a gained Options row as expected when the PR adds the option, or accepts an EXPECTED block in the PR body, so a new option does not turn CI red.
+
 ## Ignored rules (already in orchestrated-work.md, broken anyway)
 
 - "Never `git stash`": 9315 "I ran `git stash` by mistake". 1 occurrence.
