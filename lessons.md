@@ -68,6 +68,12 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Evidence: "render-compare --changed ... FAIL flag comes only from picker and combo-box spec sheets gaining one row (`items | array`)" (CI Render compare job red, run 46668528141).
 - Proposed change (tooling, not a rule): render-compare treats a gained Options row as expected when the PR adds the option, or accepts an EXPECTED block in the PR body, so a new option does not turn CI red.
 
+### L-19 Every PR body edit re-runs Render compare
+- Count: 2 (#2379 and #2385, 2026-12-03). Category: env-friction.
+- Evidence: render-compare.yml reruns on `edited` events when the body changed (it carries the Expected diffs) and cancels the previous run (concurrency cancel-in-progress). Engine PRs take 14 to 22 minutes, so each body fix restarted a long run; several runs were cancelled; #2379 had already passed on its exact head when a later body edit started a second run.
+- Proposed rule (Author): "Edit the PR body only before the last push, or batch your body edits in one `gh pr edit`: every body edit re-runs Render compare and cancels the run in progress."
+- Status: PR proposed 2026-12-03 (ask A37, no workflow change).
+
 ## Ignored rules (already in orchestrated-work.md, broken anyway)
 
 - "Never `git stash`": 9315 "I ran `git stash` by mistake". 1 occurrence.
