@@ -131,3 +131,14 @@ merge-base with origin/main; if main has moved since the PR's last CI run AND th
 shared fixture), update the branch (merge origin/main into it, or ask the author to) and wait for the Rust job to pass
 on the new head; (2) after each merge that touches those files, wait for main's CI before merging the next such PR
 (one at a time). Applies to every auto-merge (A707, A813, A936).
+
+## Neon shadow-review trial (A44, 2026-12-02)
+On the next 2-3 PRs, run a Gemini 4 Neon reviewer (opencode/github-copilot/gemini-4-neon) with the same brief next to the Claude reviewer. Claude verdict decides; compare findings, false alarms, misses; report. First candidate: the hd0g.34.10 PR. Credit multiplier unknown: Garth checks billing.
+
+Neon trial #1 (PR 2360, data-only reviewer): verdict APPROVE = Claude. Same findings (changeset tab-stop wording nit, body table) plus: mutated all 3 components and an inverted skipAll (Claude: one other component), noted BEHIND. No false alarms, no misses vs Claude. Slower (cold build on busy Grenda, not model). Credit cost: unknown.
+
+Neon trial #2 (PR 2362, calendar contract reviewer): both CHANGES. Neon alone: root isDisabled dead (adversarial vector proved it). Claude alone: Keyboard-table regression vs base, extra surviving mutants (role cell, focus), ARIA "false" difference, spec line "no component uses it yet", stale body sha. Both: React Aria Home/End and Ctrl+Home/End conflict, missing gridcell Enter/Space binding, wrap/selectOnMove/allowsEmpty survivors. Verdict: comparable; each caught one thing the other did not. Cost: see opencode stats.
+
+Neon trial #3 (PR 2365, engine refactor reviewer): Claude APPROVE (with should-fix: replay test weaker, body overstates), Neon CHANGES with the ROOT CAUSE (replay() skips Status::Fail, so a step_at bug is silently skipped; mutation proof). Both found: BEHIND, pr-gate header missing, from_parts pub(super) vs pub(crate) nit (Claude). Neon sharper on the substantive defect; both behavior-neutrality checks identical (1206 passed, trace cmp). Cost: opencode stats today Neon $3.22/60 steps before this run.
+
+Neon policy (A61, 2026-12-03): trial over. Neon is cheaper in credits (Garth checked). Use Neon as a SECOND reviewer on engine/Rust PRs next to Claude; Claude alone on data/docs PRs with an occasional Neon spot check (about 1 in 4); revisit in a week (2026-12-10). Claude verdict still decides merges.

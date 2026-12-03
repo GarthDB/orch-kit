@@ -19,7 +19,7 @@ agent's finish report.
   (`paseo_get_agent_status` on yourself). Session N+1 uses the same ones. As of session 11:
   provider `opencode/github-copilot/claude-sonnet-5.5`, mode `build`, thinking default,
   cwd `/Users/garthdb/repos/spectrum-design-data`, workspace `wks_3b7af42b984297c8` (the
-  "Orchestrator" local-checkout workspace), background false.
+  shared "Orchestrator" local-checkout workspace: do NOT put the successor in it), background false.
 - Not the same as the generic `paseo-handoff` skill: this one is the orchestrator protocol
   (label, schedules, in-flight agents). If both match, use this one.
 
@@ -52,7 +52,10 @@ Only one agent may hold `orch.role=orchestrator` at a time: the schedules messag
 holds it.
 
 1. Retire yourself: update_agent your own id, labels `{"orch.role": "orchestrator-retired"}`.
-2. Start session N+1 with create_agent: provider (as above), workspaceId (as above),
+2. Create a NEW workspace for the successor first (paseo_create_workspace, isolation local on the repo
+   checkout or a worktree; NEVER reuse your own shared "Orchestrator" workspace: sessions that share a
+   workspace can be archived together; HANDOFF-PROTOCOL.md section 2). Then start session N+1 with
+   create_agent: provider (as above), workspaceId = the NEW workspace,
    title "Orchestrator session <N+1>", settings `{ modeId: "build" }`, no labels (it labels
    itself in SESSION-START step 1), and this initialPrompt, exactly:
 
