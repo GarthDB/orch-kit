@@ -49,8 +49,8 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Proposed rule (Author: PR body): "Every number or 'no new X' claim in the PR body is pasted from a command run on the final head, before and after. Re-check after merging main. Update anatomyReview.notes when the data reverses them."
 
 ### L-15 New runner/validator checks need a negative test per branch
-- Count: 1 (#2244). Category: vacuous-test.
-- Evidence: "`check_relations` has no negative test ... Remove the call: 58 passed (SURVIVES)" (2244-reviewer-r1).
+- Count: 2 (#2244, #2352). Category: vacuous-test.
+- Evidence: "`check_relations` has no negative test ... Remove the call: 58 passed (SURVIVES)" (2244-reviewer-r1). #2352: "SURVIVED (both): hasHelpText list without `null` ... no vector uses helpText: null" (2352-reviewer-r1); fixed by commit "pin null help text".
 - Proposed rule (Author: behavior contracts): "Each new runner assertion or validation branch gets a failing fixture or tmp-suite test; removing the call or ignoring one field must fail a test."
 
 ### L-16 Strip GitHub autolinks pasted into rule files
