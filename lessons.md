@@ -72,7 +72,7 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Count: 2 (#2379 and #2385, 2026-12-03). Category: env-friction.
 - Evidence: render-compare.yml reruns on `edited` events when the body changed (it carries the Expected diffs) and cancels the previous run (concurrency cancel-in-progress). Engine PRs take 14 to 22 minutes, so each body fix restarted a long run; several runs were cancelled; #2379 had already passed on its exact head when a later body edit started a second run.
 - Proposed rule (Author): "Edit the PR body only before the last push, or batch your body edits in one `gh pr edit`: every body edit re-runs Render compare and cancels the run in progress."
-- Status: PR proposed 2026-12-03 (ask A37, no workflow change).
+- Status: PR 2386 merged 2026-12-03 (ask A37, no workflow change). Promoted.
 
 ## Ignored rules (already in orchestrated-work.md, broken anyway)
 
