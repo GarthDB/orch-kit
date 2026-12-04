@@ -48,11 +48,6 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Existing rule nearby: "Gates, with the commands actually run" (orchestrated-work.md); too general. #2250 also lacked a pr-gate table and left stale anatomyReview.notes.
 - Proposed rule (Author: PR body): "Every number or 'no new X' claim in the PR body is pasted from a command run on the final head, before and after. Re-check after merging main. Update anatomyReview.notes when the data reverses them."
 
-### L-15 New runner/validator checks need a negative test per branch
-- Count: 4 (#2244, #2352, #2375, #2374). Category: vacuous-test.
-- Evidence: "`check_relations` has no negative test ... Remove the call: 58 passed (SURVIVES)" (2244-reviewer-r1). #2352: "SURVIVED (both): hasHelpText list without `null` ... no vector uses helpText: null" (2352-reviewer-r1); fixed by commit "pin null help text". #2375: "removing ONLY the `disabled` guard on the tree `collapse` transition: 1272/1272 pass" (2375-reviewer-r1), fixed by commit "a disabled tree row does not collapse". #2374: reviewer verdict summary "3 surviving mutations" then commit "harden one-shot args, PNG naming and tests" (2374-reviewer-r1 is a one-line pointer; timeline unreadable).
-- Proposed rule (Author: behavior contracts): "Each new runner assertion or validation branch gets a failing fixture or tmp-suite test; removing the call or ignoring one field must fail a test."
-
 ### L-16 Strip GitHub autolinks pasted into rule files
 - Count: 1 (#2314). Category: pr-body-or-changeset.
 - Evidence: "contain `[`3600000`](https://github.com/adobe/spectrum-design-data/commit/3600000)`: GitHub's commit-hash autolink got pasted into the rule file" (2314-reviewer-r1).
@@ -103,3 +98,4 @@ under Ignored rules.
   Later evidence (before the rule existed, so not an ignore): #2218 B4 added a `header` part
   against reviewed anatomy (review-2218.md).
 - L-12 Point `$ref` at the token uuid of its own scale or state: PR #2254, merged 2026-11-28.
+- L-15 Each new runner assertion or validation branch needs a failing fixture or tmp-suite test: PR #2403, merged 2026-12-04.
