@@ -1,4 +1,4 @@
-STATUS: stale-suspect
+STATUS: ready (re-verified 2026-12-04: 20.17.0 still pinned; PRs 2279 and 2305 merged)
 HOST: local
 VARIANT: quick-fix
 CONFLICT: none of G1-G6; touches .github/workflows (same files as ci-actions-node24 and release-setup-node-v5-fix: start after both merge)
