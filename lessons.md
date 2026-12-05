@@ -54,12 +54,12 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Proposed rule (Author: rule/doc edits): "After pasting text from GitHub, grep the diff for `](https://github.com/` autolinks around bare numbers and replace them with plain text before `pnpm ai:sync`."
 
 ### L-17 No internal ids in the PR body
-- Count: 1 (#2327). Category: decision-id-leak.
-- Evidence: "should-fix (process/public-repo hygiene): PR body contains internal ids (A953, bead id); pr-gate body scan fails" (2327-reviewer-r1). Reviewer verdict APPROVE, so cost was a fix, not a round.
+- Count: 3 (#2327, #2398, #2399). Category: decision-id-leak.
+- Evidence: "should-fix (process/public-repo hygiene): PR body contains internal ids (A953, bead id); pr-gate body scan fails" (2327-reviewer-r1). Reviewer verdict APPROVE, so cost was a fix, not a round. #2398: "pr-gate row 'PR body scan FAIL internal id in PR body (hd0g.17.8)'" (2398-reviewer-r1, CHANGES). #2399: "BLOCKER (process): PR body names bead spectrum-design-data-p6ga.21.24.3.2; pr-gate PR body scan FAIL" (2399-reviewer-r1, CHANGES; a round).
 - Proposed rule (Author: PR body): "The repo is public: no ask ids (A###), bead ids or decision ids in the PR body or changeset. Run the pr-gate body scan and read its result before opening."
 
 ### L-18 render-compare FAILs on an expected new spec-sheet row
-- Count: 1 (#2327). Category: engine-gap.
+- Count: 2 (#2327, #2399). Category: engine-gap. #2399 r2: "Render compare CI FAIL ... spec-sheet rows lost 12 / gained 6, all in illustrated-message; harness needs expectations" (2399-reviewer-r2); fix was a render-compare-expect block, and it cost round 2.
 - Evidence: "render-compare --changed ... FAIL flag comes only from picker and combo-box spec sheets gaining one row (`items | array`)" (CI Render compare job red, run 46668528141).
 - Proposed change (tooling, not a rule): render-compare treats a gained Options row as expected when the PR adds the option, or accepts an EXPECTED block in the PR body, so a new option does not turn CI red.
 
@@ -68,6 +68,11 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Evidence: render-compare.yml reruns on `edited` events when the body changed (it carries the Expected diffs) and cancels the previous run (concurrency cancel-in-progress). Engine PRs take 14 to 22 minutes, so each body fix restarted a long run; several runs were cancelled; #2379 had already passed on its exact head when a later body edit started a second run.
 - Proposed rule (Author): "Edit the PR body only before the last push, or batch your body edits in one `gh pr edit`: every body edit re-runs Render compare and cancels the run in progress."
 - Status: PR 2386 merged 2026-12-03 (ask A37, no workflow change). Promoted.
+
+### L-20 Flat scope field wins over scope.options in every reader
+- Count: 1 (#2399). Category: state-precedence.
+- Evidence: "row_conditions() inserts flat keys first, then scope.options (overwriting) ... scope::descriptive() lets flat win" (2399-neon-r1 and reviewer-r1: precedence untested, swap kept all 18 tests green).
+- Proposed rule (Author: engine/data readers): "A new reader of scope fields lets the flat field win over scope.options, as scope::descriptive() does. Add a test with the same key in both holding different values."
 
 ## Ignored rules (already in orchestrated-work.md, broken anyway)
 
