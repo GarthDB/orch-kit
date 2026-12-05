@@ -54,6 +54,7 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Proposed rule (Author: rule/doc edits): "After pasting text from GitHub, grep the diff for `](https://github.com/` autolinks around bare numbers and replace them with plain text before `pnpm ai:sync`."
 
 ### L-17 No internal ids in the PR body
+- Status: PROMOTED 2026-12-05 (PR 2424 merged, ask A51/A52).
 - Count: 3 (#2327, #2398, #2399). Category: decision-id-leak.
 - Evidence: "should-fix (process/public-repo hygiene): PR body contains internal ids (A953, bead id); pr-gate body scan fails" (2327-reviewer-r1). Reviewer verdict APPROVE, so cost was a fix, not a round. #2398: "pr-gate row 'PR body scan FAIL internal id in PR body (hd0g.17.8)'" (2398-reviewer-r1, CHANGES). #2399: "BLOCKER (process): PR body names bead spectrum-design-data-p6ga.21.24.3.2; pr-gate PR body scan FAIL" (2399-reviewer-r1, CHANGES; a round).
 - Proposed rule (Author: PR body): "The repo is public: no ask ids (A###), bead ids or decision ids in the PR body or changeset. Run the pr-gate body scan and read its result before opening."
