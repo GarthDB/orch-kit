@@ -60,7 +60,7 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Proposed rule (Author: PR body): "The repo is public: no ask ids (A###), bead ids or decision ids in the PR body or changeset. Run the pr-gate body scan and read its result before opening."
 
 ### L-18 render-compare FAILs on an expected new spec-sheet row
-- Count: 2 (#2327, #2399). Category: engine-gap. #2399 r2: "Render compare CI FAIL ... spec-sheet rows lost 12 / gained 6, all in illustrated-message; harness needs expectations" (2399-reviewer-r2); fix was a render-compare-expect block, and it cost round 2.
+- Count: 3 (#2327, #2399, #2422). Category: engine-gap. #2422: render-compare job red on two runs, no error line in the failed log; reviewer: "Tool prints FAIL for those, intended" (36 date-picker sheet scenes differ by design; 2422-reviewer-r1), no round cost. #2399 r2: "Render compare CI FAIL ... spec-sheet rows lost 12 / gained 6, all in illustrated-message; harness needs expectations" (2399-reviewer-r2); fix was a render-compare-expect block, and it cost round 2.
 - Evidence: "render-compare --changed ... FAIL flag comes only from picker and combo-box spec sheets gaining one row (`items | array`)" (CI Render compare job red, run 46668528141).
 - Proposed change (tooling, not a rule): render-compare treats a gained Options row as expected when the PR adds the option, or accepts an EXPECTED block in the PR body, so a new option does not turn CI red.
 
@@ -69,6 +69,11 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Evidence: render-compare.yml reruns on `edited` events when the body changed (it carries the Expected diffs) and cancels the previous run (concurrency cancel-in-progress). Engine PRs take 14 to 22 minutes, so each body fix restarted a long run; several runs were cancelled; #2379 had already passed on its exact head when a later body edit started a second run.
 - Proposed rule (Author): "Edit the PR body only before the last push, or batch your body edits in one `gh pr edit`: every body edit re-runs Render compare and cancels the run in progress."
 - Status: PR 2386 merged 2026-12-03 (ask A37, no workflow change). Promoted.
+
+### L-21 Schema, spec text and runner agree on each new contract field
+- Count: 1 (#2419). Category: gate-mismatch.
+- Evidence: "`tick` with `in: alias` is documented in the spec and supported by the runner, but rejected by `behavior.schema.json`" (2419-reviewer-neon-r1, CHANGES; claude r1 also CHANGES on spec text contradicting the limit). Fixed in round 2.
+- Proposed rule (Author: behavior contracts): "A new step or field is added to the schema, the spec text and the runner together. Add a validate-behaviors vector that uses it and a rejection vector for a malformed value."
 
 ### L-20 Flat scope field wins over scope.options in every reader
 - Count: 1 (#2399). Category: state-precedence.
@@ -81,6 +86,9 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - "Report only commands you actually ran": 1b59 "I did not diff the list" (disclosed). OK.
 - "Mutation check for every new behavior or binding" (rule since #2205, 2026-11-26): #2244 opened 2026-11-28; survived mutations in check_relations (2244-reviewer-r1). 1 occurrence.
 - "Every number or 'no new X' claim in the PR body is pasted from a command run on the final head" (L-14, promoted 2026-11-29): #2375 (opened 2026-12-03) 2375-reviewer-r2: "'behavior test --all: 1272 passed' is stale; head gives 1273 passed ... pr-gate table header says 9d5611aaf, but the head is 480e5b423 after the main merge". 1 occurrence.
+- "Mutation check for every new behavior or binding": #2419 (2026-12-05) 2419-neon-r1: `start_composed_sets_a_composed_option` "survives mutating `start.composed` away" (vacuous-test; fixed in r2). 2 occurrences with #2244.
+- L-14 PR body numbers: #2421 (2026-12-05) 2421-reviewer-r1: "PR body omits SPEC-066/069/071 deltas" (low, no round). 2 occurrences with #2375.
+- L-6 Copy the precedent exactly: #2426 (2026-12-05) 2426-reviewer-r1: deprecatedIn "15.9.1" is the released version; precedent #1503 used the NEXT release (nit, no round). 1 occurrence.
 
 ## Not worker-caused (route to beads, not lessons)
 
