@@ -60,7 +60,7 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Proposed rule (Author: PR body): "The repo is public: no ask ids (A###), bead ids or decision ids in the PR body or changeset. Run the pr-gate body scan and read its result before opening."
 
 ### L-18 render-compare FAILs on an expected new spec-sheet row
-- Count: 3 (#2327, #2399, #2422). Category: engine-gap. #2422: render-compare job red on two runs, no error line in the failed log; reviewer: "Tool prints FAIL for those, intended" (36 date-picker sheet scenes differ by design; 2422-reviewer-r1), no round cost. #2399 r2: "Render compare CI FAIL ... spec-sheet rows lost 12 / gained 6, all in illustrated-message; harness needs expectations" (2399-reviewer-r2); fix was a render-compare-expect block, and it cost round 2.
+- Count: 4 (#2327, #2399, #2422, #2442). Category: engine-gap. #2442: Render compare red on the head; claude r1: "Reported FAIL only because of scene 1207 + sheet row/pages diffs (expected, owner-accepted metadata gate)" (2442-reviewer-r1), no round cost. #2422: render-compare job red on two runs, no error line in the failed log; reviewer: "Tool prints FAIL for those, intended" (36 date-picker sheet scenes differ by design; 2422-reviewer-r1), no round cost. #2399 r2: "Render compare CI FAIL ... spec-sheet rows lost 12 / gained 6, all in illustrated-message; harness needs expectations" (2399-reviewer-r2); fix was a render-compare-expect block, and it cost round 2.
 - Evidence: "render-compare --changed ... FAIL flag comes only from picker and combo-box spec sheets gaining one row (`items | array`)" (CI Render compare job red, run 46668528141).
 - Proposed change (tooling, not a rule): render-compare treats a gained Options row as expected when the PR adds the option, or accepts an EXPECTED block in the PR body, so a new option does not turn CI red.
 
@@ -80,6 +80,16 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Evidence: "row_conditions() inserts flat keys first, then scope.options (overwriting) ... scope::descriptive() lets flat win" (2399-neon-r1 and reviewer-r1: precedence untested, swap kept all 18 tests green).
 - Proposed rule (Author: engine/data readers): "A new reader of scope fields lets the flat field win over scope.options, as scope::descriptive() does. Add a test with the same key in both holding different values."
 
+### L-22 Update component baselines.json when recipe lint counts move
+- Count: 1 (#2442). Category: gate-mismatch.
+- Evidence: "`Rust` failed on recipe_lint_baseline ... SPEC-130 switch: 9 warnings, baseline allows 0 ... baselines.json was not updated in the PR" (2442-reviewer-n-r1, CHANGES; cost round 2). Claude r1 APPROVED and missed it.
+- Proposed rule (Author: data/recipe changes): "After a recipe or visuals change, run `cargo test -p design-data-core --test recipe_lint_baseline` and update the component's baselines.json (UPDATE_RECIPE_BASELINE=1) for lowered and new SPEC counts."
+
+### L-23 Extractors need guards against silent under-extraction
+- Count: 1 (#2446). Category: vacuous-test (silent under-extraction).
+- Evidence: "Renaming `token(` to `tk(` ... leaves names=1771 ... exit 0, with tokenCalls falling from 465 to 0 (reproduced)" (2446-reviewer-r1, CHANGES); neon: "`export const <name>Token` silently under-extracts" (2446-reviewer-n-r1, CHANGES).
+- Proposed rule (Author: extractors/scanners): "Every scanner that parses source by pattern fails (nonzero exit) when a known construct, import alias or helper form is present but unmatched. Add a test that renames or aliases a helper and expects failure."
+
 ## Ignored rules (already in orchestrated-work.md, broken anyway)
 
 - "Never `git stash`": 9315 "I ran `git stash` by mistake". 1 occurrence.
@@ -89,6 +99,8 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - "Mutation check for every new behavior or binding": #2419 (2026-12-05) 2419-neon-r1: `start_composed_sets_a_composed_option` "survives mutating `start.composed` away" (vacuous-test; fixed in r2). 2 occurrences with #2244.
 - L-14 PR body numbers: #2421 (2026-12-05) 2421-reviewer-r1: "PR body omits SPEC-066/069/071 deltas" (low, no round). 2 occurrences with #2375.
 - L-6 Copy the precedent exactly: #2426 (2026-12-05) 2426-reviewer-r1: deprecatedIn "15.9.1" is the released version; precedent #1503 used the NEXT release (nit, no round). 1 occurrence.
+- L-14 PR body claims: #2447 (2026-12-06) 2447-reviewer-r1: "PR body says it 'gains key rows'" but the Keyboard block lost rows (medium, fixed in round 2 via container handles). 3 occurrences with #2375, #2421.
+- L-14 changeset/PR text: #2442 r2 (2026-12-06) 2442-reviewer-r2: changeset "Rendered output is unchanged" stale after the stroke drop (medium). 4 occurrences.
 
 ## Not worker-caused (route to beads, not lessons)
 
