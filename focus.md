@@ -42,3 +42,10 @@ decision session. Decisions under the focus epics come first.
 On 2026-12-06 the open P3/P4 beads untouched since 2026-11-22 (outside the focus epics'
 exit lists) were deferred to 2027-01-15 with label `triage`. List and undo command:
 `~/orch-kit/reports/bulk-defer-2026-12-06.txt` (`xargs bd undefer < that file`).
+
+## 6. Trigger
+
+Paseo schedule `orch-weekly-focus` (Mondays 08:00 America/Denver) messages the orchestrator
+with sections 3 and 4 of this file: created/closed/net for the last 7 days, open under hd0g and
+5m92, triage review, and the top 15 `needs-decision` beads as asks. Prompt is in
+`weekly-focus-prompt.txt`.

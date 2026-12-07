@@ -39,6 +39,7 @@ read -r -d '' questions_spec <<'Q' || true
 a fenced block that starts with ```json questions and ends with ```, holding a JSON array ([] when you have no questions). One object per question, never bundled:
 {"q": "one-line question", "options": ["a: ...", "b: ..."], "recommend": "a", "blocks": ["bead or PR ids"], "if_unanswered": "a", "evidence": "file:line, PR or bead", "kind": "decision|followup|source-conflict"}
 options: 2 to 4. kind source-conflict is a Figma/S2 vs token gap proposal.
+After the questions block add a line 'Triage findings:' with non-blocking follow-ups, nits and gaps (one line each, or none). Do not create beads for them.
 Q
 report="~/orch-kit/reports/${pr:-$slug}-${role}-${round}.md"
 # Reports go to the MacBook's ~/orch-kit/reports (gitignored, never synced). Agents on
