@@ -1,0 +1,15 @@
+s2-tokens-viewer 0.3.62 private
+@adobe/spectrum-component-api-schemas 7.1.17 public
+@adobe/design-data-spec 7.16.0 public
+@adobe/spectrum-design-data 4.18.0 public
+@adobe/design-system-registry 5.0.105 public
+@adobe/design-data-wasm 0.45.0 public
+component-options-editor 1.1.124 private
+@adobe/design-data-agent-mcp 1.17.5 public
+@adobe/design-data-mcp 1.20.1 public
+@adobe/design-data-skill 2.3.1 public
+@adobe/design-data 3.5.9 public
+markdown-generator 0.1.142 private
+@adobe/spectrum-design-data-mcp 1.1.148 public
+@adobe/token-corpus-migrate 0.1.111 private
+@adobe/token-naming-audit 0.1.131 private

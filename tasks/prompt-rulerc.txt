@@ -1,0 +1,21 @@
+HARD RULES: never call asks_*, never run gh pr merge, never git stash. You are an AUTHOR in your own worktree only.
+Read .ai/rules/orchestrated-work.md (from origin/main if your branch predates it) first and follow it. It is the full rule set; this prompt does not repeat it.
+Env (MacBook): export PATH=$HOME/.cargo/bin:/opt/homebrew/bin:$PATH; export CARGO_TARGET_DIR=$HOME/sdd-targets/rulerc RUSTC_WRAPPER=sccache (shared compile cache: a cold build reuses compiled crates). Share the machine: also export CARGO_BUILD_JOBS=3 NEXTEST_TEST_THREADS=3, and pass --jobs 2 to tools/render-compare/render-compare.mjs (the MacBook runs at most 3 build-running agents at once: it is Garth's working machine). This is Garth's personal disk: pr-gate stops below 15 GB free; the orchestrator deletes $HOME/sdd-targets/rulerc when the PR merges. FIGMA_TOKEN: read it from /Users/garthdb/repos/spectrum-design-data/.env (never print it) and compare against Figma yourself; differences are gap proposals, not data edits.
+Quick fix: no sdk/ change, no render matrix.
+Long jobs: the shell tool moves a command that exceeds its timeout to the background. For anything that can run longer than 2 minutes (render-compare, pr-gate, builds) pass an explicit long timeout (milliseconds, e.g. 3600000) or start it with nohup writing to a log and poll with sleep inside the SAME turn until it exits, then read the log. NEVER end your turn while a job runs: the result is lost and the orchestrator must re-prompt you.
+Gate: tools/pr-gate/pr-gate.sh after your last commit and after every merge of origin/main; paste its summary table in the PR body.
+Cleanup: keep your build dir and worktree between rounds. When the orchestrator sends "PR merged: clean up", delete exactly your CARGO_TARGET_DIR (rm -rf on that one path, never a glob) and your own mktemp scratch, report the GB freed and df -h of that volume in one line, and end your turn. The orchestrator then archives your workspace, which removes the worktree.
+
+Goal: add one bullet to .ai/rules/orchestrated-work.md under "Author: render changes", next to the existing base-cli.sh prune bullet, with this text (adjust only wording to fit the surrounding style, keep the facts): "render-compare builds and runs the optimized render-compare profile by default (RC_PROFILE=dev opts out; pass --pr-cli when CARGO_TARGET_DIR is not sdk/target). Keep the BASE CLI cache between trials on one base and prune only when the series ends. During trials run targeted Rust tests; run the full moon run sdk:test and pr-gate once before the PR and after merging main." Then run pnpm ai:sync (never edit generated copies by hand) and commit the generated copies it produces.
+Bead: spectrum-design-data-2zvv
+In scope: that rule file and the files pnpm ai:sync regenerates. Changeset: check whether .ai changes need one (follow changesets.md); if not, none.
+Out of scope: everything else.
+Precedent: PR 2403 (L-15 rule promotion).
+Stop if: PR 2412's README text (tools/render-compare/README.md) disagrees with the proposed text: report it.
+Merge path: rule-file PR = owner click-merge.
+
+Report: write the FULL report to ~/orch-kit/reports/rulerc-author-r1.md (gitignored: this repo is public; never commit reports).
+Final message, FIRST: a fenced block that starts with ```json questions and ends with ```, holding a JSON array ([] when you have no questions). One object per question, never bundled:
+{"q": "one-line question", "options": ["a: ...", "b: ..."], "recommend": "a", "blocks": ["bead or PR ids"], "if_unanswered": "a", "evidence": "file:line, PR or bead", "kind": "decision|followup|source-conflict"}
+options: 2 to 4. kind source-conflict is a Figma/S2 vs token gap proposal.
+Then: PR URL, result, gate summary, top risks.

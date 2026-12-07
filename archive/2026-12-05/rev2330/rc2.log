@@ -1,0 +1,27 @@
+render-compare: base-cli.sh ensure 5034a2fec98579df82e93ec5c87ba0f1601bd0f9
+render-compare: BASE /Users/garthdb/.cache/sdd-render-compare/5034a2fec985/bin/design-data
+                 root /Users/garthdb/.cache/sdd-render-compare/5034a2fec985/src (5034a2fec985)
+                PR   /Users/garthdb/sdd-targets/rev2330/debug/design-data
+                 root /private/var/folders/lv/cnbsxznj0z3c_3r74g6xr0h40000gq/T/tmp.17RlsdNz9J/w
+components: 4 (--changed: 9 changed file(s), 4 component(s))
+collections: 108 cases (items selected, unselected, disabled, mixed x selection options) in date-field 18, date-picker 54, segmented-text-field 18, time-field 18
+matrix: 14011 cases total, 14011 run; option-pair cover: 8275 of 8275 value pairs covered by the cases run
+NOTE: PR is 2 commit(s) behind origin/main: BASE is the merge base 5034a2fec985, not the main tip, so main's own changes do not show as PR diffs.
+
+component                      cases  svg  scene  label-only  error  diag
+date-field                      3673   0    0      0           0      0
+date-picker                     6089   0    0      0           0      0
+segmented-text-field            642    0    0      0           0      0
+time-field                      3607   0    0      0           0      0
+
+cases run: 14011; identical (byte): 14011; label/gradient-id only: 0; failed identically on both: 0
+distinct SVG outputs: BASE 3032, PR 3032; rendered ok: BASE 14011, PR 14011; binding warnings: BASE 0, PR 0
+diffs: svg 0, scene 0, outcome 0, diagnostics 0, stderr 0 component(s), exit code 0 component(s)
+png sample: 20 compared, 0 differ
+spec-sheet --all: 4 components compared; rows lost 0, gained 0, regrouped 0; sheets differing outside rows 3
+  outside-rows diff: date-field (sections[anatomy]), date-picker (sections[anatomy]), time-field (sections[anatomy])
+
+timings (s): render 1655.3, compare 21.7, png 13.4, spec-sheet 22.7, total 1713.2
+outputs kept in /var/folders/lv/cnbsxznj0z3c_3r74g6xr0h40000gq/T/render-compare-yOwIUy
+
+render-compare: FAIL

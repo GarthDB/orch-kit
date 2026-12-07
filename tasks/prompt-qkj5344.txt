@@ -1,0 +1,27 @@
+HARD RULES: never call asks_*, never run gh pr merge, never git stash. You are an AUTHOR in your own worktree only.
+Read .ai/rules/orchestrated-work.md (from origin/main if your branch predates it) first and follow it. It is the full rule set; this prompt does not repeat it.
+Env (MacBook): export PATH=$HOME/.cargo/bin:/opt/homebrew/bin:$PATH; export CARGO_TARGET_DIR=$HOME/sdd-targets/qkj5344 RUSTC_WRAPPER=sccache (shared compile cache: a cold build reuses compiled crates). Share the machine: also export CARGO_BUILD_JOBS=3 NEXTEST_TEST_THREADS=3, and pass --jobs 2 to tools/render-compare/render-compare.mjs (the MacBook runs at most 3 build-running agents at once: it is Garth's working machine). This is Garth's personal disk: pr-gate stops below 15 GB free; the orchestrator deletes $HOME/sdd-targets/qkj5344 when the PR merges. FIGMA_TOKEN: read it from /Users/garthdb/repos/spectrum-design-data/.env (never print it) and compare against Figma yourself; differences are gap proposals, not data edits.
+Data-only PR: no sdk/ source change (sdk/core/tests fixtures are fine), no Cargo bump, never touch requires.cli. If the engine truly cannot do it, STOP and report.
+Long jobs: the shell tool moves a command that exceeds its timeout to the background. For anything that can run longer than 2 minutes (render-compare, pr-gate, builds) pass an explicit long timeout (milliseconds, e.g. 3600000) or start it with nohup writing to a log and poll with sleep inside the SAME turn until it exits, then read the log. NEVER end your turn while a job runs: the result is lost and the orchestrator must re-prompt you.
+Gate: tools/pr-gate/pr-gate.sh after your last commit and after every merge of origin/main; paste its summary table in the PR body.
+Cleanup: keep your build dir and worktree between rounds. When the orchestrator sends "PR merged: clean up", delete exactly your CARGO_TARGET_DIR (rm -rf on that one path, never a glob) and your own mktemp scratch, report the GB freed and df -h of that volume in one line, and end your turn. The orchestrator then archives your workspace, which removes the worktree.
+
+# qkj5.344: calendar recipe draws previous/next buttons and help text
+STATUS: ready
+HOST: local (Figma token needed)
+VARIANT: data
+CONFLICT: G1 (calendar only; check tasks/calendar-*.md and running authors before starting)
+
+Goal: calendar recipe draws previous-button, next-button (quiet action-button, first and last visible month) and help-text.
+Bead: qkj5.344. Verified on origin/main 2026-12-05: visuals/calendar.json has no previous/next/help parts; components/calendar.json anatomy describes them (lines ~244-253). date-picker.json already uses kind:"component" parts (field-label, help-text, in-field-button).
+In scope: kind:"component" parts in visuals/calendar.json with sizeMap, presentWhen/placement for first/last month, relationships; fixtures for calendar; changeset.
+Out of scope: anatomy component field (not built), weekday/title colors, other calendar tasks.
+Constraints: data-only; Figma compare yourself; calendar renders without these parts must match base.
+Precedent: date-picker.json nested component parts; PR 2277 (nested icon override) for nested forwarding.
+Stop if: the engine cannot place a nested part on only the first/last repeated month; report the exact limit.
+
+Report: write the FULL report to ~/orch-kit/reports/qkj5344-author-r1.md (gitignored: this repo is public; never commit reports).
+Final message, FIRST: a fenced block that starts with ```json questions and ends with ```, holding a JSON array ([] when you have no questions). One object per question, never bundled:
+{"q": "one-line question", "options": ["a: ...", "b: ..."], "recommend": "a", "blocks": ["bead or PR ids"], "if_unanswered": "a", "evidence": "file:line, PR or bead", "kind": "decision|followup|source-conflict"}
+options: 2 to 4. kind source-conflict is a Figma/S2 vs token gap proposal.
+Then: PR URL, result, gate summary, top risks.

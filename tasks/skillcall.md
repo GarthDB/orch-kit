@@ -1,0 +1,6 @@
+Goal: skill PR 3: add a one-shot `call` and `list` subcommand to @adobe/design-data-mcp (tools/design-data-mcp/src/cli.js): `call <tool> [json-args]` prints the tool result as JSON on stdout (image results are written as PNG to a file and the path is printed); `list` prints tool names. Then point the needs-MCP rows of tools/design-data-skill SKILL.md at `npx -y @adobe/design-data-mcp@<pin> call`, and extend the pin sync script (sync-mcp-pin.mjs) so the pin stays in step.
+Bead: none on this host (skill PR 3 of the embedded-data plan). Plan memo: not available on this host; the scope is the paragraph above. Merged precedent: PRs for skill snapshot and skill lookup script (#2369, #2371).
+In scope: tools/design-data-mcp (src, README, tests), tools/design-data-skill SKILL.md and sync-mcp-pin.mjs, changeset(s).
+Out of scope: new MCP tools, guideline pages/recipes/bindings (PR 4), sdk/, release.yml.
+Constraints: JS only, ESM, AVA tests (stdout JSON shape, error exit code on unknown tool, PNG to file); a stray file-mode change on cli.js may show in worktrees: never commit it. No internal ids in public PR text. No Cargo bump.
+Stop if: createDesignDataTools cannot be called without starting the stdio server.

@@ -1,0 +1,2 @@
+labels: {"role":"worker","orch.role":"author","orch.kind":"data","orch.slug":"segdis","orch.round":"1","orch.pr":"","orch.bead":""}
+labels+host: local

@@ -1,0 +1,26 @@
+HARD RULES: never call asks_*, never run gh pr merge, never git stash. You are an AUTHOR in your own worktree only.
+Read .ai/rules/orchestrated-work.md (from origin/main if your branch predates it) first and follow it. It is the full rule set; this prompt does not repeat it.
+Env (MacBook): export PATH=$HOME/.cargo/bin:/opt/homebrew/bin:$PATH; export CARGO_TARGET_DIR=$HOME/sdd-targets/node22 RUSTC_WRAPPER=sccache (shared compile cache: a cold build reuses compiled crates). Share the machine: also export CARGO_BUILD_JOBS=3 NEXTEST_TEST_THREADS=3, and pass --jobs 2 to tools/render-compare/render-compare.mjs (the MacBook runs at most 3 build-running agents at once: it is Garth's working machine). This is Garth's personal disk: pr-gate stops below 15 GB free; the orchestrator deletes $HOME/sdd-targets/node22 when the PR merges. FIGMA_TOKEN: read it from /Users/garthdb/repos/spectrum-design-data/.env (never print it) and compare against Figma yourself; differences are gap proposals, not data edits.
+Quick fix: no sdk/ change, no render matrix.
+Long jobs: the shell tool moves a command that exceeds its timeout to the background. For anything that can run longer than 2 minutes (render-compare, pr-gate, builds) pass an explicit long timeout (milliseconds, e.g. 3600000) or start it with nohup writing to a log and poll with sleep inside the SAME turn until it exits, then read the log. NEVER end your turn while a job runs: the result is lost and the orchestrator must re-prompt you.
+Gate: tools/pr-gate/pr-gate.sh after your last commit and after every merge of origin/main; paste its summary table in the PR body.
+Cleanup: keep your build dir and worktree between rounds. When the orchestrator sends "PR merged: clean up", delete exactly your CARGO_TARGET_DIR (rm -rf on that one path, never a glob) and your own mktemp scratch, report the GB freed and df -h of that volume in one line, and end your turn. The orchestrator then archives your workspace, which removes the worktree.
+
+STATUS: ready (re-verified 2026-12-04: 20.17.0 still pinned; PRs 2279 and 2305 merged)
+HOST: local
+VARIANT: quick-fix
+CONFLICT: none of G1-G6; touches .github/workflows (same files as ci-actions-node24 and release-setup-node-v5-fix: start after both merge)
+
+Goal: move the repo toolchain from Node 20.17.0 to Node 22 LTS.
+Bead: hs36 (Node 20 EOL April 2026). Verified on origin/main 2026-12-01: package.json engines.node, .moon/toolchains.yml node.version and setup-node pins in _tdiff.yml, release.yml, release-snapshot.yml are all "20.17.0"; .prototools has npm 11.6.2.
+In scope: engines.node, .moon/toolchains.yml (keep a comment that npm 11.6.2 is needed for OIDC), every setup-node node-version pin, .prototools if needed, a changeset only if a published package's engines change.
+Out of scope: GitHub Actions runtimes (ci-actions-node24), sdk/, packages/ data, dependency upgrades beyond what Node 22 forces.
+Constraints: confirm npm 11.6.2 works on the chosen Node 22 patch before editing; moon run test and CI must pass; no remaining 20.x pins (grep). Check each published package's engines range before raising it and list them in the PR body. Do not change the global ~/.proto default.
+Precedent: PR #2279 (workflow pin change) for how the setup-node edits are reviewed.
+Stop if: CI fails on Node 22 for a reason outside the pins (native module, tool incompatibility); report the failure, do not patch dependencies.
+
+Report: write the FULL report to ~/orch-kit/reports/node22-author-r1.md (gitignored: this repo is public; never commit reports).
+Final message, FIRST: a fenced block that starts with ```json questions and ends with ```, holding a JSON array ([] when you have no questions). One object per question, never bundled:
+{"q": "one-line question", "options": ["a: ...", "b: ..."], "recommend": "a", "blocks": ["bead or PR ids"], "if_unanswered": "a", "evidence": "file:line, PR or bead", "kind": "decision|followup|source-conflict"}
+options: 2 to 4. kind source-conflict is a Figma/S2 vs token gap proposal.
+Then: PR URL, result, gate summary, top risks.

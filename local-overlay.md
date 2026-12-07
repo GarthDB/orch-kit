@@ -142,3 +142,6 @@ Neon trial #2 (PR 2362, calendar contract reviewer): both CHANGES. Neon alone: r
 Neon trial #3 (PR 2365, engine refactor reviewer): Claude APPROVE (with should-fix: replay test weaker, body overstates), Neon CHANGES with the ROOT CAUSE (replay() skips Status::Fail, so a step_at bug is silently skipped; mutation proof). Both found: BEHIND, pr-gate header missing, from_parts pub(super) vs pub(crate) nit (Claude). Neon sharper on the substantive defect; both behavior-neutrality checks identical (1206 passed, trace cmp). Cost: opencode stats today Neon $3.22/60 steps before this run.
 
 Neon policy (A61, 2026-12-03): trial over. Neon is cheaper in credits (Garth checked). Use Neon as a SECOND reviewer on engine/Rust PRs next to Claude; Claude alone on data/docs PRs with an occasional Neon spot check (about 1 in 4); revisit in a week (2026-12-10). Claude verdict still decides merges.
+
+## Weekend release rule (A94, 2026-12-05)
+On Saturday and Sunday the 16:30 changeset hold before the 17:00 Denver release is optional: changeset PRs merge when ready, P1 merges are not held for the release window, and the Version Packages PR simply picks up whatever merged. Weekdays keep the 16:30 hold.

@@ -1,0 +1,8 @@
+Goal: Behavior contracts for breadcrumbs and steplist with arrow navigation (A769).
+Bead: spectrum-design-data-hd0g.7.3 (child of hd0g.7; also hd0g.12 steplist eligibility). Scoping memo: ~/orch-kit/reports/memo-hd0g.7-scoping-2026-11-29.md, slice C-nav-2.
+Owner decisions (final, do not re-ask): A910 traversal data with roving focus; the adapter binds the keys (like the toolbar, A792); no R-list and no new key bindings. A911 steplist: incomplete steps are skipped by traversal and disabled; completed and current steps are reachable. The current step gets aria-current=step; the current breadcrumb gets aria-current=page.
+In scope: behaviors/breadcrumbs.json and behaviors/steplist.json: inline items role link; facet 'current' (isCurrent / stepState current) to aria-current page|step through item semantics; roving traversal (no wrap, first/last); steplist skip rule per A911; conformance vectors with mutation checks; regenerated registry_data.rs and sections.rs A499 exceptions if tests require; registry/behavior-exemptions.json updates if either component is listed there; minor changeset. Check steplist eligibility (hd0g.12) first: if it is exempt, say so and make the exemption change instead of a contract.
+Out of scope: the breadcrumbs truncated-menu (needs menu, R-list), separators, orientation-specific keys, other sdk/core Rust.
+Constraints: data-only; no Cargo bump, never touch requires.cli; renders and spec sheets byte-identical (render-compare --changed, spec-sheet --all vs origin/main). Tick the CLA box.
+Precedent: toolbar (A792, #2258), accordion #2176, action-group #2256.
+Stop if: the contract needs a runner change or a new role: report, do not edit the engine.

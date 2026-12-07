@@ -1,0 +1,22 @@
+   Compiling design-data-site v0.1.0 (/Users/garthdb/.paseo/worktrees/059m7b51/sdd-behavior-collections/sdk/plugins/site)
+   Compiling design-data-cli v0.63.17 (/Users/garthdb/.paseo/worktrees/059m7b51/sdd-behavior-collections/sdk/cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.45s
+[INFO]: 🎯  Checking for the Wasm target...
+[INFO]: 🌀  Compiling to Wasm...
+    Finished `release` profile [optimized] target(s) in 0.16s
+[INFO]: ⬇️  Installing wasm-bindgen...
+[INFO]: ✨   Done in 0.31s
+[INFO]: 📦   Your wasm pkg is ready to publish at /Users/garthdb/.paseo/worktrees/059m7b51/sdd-behavior-collections/sdk/wasm-visual/pkg/web.
+[WARN]: ⚠️   There's a newer version of wasm-pack available, the new version is: 0.15.1, you are using: 0.13.1. To update, navigate to: https://rustwasm.github.io/wasm-pack/installer/
+[INFO]: 🎯  Checking for the Wasm target...
+[INFO]: 🌀  Compiling to Wasm...
+    Finished `release` profile [optimized] target(s) in 0.11s
+[INFO]: ⬇️  Installing wasm-bindgen...
+[INFO]: ✨   Done in 0.24s
+[INFO]: 📦   Your wasm pkg is ready to publish at /Users/garthdb/.paseo/worktrees/059m7b51/sdd-behavior-collections/sdk/wasm-behavior/pkg/web.
+[WARN]: ⚠️   There's a newer version of wasm-pack available, the new version is: 0.15.1, you are using: 0.13.1. To update, navigate to: https://rustwasm.github.io/wasm-pack/installer/
+Wrote site for 53 component(s) to /Users/garthdb/.paseo/worktrees/059m7b51/sdd-behavior-collections/docs/hub-prototype/dist/rsp/
+Wrote site for 7 component(s) to /Users/garthdb/.paseo/worktrees/059m7b51/sdd-behavior-collections/docs/hub-prototype/dist/spios/
+spec sheets: kit text metrics (generated 2026-12-03, Test/700/14px = 23.673 px)
+wrote 92 sheets to /Users/garthdb/.paseo/worktrees/059m7b51/sdd-behavior-collections/docs/hub-prototype/data/sheets
+dist build id 812ec901274fc03a

@@ -1,0 +1,25 @@
+render-compare: base-cli.sh ensure origin/main
+render-compare: BASE /Users/garthdb/.cache/sdd-render-compare/86625cbb6160/bin/design-data
+                 root /Users/garthdb/.cache/sdd-render-compare/86625cbb6160/src (86625cbb6160)
+                PR   /Users/garthdb/sdd-targets/behavior-collections/debug/design-data
+                 root /Users/garthdb/.paseo/worktrees/059m7b51/sdd-behavior-collections
+components: 5 (--components)
+collections: 202 cases (items selected, unselected, disabled, mixed x selection options) in accordion 42, segmented-control 48, side-navigation 64, tabs 48
+matrix: 5827 cases total, 5827 run; option-pair cover: 1931 of 1931 value pairs covered by the cases run
+
+component                      cases  svg  scene  label-only  error  diag
+accordion                       1757   0    0      0           0      0
+radio-group                     1219   0    0      0           0      0
+segmented-control               1505   0    0      0           0      0
+side-navigation                 485    0    0      0           0      0
+tabs                            861    0    0      0           0      0
+
+cases run: 5827; identical (byte): 5827; label/gradient-id only: 0; failed identically on both: 0
+distinct SVG outputs: BASE 1933, PR 1933; rendered ok: BASE 5827, PR 5827; binding warnings: BASE 0, PR 0
+diffs: svg 0, scene 0, outcome 0, diagnostics 0, stderr 0 component(s), exit code 0 component(s)
+png sample: 20 compared, 0 differ
+spec-sheet --all: 4 components compared; rows lost 0, gained 0, regrouped 0; sheets differing outside rows 0
+
+timings (s): render 578.7, compare 9.0, png 13.1, spec-sheet 22.4, total 623.2
+
+render-compare: PASS

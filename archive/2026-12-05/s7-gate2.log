@@ -1,0 +1,106 @@
+pr-gate: base 86625cbb6 (origin/main), head b199980c0
+pr-gate: 3 of 52 CI targets affected:
+  root:ai-check
+  root:check-us-spelling
+  sdk-wasm-visual:test
+pr-gate: linked sdk/target -> /Users/garthdb/sdd-targets/behavior-collections
+▮▮▮▮ Loading changed files
+Base revision: 86625cbb6160a70ce76a14b858db3dd51700629a
+Head revision: b199980c01b6f0675b43cb42ba5f9634329ceb9b
+Affected by changes: all
+Changed files:
+	docs/hub-prototype/moon.yml
+	docs/hub-prototype/test/behavior-collections.test.mjs
+	docs/hub-prototype/test/behavior-play.test.mjs
+	sdk/plugins/site/assets/AGENTS.md
+	sdk/plugins/site/assets/backend.js
+	sdk/plugins/site/assets/behavior-play.js
+	sdk/plugins/site/assets/behavior-replay.js
+	sdk/plugins/site/assets/index.html
+▮▮▮▮ Building action graph
+ sdk-wasm-visual:build | [INFO]: 🎯  Checking for the Wasm target...
+ sdk-wasm-visual:build | [INFO]: 🌀  Compiling to Wasm...
+ sdk-wasm-visual:build |     Finished `release` profile [optimized] target(s) in 0.15s
+ sdk-wasm-visual:build | [INFO]: ⬇️  Installing wasm-bindgen...
+ sdk-wasm-visual:build | [INFO]: ✨   Done in 0.35s
+ sdk-wasm-visual:build | [INFO]: 📦   Your wasm pkg is ready to publish at /Users/garthdb/.paseo/worktrees/059m7b51/sdd-behavior-collections/sdk/wasm-visual/pkg/node.
+ sdk-wasm-visual:build | [WARN]: ⚠️   There's a newer version of wasm-pack available, the new version is: 0.15.1, you are using: 0.13.1. To update, navigate to: https://rustwasm.github.io/wasm-pack/installer/
+Action count: 14
+Requested targets: 3
+	root:ai-check
+	root:check-us-spelling
+	sdk-wasm-visual:test
+Resolved targets: 3
+	root:ai-check
+	root:check-us-spelling
+	sdk-wasm-visual:test
+▮▮▮▮ Tracking affected tasks
+	sdk-wasm-visual:test affected by file sdk/plugins/site/assets/backend.js
+	root:check-us-spelling affected by file sdk/plugins/site/assets/backend.js
+	root:ai-check affected by file sdk/plugins/site/assets/AGENTS.md
+▮▮▮▮ Executing action pipeline
+▮▮▮▮ sdk-wasm-visual:build (cached, d0e7b7dd)
+▮▮▮▮ sdk-wasm-visual:test (6d018279)
+▮▮▮▮ root:ai-check (03cacdd1)
+  sdk-wasm-visual:test | web wasm 524820 B raw, 200428 B gzip
+  sdk-wasm-visual:test | wasm 524820 B raw, 200428 B gzip
+         root:ai-check | AI resources are valid.
+▮▮▮▮ root:ai-check (691ms, 03cacdd1)
+▮▮▮▮ root:check-us-spelling (d927a9fe)
+▮▮▮▮ root:check-us-spelling (514ms, d927a9fe)
+  sdk-wasm-visual:test | scene 0.1520 ms
+  sdk-wasm-visual:test | ✔ the wasm fits its size budget (node and web targets) (21.820959ms)
+  sdk-wasm-visual:test | ✔ a scene solves within its latency budget (22365.3525ms)
+▮▮▮▮ sdk-wasm-visual:test (running for 30s)
+  sdk-wasm-visual:test | ▶ Engine equals design-data render
+  sdk-wasm-visual:test |   ✔ covers the whole matrix (0.369083ms)
+  sdk-wasm-visual:test |   ✔ svg and scene match the CLI byte for byte, from a variant file or a whole recipe (6593.113042ms)
+  sdk-wasm-visual:test |   ✔ wraps a badge label over several text nodes and grows the badge (0.148959ms)
+  sdk-wasm-visual:test |   ✔ draws the nested action button and switch of an accordion from one variant (0.085792ms)
+  sdk-wasm-visual:test |   ✔ anchors on the single `render` command (395.053542ms)
+  sdk-wasm-visual:test |   ✔ applies the icon override in solve (0.130042ms)
+  sdk-wasm-visual:test |   ✔ rejects an unknown variant key and a malformed variant (30.749208ms)
+  sdk-wasm-visual:test | ✔ Engine equals design-data render (51542.505333ms)
+  sdk-wasm-visual:test | ▶ the explorer paints no SVG of its own
+  sdk-wasm-visual:test |   ✔ draw-helpers.js is gone (0.270417ms)
+  sdk-wasm-visual:test |   ✔ no drawing of scene nodes (1.711333ms)
+  sdk-wasm-visual:test |   ✔ backend.js hands the page the engine's svg (0.098041ms)
+  sdk-wasm-visual:test | ✔ the explorer paints no SVG of its own (2.5245ms)
+  sdk-wasm-visual:test | ℹ tests 12
+  sdk-wasm-visual:test | ℹ suites 2
+  sdk-wasm-visual:test | ℹ pass 12
+  sdk-wasm-visual:test | ℹ fail 0
+  sdk-wasm-visual:test | ℹ cancelled 0
+  sdk-wasm-visual:test | ℹ skipped 0
+  sdk-wasm-visual:test | ℹ todo 0
+  sdk-wasm-visual:test | ℹ duration_ms 51589.42775
+▮▮▮▮ sdk-wasm-visual:test (54s 309ms, 6d018279)
+
+Tasks: 4 completed (1 cached)
+ Time: 54s 405ms
+
+✓ table-row-background-attribute.md
+✓ skill-embedded-snapshot.md
+✓ hide-skills-from-cli.md
+✓ calendar-behavior-contract.md
+
+Checked 4 changeset files
+4 valid, 0 with warnings, 0 with errors
+✓ No dataset content changes detected
+
+### pr-gate b199980c0 vs 86625cbb6
+
+| Check | Result |
+|---|---|
+| design-data CLI | /Users/garthdb/sdd-targets/behavior-collections/debug/design-data (design-data 0.63.17) |
+| root:ai-check | passed |
+| root:check-us-spelling | passed |
+| sdk-wasm-visual:test | passed |
+| moon ci (0 min) | PASS |
+| legacy output unchanged | skipped (design-data:legacy-output not affected; CI always runs it) |
+| changeset linter | PASS |
+| changeset check-data-bump | PASS |
+| CLI version / requires.cli | PASS (0.63.17 untagged) |
+| PR body scan | WARN: 'All new and existing tests passed' unticked |
+
+Not covered: CLI minimum gate, release-only checks, Figma comparison, load-sensitive timeouts, render-compare (advisory, opt-in via --render-compare).

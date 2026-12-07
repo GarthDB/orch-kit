@@ -1,0 +1,16 @@
+docs/s2-tokens-viewer
+packages/component-schemas
+packages/design-data
+packages/design-data-spec
+packages/design-system-registry
+sdk/wasm
+tools/changeset-linter
+tools/component-options-editor
+tools/design-data
+tools/design-data-agent-mcp
+tools/design-data-mcp
+tools/design-data-skill
+tools/markdown-generator
+tools/spectrum-design-data-mcp
+tools/token-corpus-migrate
+tools/token-naming-audit

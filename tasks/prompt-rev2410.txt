@@ -1,0 +1,19 @@
+HARD RULES: never call asks_*, never run gh pr merge, never git stash. You are a REVIEWER of PR #2410: no edits, additions or deletions inside the repo worktree; scratch under mktemp outside it.
+Read .ai/rules/orchestrated-work.md (Reviewer section, and the Author gates it refers to) and follow it.
+Env (MacBook): export PATH=$HOME/.cargo/bin:/opt/homebrew/bin:$PATH; export CARGO_TARGET_DIR=$HOME/sdd-targets/rev2410 RUSTC_WRAPPER=sccache (shared compile cache: a cold build reuses compiled crates). Share the machine: also export CARGO_BUILD_JOBS=3 NEXTEST_TEST_THREADS=3, and pass --jobs 2 to tools/render-compare/render-compare.mjs (the MacBook runs at most 3 build-running agents at once: it is Garth's working machine). This is Garth's personal disk: pr-gate stops below 15 GB free; the orchestrator deletes $HOME/sdd-targets/rev2410 when the PR merges. FIGMA_TOKEN: read it from /Users/garthdb/repos/spectrum-design-data/.env (never print it) and compare against Figma yourself; differences are gap proposals, not data edits.
+Variant: CLI-visible sdk/ work: follow the CLI version section of orchestrated-work.md. Every new or changed rule is registered in default_rules() and disabling it fails a test. wasm-visual budget: report the size delta, never raise it.
+Long jobs: the shell tool moves a command that exceeds its timeout to the background. For anything that can run longer than 2 minutes (render-compare, pr-gate, builds) pass an explicit long timeout (milliseconds, e.g. 3600000) or start it with nohup writing to a log and poll with sleep inside the SAME turn until it exits, then read the log. NEVER end your turn while a job runs: the result is lost and the orchestrator must re-prompt you.
+Run tools/pr-gate/pr-gate.sh on the PR head and compare its table with the one in the PR body.
+
+Goal: Review PR 2410 (feat/behavior-combobox-virtual-focus): R-list part 6, combo box virtual focus in the behavior engine (overlay.virtualFocus, expect.activeDescendant, arrow/Home/End/Enter, menuTrigger as contract data, web.json combobox role, fixture conformance/behavior-popup/combobox.json with 17 vectors). Engine PR touching sdk/core/src/behavior.rs, behavior/group.rs, behavior/session.rs, schema and spec/behavior-contract.md.
+Bead: hd0g.6.12
+In scope: engine correctness vs APG combobox virtual-focus pattern and React Aria, trace byte-identical for existing contracts (behavior test --all --trace json hash equal main vs head), mutation checks of the new logic, schema/spec text consistency, wasm-behavior size (budget 448,000/155,000, never raise), changeset, spec text is a click-merge for Garth.
+Out of scope: typeahead, submenus, Tab, the combo-box contract itself.
+Focus: activeDescendant semantics, relation suppression, close/typing clearing active, menuTrigger data-only claim.
+Required checks: pr-gate, cargo test -p design-data-core --test behavior_popup, behavior test --all, wasm sizes main vs head. The wasm-visual latency test may flake under load: rerun alone.
+
+Report: write the FULL review to ~/orch-kit/reports/2410-reviewer-r1.md (gitignored: this repo is public; never commit reports).
+Final message: the VERY FIRST line is VERDICT: APPROVE | CHANGES | BLOCK (nothing before it; a message without it is re-requested). Next: a fenced block that starts with ```json questions and ends with ```, holding a JSON array ([] when you have no questions). One object per question, never bundled:
+{"q": "one-line question", "options": ["a: ...", "b: ..."], "recommend": "a", "blocks": ["bead or PR ids"], "if_unanswered": "a", "evidence": "file:line, PR or bead", "kind": "decision|followup|source-conflict"}
+options: 2 to 4. kind source-conflict is a Figma/S2 vs token gap proposal.
+Then severity-ranked findings, each tagged with a category from ~/orch-kit/retro.md, then the report path.

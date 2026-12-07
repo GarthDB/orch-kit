@@ -1,0 +1,34 @@
+render-compare: base-cli.sh ensure origin/main
+render-compare: BASE /Users/garthdb/.cache/sdd-render-compare/703a27f35453/bin/design-data
+                 root /Users/garthdb/.cache/sdd-render-compare/703a27f35453/src (703a27f35453)
+                PR   /Users/garthdb/sdd-targets/rev2351/debug/design-data
+                 root /Users/garthdb/.paseo/worktrees/059m7b51/feat-behavior-dialog-overlay-1
+components: 3 (--components)
+collections: 0 cases (items selected, unselected, disabled, mixed x selection options) in no component
+matrix: 2271 cases total, 2271 run; option-pair cover: 1052 of 1052 value pairs covered by the cases run
+
+component                      cases  svg  scene  label-only  error  diag
+alert-dialog                    423    0    0      0           0      0
+standard-dialog                 1437   0    0      0           0      0
+takeover-dialog                 411    0    0      0           0      0
+
+cases run: 2271; identical (byte): 2271; label/gradient-id only: 0; failed identically on both: 0
+distinct SVG outputs: BASE 507, PR 507; rendered ok: BASE 2271, PR 2271; binding warnings: BASE 0, PR 0
+diffs: svg 0, scene 0, outcome 0, diagnostics 0, stderr 0 component(s), exit code 0 component(s)
+png sample: 20 compared, 0 differ
+spec-sheet --all: 3 components compared; rows lost 0, gained 0, regrouped 0; sheets differing outside rows 0
+spec-sheet sections changed (neutral): 1 component(s): alert-dialog
+  sections diff alert-dialog [accessibility]:
+    @@ -41,7 +41,7 @@
+               [
+                 "dismiss",
+                 "Escape",
+    -            "Informative default keys"
+    +            "Web key bindings (dialog)"
+               ]
+             ],
+             "section": "accessibility",
+
+timings (s): render 326.0, compare 2.6, png 14.0, spec-sheet 22.1, total 364.8
+
+render-compare: PASS

@@ -1,0 +1,12 @@
+@adobe/spectrum-design-data@4.20.0
+@adobe/design-data-spec@7.18.0
+@adobe/spectrum-component-api-schemas@7.1.19
+@adobe/design-system-registry@5.0.107
+@adobe/design-data-wasm@0.46.1
+@adobe/design-data@3.5.11
+@adobe/design-data-agent-mcp@1.17.7
+@adobe/design-data-mcp@1.20.3
+@adobe/design-data-skill@2.3.3
+@adobe/spectrum-design-data-mcp@1.1.150
+@adobe/token-corpus-migrate@0.1.113
+@adobe/token-naming-audit@0.1.133
