@@ -101,6 +101,7 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - L-6 Copy the precedent exactly: #2426 (2026-12-05) 2426-reviewer-r1: deprecatedIn "15.9.1" is the released version; precedent #1503 used the NEXT release (nit, no round). 1 occurrence.
 - L-14 PR body claims: #2447 (2026-12-06) 2447-reviewer-r1: "PR body says it 'gains key rows'" but the Keyboard block lost rows (medium, fixed in round 2 via container handles). 3 occurrences with #2375, #2421.
 - L-14 changeset/PR text: #2442 r2 (2026-12-06) 2442-reviewer-r2: changeset "Rendered output is unchanged" stale after the stroke drop (medium). 4 occurrences.
+- L-14 PR body claims: #2466 (2026-12-07) 2466-reviewer-n-r2: "Paragraph 1 ... still says 537 join endpoints ... while the Mismatch report has round-2 counts" and a stale pr-gate header sha (low, no round). #2471 (2026-12-07) 2471-reviewer-r1: "'resolve to a declared part' in the PR body overstates card and coach-mark" (low, no round). 6 occurrences.
 
 ## Not worker-caused (route to beads, not lessons)
 
