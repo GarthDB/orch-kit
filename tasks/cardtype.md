@@ -1,0 +1,7 @@
+Goal: card reaches L2 (0 fused properties, 0 collisions), so the identity gate can include it.
+Bead: spectrum-design-data-5m92.6.24 (parent 5m92.6; also covers 5m92.22.23 item 5 for card).
+In scope: the 12 title font-size-50..300 and line-height-100 records become property font-size or line-height with the size pin the token implies. The 3 content-color records (24d0c424, 9b11edac, ba1b99ee) become color + attribute; for the description pair c7c628e0 / 9b11edac keep one and pin or deprecate the stale one. Minimum-height contexts on 12 records: owner decision A18: pin min-height to a card option (the size/variant that already exists), else deprecate the records. Card now has parts header, footer, action-button and preview (thumbnail renamed, #2491): use them. Three bare card records were deprecated (A33 b).
+Out of scope: type styles (5m92.25), a new recipe, any engine change, requires.cli, Cargo.
+Constraints: legacy output (packages/tokens/src/card.json) byte-identical; identity must not collide (note the resolver tie-break engine slice 5m92.22.34 is in flight: do not rely on it); one changeset; run render-compare only if it applies (card has no recipe: report that).
+Precedent: #2468 (card min-height), #2491 (card spacing), identity slices 5m92.6.4 (body/heading typography).
+Stop if: the size pins cannot be read from the tokens, or no card option fits the min-height pin (report as a question).

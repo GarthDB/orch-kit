@@ -1,0 +1,7 @@
+Goal: finish the colour attribute split for these families: button, action-button, close-button, clear-button. Owner decision A20 b (2026-12-08): finish it family by family under 5m92.22.
+Bead: spectrum-design-data-5m92.22.35 (parent 5m92.22).
+In scope: run packages/design-data/scripts/decompose-fused-properties.mjs --report then --write with its family filter for ONLY your families; records with property color and no scope.attribute, and fused content-color/background-color/border-color, become color plus the attribute the recipe or context implies. The codemod refuses name modifiers and skips legacyKey records unless the legacy diff stays empty. Records the codemod marks judgement (recipe disagreement, no signal) are NOT guessed: list them in the PR body and as questions; do the mechanical ones only. One changeset.
+Out of scope: other families, the non-term properties (5m92.22.8), engine/spec changes, requires.cli, meter (owned by the meter data PR 5m92.22.23).
+Constraints: legacy output byte-identical (design-data legacy verify as in #2459/#2465); no new colliding identities (design-data status for your components before and after: level must not drop); validate warnings must not rise; render-compare for components that have a recipe, --jobs 2; list the old-to-new table in the PR body.
+Precedent: #2459 (checkbox/radio colour attributes), #2465 (text, ring, handle), #2418/#2421 (codemod), 5m92.22.9 (switch).
+Stop if: the codemod needs a script change, a record's attribute cannot be decided from recipe or context, or a legacy diff appears.
