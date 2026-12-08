@@ -9,3 +9,4 @@ handoff.md
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+disk-history/
