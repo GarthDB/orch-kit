@@ -60,4 +60,13 @@ for base in "${TMPDIR:-/private/var/folders/gx/ns1hn8zj0xlgdgnrg20tx4hh0000gn/T}
     if [ "$apply" = 1 ]; then rm -rf -- "$p" && echo "delete $p (render-compare, >60 min)"; else echo "would  $p (render-compare, >60 min)"; fi
   done < <(find "$base" -maxdepth 1 -type d -name 'render-compare-*' -mmin +60 2>/dev/null)
 done
+# agent scratch under the system TMPDIR's opencode dir, untouched for 2 days, none in use
+oc="${TMPDIR:-/private/var/folders/gx/ns1hn8zj0xlgdgnrg20tx4hh0000gn/T}/opencode"
+if [ -d "$oc" ]; then
+  while IFS= read -r p; do
+    pgrep -f "$p" >/dev/null 2>&1 && continue
+    if [ "$apply" = 1 ]; then rm -rf -- "$p" && echo "delete $p (opencode scratch, >2 days)"; else echo "would  $p (opencode scratch, >2 days)"; fi
+  done < <(find "$oc" -mindepth 1 -maxdepth 1 -mtime +2 2>/dev/null)
+fi
+echo "sweep-targets: system volume free: $(df -h /System/Volumes/Data | awk 'NR==2{print $4}')"
 echo "sweep-targets: $([ $apply = 1 ] && echo deleted || echo 'would delete') $deleted dirs, $((freed/1048576)) GB; kept $kept"
