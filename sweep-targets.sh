@@ -60,6 +60,16 @@ for base in "${TMPDIR:-/private/var/folders/gx/ns1hn8zj0xlgdgnrg20tx4hh0000gn/T}
     if [ "$apply" = 1 ]; then rm -rf -- "$p" && echo "delete $p (render-compare, >60 min)"; else echo "would  $p (render-compare, >60 min)"; fi
   done < <(find "$base" -maxdepth 1 -type d -name 'render-compare-*' -mmin +60 2>/dev/null)
 done
+# build dirs that landed on the MAIN disk (old ~/sdd-targets convention, stray sdk/target of the old
+# ~/Spectrum checkout): delete when nothing changed for 2 days and no process names the path
+for path in "$HOME"/sdd-targets/*/ "$HOME/Spectrum/spectrum-design-data/sdk/target/"; do
+  path=${path%/}; [ -d "$path" ] || continue
+  pgrep -f "$path" >/dev/null 2>&1 && continue
+  [ -n "$(find "$path" -newermt '-2 days' -print -quit 2>/dev/null)" ] && continue
+  kb=$(du -sk "$path" 2>/dev/null | cut -f1)
+  if [ "$apply" = 1 ]; then rm -rf -- "$path" && { echo "delete $path ($((kb/1048576)) GB, main-disk build dir, stale >2 days)"; freed=$((freed+kb)); deleted=$((deleted+1)); }
+  else echo "would  $path ($((kb/1048576)) GB, main-disk build dir, stale >2 days)"; freed=$((freed+kb)); deleted=$((deleted+1)); fi
+done
 # agent scratch under the system TMPDIR's opencode dir, untouched for 2 days, none in use
 oc="${TMPDIR:-/private/var/folders/gx/ns1hn8zj0xlgdgnrg20tx4hh0000gn/T}/opencode"
 if [ -d "$oc" ]; then
