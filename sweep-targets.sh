@@ -51,4 +51,13 @@ for path in "$ROOT"/*/; do
     echo "would  $d ($((kb/1048576)) GB, worktree gone: $w)"; freed=$((freed+kb)); deleted=$((deleted+1))
   fi
 done
+# render-compare temp dirs (system TMPDIR and per-author TMPDIRs on the big volume), older than 60 min, none in use
+for base in "${TMPDIR:-/private/var/folders/gx/ns1hn8zj0xlgdgnrg20tx4hh0000gn/T}" /Volumes/FERRIS-DATA/t/*; do
+  [ -d "$base" ] || continue
+  while IFS= read -r p; do
+    [ -d "$p" ] || continue
+    pgrep -f "$p" >/dev/null 2>&1 && continue
+    if [ "$apply" = 1 ]; then rm -rf -- "$p" && echo "delete $p (render-compare, >60 min)"; else echo "would  $p (render-compare, >60 min)"; fi
+  done < <(find "$base" -maxdepth 1 -type d -name 'render-compare-*' -mmin +60 2>/dev/null)
+done
 echo "sweep-targets: $([ $apply = 1 ] && echo deleted || echo 'would delete') $deleted dirs, $((freed/1048576)) GB; kept $kept"
