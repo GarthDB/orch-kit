@@ -1,0 +1,31 @@
+diff --git a/packages/design-data/components/action-bar.json b/packages/design-data/components/action-bar.json
+index 98f0aafea..71bc912ab 100644
+--- a/packages/design-data/components/action-bar.json
++++ b/packages/design-data/components/action-bar.json
+@@ -63,6 +63,10 @@
+     "isEmphasized": {
+       "type": "boolean",
+       "default": false
++    },
++    "isSelected": {
++      "type": "boolean",
++      "default": false
+     }
+   },
+   "anatomy": [
+diff --git a/packages/design-data/components/tag-field.json b/packages/design-data/components/tag-field.json
+index 7e96d83d6..6baa734fb 100644
+--- a/packages/design-data/components/tag-field.json
++++ b/packages/design-data/components/tag-field.json
+@@ -80,6 +80,11 @@
+       ]
+     },
+     "isDisabled": { "type": "boolean", "default": false },
++    "isError": {
++      "type": "boolean",
++      "default": false,
++      "description": "If there is an error, the field shows its error treatment."
++    },
+     "hideLabel": { "type": "boolean", "default": false }
+   },
+   "anatomy": [

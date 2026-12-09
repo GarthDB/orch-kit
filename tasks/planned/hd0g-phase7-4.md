@@ -1,0 +1,5 @@
+STATUS: planned template (after hd0g-phase7-3; batching per Q3)
+Goal: migrate the remaining contracted components, one PR per pattern, in this order: close-button and drop-zone; checkbox, switch and radio-button; link, swatch and select-box; display (progress-bar, progress-circle, in-field-progress-circle, meter); feedback (alert-banner, in-line-alert, toast); groups (button-group, checkbox-group, avatar-group, swatch-group, select-box-group, radio-group); range (slider, rating, color-slider, color-area, color-wheel, number-field; add the missing color-handle `slider` role, a meaning check); text (text-field, text-area, search-field, tag-field); dialogs and overlays (alert-dialog, standard-dialog, takeover-dialog, popover, contextual-help, coach-mark, tooltip); collections (accordion, tabs, segmented-control, side-navigation, steplist, breadcrumbs, list-view, tree-view, table, tag-group, tag, menu, picker, combo-box, action-bar, action-group, calendar, date-picker after PR 2519).
+Bead: one hd0g.8 child per PR.
+In scope / Out of scope / Constraints / Stop if: as hd0g-phase7-3, for the listed components only.
+Precedent: hd0g-phase7-3.
