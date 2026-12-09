@@ -1,0 +1,8 @@
+Goal: the A17 a deprecation is finished: terms marked deprecated and a guard keeps new live records off them.
+Bead: spectrum-design-data-5m92.22.11
+In scope: confirm 0 records on origin/main use scope.property background-color/border-color (true 2026-12-08); set the `deprecated` flag the description promises (registry/property-terms.json:12,21 already governance.status deprecated, replacedBy color); edit description; regenerate registry_data.rs; add a relationship-scoped rule (or extend an existing SPEC rule) that warns when a live record uses a deprecated property term; one test; changeset.
+Out of scope: the 31 unattributed legacyKey colour records (5m92.22.33), the 4 live tokens with background-color in name.property (legacy-bound, keep valid), the 8 compound terms (.12).
+Constraints: tokens and legacy output byte-identical; do not delete the terms.
+Precedent: governance.status deprecated entries already in property-terms.json.
+Stop if: any live record still uses the terms after 2508/combo-box; the rule would fire on tokens.
+Update 2026-12-09: 2501 (identity gate, SPEC-136) and combo-box (2513) are merged; PR 2508 (S4 rest colour slice) is still open and may convert records that use these terms: your guard must be a WARNING (not an error) and the test must use a fixture, not the live data; re-run your 'confirm 0 live records use the terms' check on origin/main right before opening the PR. New SPEC numbers: take the next free one (SPEC-136 is taken); the rule is registered in default_rules() and disabling it fails a test; CLI-visible: main is at 0.63.24 untagged, so NO further bump. The identity-gate rule list in sdk/core/src/lib.rs just changed: rebase on current main first. Reviewers: Claude + Neon in parallel; owner click (sdk + spec text).

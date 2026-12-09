@@ -1,0 +1,332 @@
+== 48208847918 pull_request
+queue_s=2 total_s=168
+  Set up job: 1s
+  Run actions/checkout@v5: 4s
+  Run dtolnay/rust-toolchain@1.88.0: 8s
+  Install lld: 7s
+  Run taiki-e/install-action@v2: 0s
+  Cache Cargo build: 24s
+  Run moonrepo/setup-toolchain@v0: 15s
+  Cache pnpm store: 4s
+  Install dependencies: 6s
+  Set moon base and head for merge queue: 0s
+  Run Rust CI tasks: 94s
+  Legacy output must match the committed packages/tokens/src: 0s
+  Run moonrepo/run-report-action@v1: 1s
+  Post Cache pnpm store: 0s
+  Post Run moonrepo/setup-toolchain@v0: 0s
+  Post Cache Cargo build: 1s
+  Post Run actions/checkout@v5: 0s
+  Complete job: 0s
+sdk:codegen-check (36ms);sdk-wasm:cache-build (4a1f2294);sdk-wasm:cache-build (19s 426ms);sdk-wasm:build (36s 827ms);design-data-mcp:stage (57a9e790);design-data-mcp:stage (1s 33ms);design-data-mcp:bundle (3s 15ms);design-data-mcp-eval:test (17s 190ms);design-data-mcp:test (19s 389ms);
+Cache restored successfully
+Cache restored successfully
+Cache restored successfully
+Cache restored from key: pnpm-Linux-202c2a06a3a3a39fef0ca26e0def6540f8a6e40fd70657ecdd28c8c22deadb8e
+ Time: 1m 25s 435ms
+== 48226526753 merge_group
+queue_s=3 total_s=906
+  Set up job: 2s
+  Run actions/checkout@v5: 4s
+  Run dtolnay/rust-toolchain@1.88.0: 9s
+  Install lld: 8s
+  Run taiki-e/install-action@v2: 0s
+  Cache Cargo build: 25s
+  Run moonrepo/setup-toolchain@v0: 12s
+  Cache pnpm store: 5s
+  Install dependencies: 5s
+  Set moon base and head for merge queue: 0s
+  Run Rust CI tasks: 833s
+  Legacy output must match the committed packages/tokens/src: 0s
+  Run moonrepo/run-report-action@v1: 1s
+  Post Cache pnpm store: 0s
+  Post Run moonrepo/setup-toolchain@v0: 0s
+  Post Cache Cargo build: 0s
+  Post Run actions/checkout@v5: 1s
+  Complete job: 0s
+sdk:fmt-check (2s 446ms);sdk:codegen-check (36ms);sdk:test-doc (604da679);sdk:test (6a60704b);sdk:lint (29s 617ms);sdk-wasm:cache-build (9eda001c);sdk:test-doc (46s 650ms);sdk:build (1m 853ms);figma-spec-plugin:test (78747f02);sdk-wasm:cache-build (2m 1s 975ms);sdk-wasm:build (1m 32s 519ms);design-data-mcp:stage (2s 147ms);design-data-mcp:bundle (5236eed3);design-data-mcp:bundle (7s 237ms);design-data-mcp:test (971ce1cb);design-data-mcp-eval:test (43s 80ms);design-data-mcp:test (44s 570ms);figma-spec-plugin:test (4m 40s 31ms);sdk:test (13m 40s 110ms);
+Cache restored successfully
+Cache restored successfully
+Cache restored successfully
+Cache restored from key: pnpm-Linux-202c2a06a3a3a39fef0ca26e0def6540f8a6e40fd70657ecdd28c8c22deadb8e
+                 sdk:test |     Starting 3230 tests across 98 binaries (2 tests skipped)
+                 sdk:test |      Summary [ 709.968s] 3230 tests run: 3230 passed (8 slow), 2 skipped
+ Time: 13m 44s 823ms
+== 48236388287 merge_group
+queue_s=2 total_s=1206
+  Set up job: 2s
+  Run actions/checkout@v5: 4s
+  Run dtolnay/rust-toolchain@1.88.0: 9s
+  Install lld: 17s
+  Run taiki-e/install-action@v2: 0s
+  Cache Cargo build: 26s
+  Run moonrepo/setup-toolchain@v0: 12s
+  Cache pnpm store: 5s
+  Install dependencies: 6s
+  Set moon base and head for merge queue: 0s
+  Run Rust CI tasks: 1122s
+  Legacy output must match the committed packages/tokens/src: 0s
+  Run moonrepo/run-report-action@v1: 1s
+  Post Cache pnpm store: 0s
+  Post Run moonrepo/setup-toolchain@v0: 0s
+  Post Cache Cargo build: 1s
+  Post Run actions/checkout@v5: 0s
+  Complete job: 0s
+sdk-wasm-behavior:build-web (12931dea);sdk-wasm-behavior:build (811b6ca5);sdk:codegen-check (40ms);sdk:test (12453281);sdk-wasm-behavior:build (37s 971ms);sdk-wasm-behavior:build-web (37s 984ms);sdk-wasm:cache-build (9eda001c);sdk-wasm-visual:build (38s 13ms);sdk-wasm-behavior:test (7aaf5144);sdk-wasm:cache-build (1m 30s 693ms);sdk:build (2m 6s 183ms);sdk-wasm-behavior:test (2m 10s 53ms);sdk-wasm:build (2m 38s 840ms);sdk-wasm-visual:test (8m 34s 924ms);design-data-mcp:stage (2744315c);design-data-mcp:stage (3s 774ms);design-data-mcp-eval:test (1dad5dfc);design-data-mcp-eval:test (43s 69ms);design-data-mcp:bundle (1939ff13);design-data-mcp:bundle (7s 264ms);figma-spec-plugin:test (7m 718ms);design-data-mcp:test (46s 523ms);root:test-platform-recipes-e2e (10m 172ms);sdk:test (18m 27s 861ms);
+Cache restored successfully
+Cache restored successfully
+Cache restored successfully
+Cache restored from key: pnpm-Linux-202c2a06a3a3a39fef0ca26e0def6540f8a6e40fd70657ecdd28c8c22deadb8e
+                      sdk:test |     Starting 3230 tests across 98 binaries (2 tests skipped)
+                      sdk:test |      Summary [1022.024s] 3230 tests run: 3230 passed (14 slow), 2 skipped
+ Time: 18m 33s 708ms
+== 48242089234 merge_group
+queue_s=3 total_s=1120
+  Set up job: 3s
+  Run actions/checkout@v5: 8s
+  Run dtolnay/rust-toolchain@1.88.0: 9s
+  Install lld: 23s
+  Run taiki-e/install-action@v2: 1s
+  Cache Cargo build: 22s
+  Run moonrepo/setup-toolchain@v0: 12s
+  Cache pnpm store: 3s
+  Install dependencies: 2s
+  Set moon base and head for merge queue: 0s
+  Run Rust CI tasks: 1034s
+  Legacy output must match the committed packages/tokens/src: 0s
+  Run moonrepo/run-report-action@v1: 0s
+  Post Cache pnpm store: 0s
+  Post Run moonrepo/setup-toolchain@v0: 1s
+  Post Cache Cargo build: 0s
+  Post Run actions/checkout@v5: 0s
+  Complete job: 0s
+sdk-wasm-behavior:build-web (12931dea);sdk-wasm-behavior:build (811b6ca5);design-data:validate-behaviors (6909965c);design-data:validate-behaviors (328ms);design-data:validate-registry (95ms);design-data:validate-visuals (152ms);sdk:codegen-check (30ms);sdk:test-doc (084cba46);sdk:test-doc (29s 89ms);sdk:test (93e9f51b);sdk-wasm-behavior:build-web (42s 625ms);sdk-wasm:cache-build (65d3d350);sdk-wasm-behavior:build (42s 738ms);sdk:build (15dd7755);sdk-wasm-visual:build (43s 47ms);sdk-wasm:cache-build (59s 864ms);sdk:build (1m 30s 566ms);sdk-wasm:build (4fd77ccb);sdk-wasm-behavior:test (1m 33s 718ms);figma-spec-plugin:test (34001639);sdk-wasm:build (1m 42s 375ms);sdk-wasm-visual:test (6m 3s 275ms);design-data:validate-dataset (10s 867ms);design-data:legacy-output (8b43eb9c);design-data:legacy-output (1s 120ms);figma-spec-plugin:test (6m 17s 900ms);root:test-ios-manifest-tokens (7877264a);root:test-platform-recipes-e2e (6m 43s 355ms);root:test-ios-manifest-tokens (4m 23s 722ms);root:test-react-spectrum-manifest-tokens (97ca1af1);root:test-swc-manifest-tokens (3m 59s 354ms);design-data-mcp:stage (348c45ed);design-data-mcp:stage (921ms);design-data:validate (40s 60ms);design-data-mcp-eval:test (30s 480ms);design-data-mcp:bundle (4d4e8b9a);design-data-mcp:bundle (6s 826ms);root:validate-platform-recipes (8m 14s 914ms);design-data-mcp:test (27s 214ms);root:test-react-spectrum-manifest-tokens (3m 43s 235ms);sdk:test (16m 30s 967ms);
+Cache restored successfully
+Cache restored successfully
+Cache restored successfully
+Cache restored from key: pnpm-Linux-202c2a06a3a3a39fef0ca26e0def6540f8a6e40fd70657ecdd28c8c22deadb8e
+                                sdk:test |     Starting 3230 tests across 98 binaries (2 tests skipped)
+                                sdk:test |      Summary [ 951.576s] 3230 tests run: 3230 passed (15 slow), 2 skipped
+ Time: 17m 5s 658ms
+== 48330237709 pull_request
+queue_s=4 total_s=1135
+  Set up job: 3s
+  Run actions/checkout@v5: 8s
+  Run dtolnay/rust-toolchain@1.88.0: 9s
+  Install lld: 14s
+  Run taiki-e/install-action@v2: 1s
+  Cache Cargo build: 33s
+  Run moonrepo/setup-toolchain@v0: 14s
+  Cache pnpm store: 7s
+  Install dependencies: 2s
+  Set moon base and head for merge queue: 0s
+  Run Rust CI tasks: 1035s
+  Legacy output must match the committed packages/tokens/src: 0s
+  Run moonrepo/run-report-action@v1: 1s
+  Post Cache pnpm store: 1s
+  Post Run moonrepo/setup-toolchain@v0: 0s
+  Post Cache Cargo build: 0s
+  Post Run actions/checkout@v5: 0s
+  Complete job: 0s
+design-data:validate-visuals (50f2108f);design-data:validate-registry (91ms);design-data:validate-behaviors (6909965c);design-data:validate-visuals (168ms);design-data:validate-behaviors (198ms);sdk:codegen-check (29ms);sdk-wasm:cache-build (65d3d350);sdk:build (15dd7755);sdk:test (9454c7a9);sdk-wasm:cache-build (22s 13ms);sdk-wasm:build (1955d01c);sdk-wasm-visual:build (41s 649ms);sdk:build (40s 203ms);design-data:validate-dataset (1s 799ms);sdk-wasm:build (1m 24s 858ms);design-data:legacy-output (3f76f4ad);design-data:legacy-output (895ms);root:validate-platform-recipes (4cd2887d);figma-spec-plugin:test (4m 31s 177ms);sdk-wasm-visual:test (5m 27s 362ms);root:test-swc-manifest-tokens (5m 13s 105ms);root:validate-platform-recipes (10m 6s 40ms);root:test-react-spectrum-manifest-tokens (0ba259ec);root:test-platform-recipes-e2e (7m 4s 113ms);design-data:validate (4bcf8cf7);design-data:validate (41s 957ms);design-data-mcp:stage (1d36ef38);design-data-mcp:stage (1s 164ms);design-data-mcp-eval:test (149ef449);design-data-mcp-eval:test (30s 475ms);design-data-mcp:bundle (8bde4676);design-data-mcp:bundle (7s 811ms);design-data-mcp:test (28s 223ms);root:test-react-spectrum-manifest-tokens (3m 51s 339ms);root:test-ios-manifest-tokens (4m 31s 672ms);sdk:test (17m 3s 289ms);
+Cache restored successfully
+Cache restored successfully
+Cache restored successfully
+Cache restored from key: pnpm-Linux-202c2a06a3a3a39fef0ca26e0def6540f8a6e40fd70657ecdd28c8c22deadb8e
+                                sdk:test |     Starting 3230 tests across 98 binaries (2 tests skipped)
+                                sdk:test |      Summary [ 900.056s] 3230 tests run: 3230 passed (16 slow), 2 skipped
+ Time: 17m 7s 721ms
+== 48334997160 pull_request
+queue_s=3 total_s=1291
+  Set up job: 3s
+  Run actions/checkout@v5: 4s
+  Run dtolnay/rust-toolchain@1.88.0: 11s
+  Install lld: 8s
+  Run taiki-e/install-action@v2: 0s
+  Cache Cargo build: 23s
+  Run moonrepo/setup-toolchain@v0: 19s
+  Cache pnpm store: 7s
+  Install dependencies: 5s
+  Set moon base and head for merge queue: 0s
+  Run Rust CI tasks: 1203s
+  Legacy output must match the committed packages/tokens/src: 0s
+  Run moonrepo/run-report-action@v1: 2s
+  Post Cache pnpm store: 0s
+  Post Run moonrepo/setup-toolchain@v0: 0s
+  Post Cache Cargo build: 0s
+  Post Run actions/checkout@v5: 0s
+  Complete job: 0s
+sdk-wasm-visual:build (44137b2d);sdk:fmt-check (4s 567ms);sdk:codegen-check (45ms);sdk:build (1c107f08);sdk:test (08339a5f);sdk:lint (44s 713ms);sdk:test-doc (9b14c6de);sdk-wasm-visual:build (58s 356ms);sdk-wasm:cache-build (65d3d350);sdk:build (1m 2s 550ms);sdk:test-doc (1m 37s 293ms);sdk-wasm:cache-build (2m 9s 659ms);sdk-wasm:build (7e95d4c2);sdk-wasm:build (2m 38s 431ms);design-data-mcp:stage (3s 308ms);design-data-mcp-eval:test (7fffb108);design-data-mcp-eval:test (1m 1s 356ms);design-data-mcp:bundle (87160e6e);design-data-mcp:bundle (10s 926ms);design-data-mcp:test (58s 925ms);figma-spec-plugin:test (7m 57s 474ms);sdk-wasm-visual:test (9m 24s 686ms);sdk:test (19m 43s 917ms);
+Cache restored successfully
+Cache restored successfully
+Cache restored successfully
+Cache restored from key: pnpm-Linux-202c2a06a3a3a39fef0ca26e0def6540f8a6e40fd70657ecdd28c8c22deadb8e
+                 sdk:test |     Starting 3231 tests across 98 binaries (2 tests skipped)
+                 sdk:test |      Summary [1058.902s] 3231 tests run: 3231 passed (16 slow), 2 skipped
+ Time: 19m 50s 926ms
+== 48338125166 pull_request
+queue_s=3 total_s=910
+  Set up job: 3s
+  Run actions/checkout@v5: 5s
+  Run dtolnay/rust-toolchain@1.88.0: 8s
+  Install lld: 7s
+  Run taiki-e/install-action@v2: 0s
+  Cache Cargo build: 28s
+  Run moonrepo/setup-toolchain@v0: 12s
+  Cache pnpm store: 5s
+  Install dependencies: 4s
+  Set moon base and head for merge queue: 0s
+  Run Rust CI tasks: 829s
+  Legacy output must match the committed packages/tokens/src: 0s
+  Run moonrepo/run-report-action@v1: 2s
+  Post Cache pnpm store: 0s
+  Post Run moonrepo/setup-toolchain@v0: 0s
+  Post Cache Cargo build: 1s
+  Post Run actions/checkout@v5: 0s
+  Complete job: 0s
+sdk:lint (9e7d7527);sdk:fmt-check (1s 428ms);sdk:codegen-check (39ms);sdk:test (6f01ad17);sdk:lint (23s 998ms);sdk-wasm:cache-build (65d3d350);sdk:test-doc (36s 411ms);sdk:build (49s 256ms);figma-spec-plugin:test (768f57b2);sdk-wasm:cache-build (3m 12s 612ms);sdk-wasm:build (5de08f32);sdk-wasm:build (2m 8s 990ms);design-data-mcp:stage (9b29a41f);design-data-mcp:stage (2s 137ms);design-data-mcp-eval:test (41s 738ms);design-data-mcp:bundle (6dc4f293);design-data-mcp:bundle (5s 896ms);design-data-mcp:test (40s 794ms);figma-spec-plugin:test (6m 33s 78ms);root:test-platform-recipes-e2e (7m 34s 68ms);sdk:test (13m 34s 522ms);
+Cache restored successfully
+Cache restored successfully
+Cache restored successfully
+Cache restored from key: pnpm-Linux-202c2a06a3a3a39fef0ca26e0def6540f8a6e40fd70657ecdd28c8c22deadb8e
+                      sdk:test |     Starting 3232 tests across 98 binaries (2 tests skipped)
+                      sdk:test |      Summary [ 666.416s] 3232 tests run: 3232 passed (4 slow), 2 skipped
+ Time: 13m 41s 718ms
+== 48338812520 merge_group
+queue_s=3 total_s=1168
+  Set up job: 2s
+  Run actions/checkout@v5: 4s
+  Run dtolnay/rust-toolchain@1.88.0: 10s
+  Install lld: 9s
+  Run taiki-e/install-action@v2: 1s
+  Cache Cargo build: 29s
+  Run moonrepo/setup-toolchain@v0: 16s
+  Cache pnpm store: 6s
+  Install dependencies: 6s
+  Set moon base and head for merge queue: 0s
+  Run Rust CI tasks: 1075s
+  Legacy output must match the committed packages/tokens/src: 0s
+  Run moonrepo/run-report-action@v1: 0s
+  Post Cache pnpm store: 1s
+  Post Run moonrepo/setup-toolchain@v0: 0s
+  Post Cache Cargo build: 0s
+  Post Run actions/checkout@v5: 0s
+  Complete job: 0s
+sdk:fmt-check (596b921e);sdk:fmt-check (2s 461ms);sdk:codegen-check (43ms);sdk-wasm:cache-build (65d3d350);sdk:test-doc (390a03eb);sdk:test (1b07e9c0);sdk:lint (29s 80ms);sdk:test-doc (45s 546ms);sdk-wasm:cache-build (1m 1s 304ms);sdk-wasm:build (1m 13s 536ms);design-data-mcp:stage (86f94e61);design-data-mcp:stage (5s 158ms);design-data-mcp-eval:test (534f2ade);design-data-mcp:bundle (12s 204ms);sdk:build (2m 32s 217ms);figma-spec-plugin:test (9aeab41d);design-data-mcp-eval:test (52s 53ms);design-data:legacy-output (1s 443ms);design-data-mcp:test (57s 499ms);figma-spec-plugin:test (7m 6s 289ms);root:test-platform-recipes-e2e (8m 11s 776ms);sdk:test (17m 39s 820ms);
+Cache restored successfully
+Cache restored successfully
+Cache restored successfully
+Cache restored from key: pnpm-Linux-202c2a06a3a3a39fef0ca26e0def6540f8a6e40fd70657ecdd28c8c22deadb8e
+                      sdk:test |     Starting 3230 tests across 98 binaries (2 tests skipped)
+                      sdk:test |      Summary [ 931.774s] 3230 tests run: 3230 passed (13 slow), 2 skipped
+ Time: 17m 46s 97ms
+== 48345171984 pull_request
+queue_s=2 total_s=553
+  Set up job: 1s
+  Run actions/checkout@v5: 3s
+  Run dtolnay/rust-toolchain@1.88.0: 10s
+  Install lld: 11s
+  Run taiki-e/install-action@v2: 1s
+  Cache Cargo build: 24s
+  Run moonrepo/setup-toolchain@v0: 14s
+  Cache pnpm store: 4s
+  Install dependencies: 6s
+  Set moon base and head for merge queue: 0s
+  Run Rust CI tasks: 472s
+  Legacy output must match the committed packages/tokens/src: 0s
+  Run moonrepo/run-report-action@v1: 2s
+  Post Cache pnpm store: 0s
+  Post Run moonrepo/setup-toolchain@v0: 0s
+  Post Cache Cargo build: 0s
+  Post Run actions/checkout@v5: 0s
+  Complete job: 0s
+design-data-skill:test (51f53841);design-data-skill:test (4s 550ms);sdk:codegen-check (39ms);sdk-wasm:cache-build (65d3d350);sdk-wasm:cache-build (23s 496ms);sdk-wasm:build (8f014d42);sdk:build (50s 7ms);root:test-platform-recipes-e2e (18383834);figma-spec-plugin:test (3dc52b96);sdk-wasm:build (1m 30s 322ms);root:test-react-spectrum-manifest-tokens (03ebdb6d);figma-spec-plugin:test (5m 38s 916ms);token-naming-audit:test (382790dd);token-naming-audit:test (2s 503ms);root:test-swc-manifest-tokens (5m 45s 237ms);sdk-wasm:test (35d566af);design-data-glue:test (4s 935ms);design-data-mcp:stage (2s 896ms);spectrum-design-data-mcp:test (11d9ffa9);spectrum-design-data-mcp:test (5s 351ms);design-data-agent-mcp:test (305e4cbb);sdk-wasm:test (23s 158ms);design-data-agent-mcp:test (16s 405ms);design-data-mcp:bundle (5s 6ms);root:test-react-spectrum-manifest-tokens (5m 13s 390ms);design-data-mcp-eval:test (20s 362ms);design-data-mcp:test (23s 667ms);root:test-platform-recipes-e2e (6m 46s 552ms);
+Cache restored successfully
+Cache restored successfully
+Cache restored successfully
+Cache restored from key: pnpm-Linux-202c2a06a3a3a39fef0ca26e0def6540f8a6e40fd70657ecdd28c8c22deadb8e
+ Time: 7m 42s 533ms
+== 48346172538 pull_request
+queue_s=3 total_s=1172
+  Set up job: 3s
+  Run actions/checkout@v5: 6s
+  Run dtolnay/rust-toolchain@1.88.0: 9s
+  Install lld: 12s
+  Run taiki-e/install-action@v2: 1s
+  Cache Cargo build: 31s
+  Run moonrepo/setup-toolchain@v0: 15s
+  Cache pnpm store: 6s
+  Install dependencies: 6s
+  Set moon base and head for merge queue: 0s
+  Run Rust CI tasks: 1066s
+  Legacy output must match the committed packages/tokens/src: 0s
+  Run moonrepo/run-report-action@v1: 1s
+  Post Cache pnpm store: 0s
+  Post Run moonrepo/setup-toolchain@v0: 1s
+  Post Cache Cargo build: 0s
+  Post Run actions/checkout@v5: 0s
+  Complete job: 0s
+sdk:lint (733e9f4c);sdk:fmt-check (899d669f);sdk:fmt-check (2s 433ms);sdk:codegen-check (52ms);sdk-wasm:cache-build (65d3d350);sdk:build (9c29ed84);sdk:lint (28s 288ms);sdk:test (20627ebc);sdk:build (38s 653ms);figma-spec-plugin:test (6910e1c0);sdk-wasm:cache-build (1m 233ms);sdk:test-doc (1m 58s 369ms);sdk-wasm:build (554e0070);sdk-wasm:build (2m 23s 393ms);design-data-mcp:stage (3s 534ms);design-data-mcp-eval:test (496419b9);design-data-mcp-eval:test (54s 25ms);design-data-mcp:bundle (11s 238ms);design-data-mcp:test (1m 818ms);figma-spec-plugin:test (7m 20s 464ms);root:test-platform-recipes-e2e (8m 56s 870ms);sdk:test (17m 7s 494ms);
+Cache restored successfully
+Cache restored successfully
+Cache restored successfully
+Cache restored from key: pnpm-Linux-202c2a06a3a3a39fef0ca26e0def6540f8a6e40fd70657ecdd28c8c22deadb8e
+                      sdk:test |     Starting 3232 tests across 98 binaries (2 tests skipped)
+                      sdk:test |      Summary [ 810.353s] 3232 tests run: 3232 passed (13 slow), 2 skipped
+ Time: 17m 37s 659ms
+== 48351966996 merge_group
+queue_s=41 total_s=1226
+  Set up job: 3s
+  Run actions/checkout@v5: 5s
+  Run dtolnay/rust-toolchain@1.88.0: 11s
+  Install lld: 14s
+  Run taiki-e/install-action@v2: 0s
+  Cache Cargo build: 29s
+  Run moonrepo/setup-toolchain@v0: 20s
+  Cache pnpm store: 6s
+  Install dependencies: 5s
+  Set moon base and head for merge queue: 0s
+  Run Rust CI tasks: 1126s
+  Legacy output must match the committed packages/tokens/src: 0s
+  Run moonrepo/run-report-action@v1: 0s
+  Post Cache pnpm store: 1s
+  Post Run moonrepo/setup-toolchain@v0: 0s
+  Post Cache Cargo build: 0s
+  Post Run actions/checkout@v5: 0s
+  Complete job: 0s
+sdk:fmt-check (899d669f);sdk:lint (733e9f4c);sdk:fmt-check (2s 224ms);sdk:codegen-check (57ms);sdk-wasm:cache-build (65d3d350);sdk:build (9c29ed84);sdk:lint (30s 45ms);sdk-wasm:cache-build (43s 190ms);sdk:build (1m 12s 882ms);sdk-wasm:build (1m 23s 178ms);root:test-platform-recipes-e2e (8cf8990a);sdk:test-doc (2m 21s 573ms);design-data-mcp:stage (2s 866ms);design-data-mcp-eval:test (9320ea02);design-data-mcp-eval:test (1m 5s 599ms);design-data-mcp:bundle (34aebd9f);design-data-mcp:bundle (12s 371ms);design-data-mcp:test (1m 5s 505ms);figma-spec-plugin:test (8m 5s 294ms);root:test-platform-recipes-e2e (9m 8s 674ms);sdk:test (18m 2s 391ms);
+Cache restored successfully
+Cache restored successfully
+Cache restored successfully
+Cache restored from key: pnpm-Linux-202c2a06a3a3a39fef0ca26e0def6540f8a6e40fd70657ecdd28c8c22deadb8e
+                      sdk:test |     Starting 3232 tests across 98 binaries (2 tests skipped)
+                      sdk:test |      Summary [ 860.623s] 3232 tests run: 3232 passed (14 slow), 2 skipped
+ Time: 18m 34s 34ms
+== 48358919315 pull_request
+queue_s=4 total_s=996
+  Set up job: 2s
+  Run actions/checkout@v5: 3s
+  Run dtolnay/rust-toolchain@1.88.0: 9s
+  Install lld: 14s
+  Run taiki-e/install-action@v2: 1s
+  Cache Cargo build: 25s
+  Run moonrepo/setup-toolchain@v0: 13s
+  Cache pnpm store: 7s
+  Install dependencies: 6s
+  Set moon base and head for merge queue: 0s
+  Run Rust CI tasks: 911s
+  Legacy output must match the committed packages/tokens/src: 1s
+  Run moonrepo/run-report-action@v1: 1s
+  Post Cache pnpm store: 0s
+  Post Run moonrepo/setup-toolchain@v0: 1s
+  Post Cache Cargo build: 0s
+  Post Run actions/checkout@v5: 0s
+  Complete job: 0s
+sdk-wasm-visual:build (108f4225);sdk:lint (7b761ad5);sdk:fmt-check (3s 454ms);sdk:codegen-check (37ms);sdk:test-doc (4a43c43e);sdk:test (02ae8f0a);sdk:lint (29s 739ms);sdk:test-doc (53s 60ms);sdk-wasm:cache-build (65d3d350);sdk-wasm-visual:build (1m 21s 97ms);sdk:build (1m 38s 422ms);figma-spec-plugin:test (020e49e2);sdk-wasm:cache-build (1m 53s 606ms);sdk-wasm:build (1m 48s 242ms);design-data-mcp:stage (1s 871ms);design-data-mcp-eval:test (6a63aa52);design-data-mcp-eval:test (45s 832ms);design-data-mcp:bundle (30a6c278);design-data-mcp:bundle (7s 702ms);design-data-mcp:test (558f0571);design-data-mcp:test (44s 569ms);figma-spec-plugin:test (5m 48s 4ms);sdk-wasm-visual:test (6m 47s 229ms);sdk:test (14m 57s 156ms);
+Cache restored successfully
+Cache restored successfully
+Cache restored successfully
+Cache restored from key: pnpm-Linux-202c2a06a3a3a39fef0ca26e0def6540f8a6e40fd70657ecdd28c8c22deadb8e
+                 sdk:test |     Starting 3232 tests across 98 binaries (2 tests skipped)
+                 sdk:test |      Summary [ 805.515s] 3232 tests run: 3232 passed (13 slow), 2 skipped
+ Time: 15m 2s 603ms
