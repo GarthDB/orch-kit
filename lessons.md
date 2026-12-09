@@ -102,6 +102,8 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - L-14 PR body claims: #2447 (2026-12-06) 2447-reviewer-r1: "PR body says it 'gains key rows'" but the Keyboard block lost rows (medium, fixed in round 2 via container handles). 3 occurrences with #2375, #2421.
 - L-14 changeset/PR text: #2442 r2 (2026-12-06) 2442-reviewer-r2: changeset "Rendered output is unchanged" stale after the stroke drop (medium). 4 occurrences.
 - L-14 PR body claims: #2466 (2026-12-07) 2466-reviewer-n-r2: "Paragraph 1 ... still says 537 join endpoints ... while the Mismatch report has round-2 counts" and a stale pr-gate header sha (low, no round). #2471 (2026-12-07) 2471-reviewer-r1: "'resolve to a declared part' in the PR body overstates card and coach-mark" (low, no round). 6 occurrences.
+- Mutation check for every new behavior or binding: #2488 (2026-12-08) 2488-reviewer-r1-neon: "Dropping the `when` guard in `Group::trace()` survives all tests" (vacuous-test, medium, fixed in r2). #2501 (2026-12-08) 2501-reviewer-r1: removing the undeclared-component `.filter(...)` "completely passes all 7 unit tests" (medium, fixed in r2). 4 occurrences with #2244, #2419.
+- L-14 PR body claims: #2488 2488-reviewer-r1-neon: pr-gate header "omits head SHA" and test checkbox unticked (low). #2501 2501-reviewer-r1: "PR body still shows `### pr-gate (33ac59290 vs 34f7ba6cf)` from before commits" (medium, stale after merge of main; fixed r2). 8 occurrences.
 
 ## Not worker-caused (route to beads, not lessons)
 
