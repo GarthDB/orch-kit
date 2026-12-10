@@ -15,7 +15,7 @@ from the new origin/main and regenerates fixtures, with no merge conflicts.
 | G2 baselines | relationship-option-ties-baseline.json (still one file), plus context-selector-baseline.json until fixture-split 2b merges | Serialize only these. Per-component baselines.json files conflict only for the same component. Each baseline change still needs a one-line reason in the PR body. |
 | G3 shared relationships | relationships/body.json, relationships/title.json, intents.json, facets.json | Serialize: typography and any slice that re-scopes shared records. |
 | G4 engine | sdk/core/src/** (behavior.rs, visual.rs, the recipe engine, lib.rs rule list) | One slice per source FILE at a time (two slices editing different files may run together). A data slice that needs an engine change depends on that slice. |
-| G5 CLI version | sdk/cli/Cargo.toml, sdk/Cargo.lock | At most one bumping PR in flight. The second CLI-visible PR depends on the first, or does not bump. |
+| G5 CLI version | sdk/cli/Cargo.toml, sdk/Cargo.lock | Bumps do NOT serialize PRs (owner A34, 2026-12-10). The orchestrated-work.md rule decides: bump only if CLI-visible and the current Cargo version already has a release tag; if main is untagged-ahead, do not bump again. The first CLI-visible PR to merge carries the one bump; later ones rebase and drop theirs. Check `git ls-remote --tags origin 'design-data-cli@*'` before marking ready and after each merge of main. A deliberate minor or major (owner decision) may re-bump. Order PRs by source-file conflicts, not by the bump. |
 | G6 release | requires.cli in dataset.json, Version Packages PR | Garth only. Never parallel with G5. |
 
 ## Parked work
