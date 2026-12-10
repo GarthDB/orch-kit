@@ -105,6 +105,7 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - L-14 PR body claims: #2523 2523-reviewer-r1: "body's wasm-visual FAIL / moon ci FAIL rows are stale/load-caused; body should be refreshed with a passing table" (nit, no round). 9 occurrences.
 - L-14 PR body claims: #2508 (2026-12-09) 2508-reviewer-r1: "body says 37 lines remain without listing them" (card.json records 3-5 and drop-zone 47 unlisted; low, no round); body pr-gate table showed sdk:test/wasm-visual FAIL from host load. 10 occurrences.
 - L-14 PR body claims: #2524 (2026-12-09) 2524-reviewer-r1: "Body lacks a pr-gate table for the head (pr-gate WARN)" (nit, no round). 11 occurrences.
+- "Never `git stash`": avatarsel author (2026-12-10, S3b) ran `git stash -q` once and popped it within seconds, stash list unchanged (self-reported). 2 occurrences with 9315.
 
 ## Not worker-caused (route to beads, not lessons)
 
