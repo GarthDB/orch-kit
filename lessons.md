@@ -70,11 +70,6 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Proposed rule (Author): "Edit the PR body only before the last push, or batch your body edits in one `gh pr edit`: every body edit re-runs Render compare and cancels the run in progress."
 - Status: PR 2386 merged 2026-12-03 (ask A37, no workflow change). Promoted.
 
-### L-21 Schema, spec text and runner agree on each new contract field
-- Count: 2 (#2419, #2522). Category: gate-mismatch.
-- Evidence: "`tick` with `in: alias` is documented in the spec and supported by the runner, but rejected by `behavior.schema.json`" (2419-reviewer-neon-r1, CHANGES; claude r1 also CHANGES on spec text contradicting the limit). Fixed in round 2. #2522: new `intents` field; r1 CHANGES: "spec/behavior-contract.md ... still says 'The component-level `intents` labels (`choose`) have no contract field' ... now false", field table had no row, and dropping it from behavior.schema.json "fails no test" (2522-reviewer-r1; fixed in r2).
-- Proposed rule (Author: behavior contracts): "A new step or field is added to the schema, the spec text and the runner together. Add a validate-behaviors vector that uses it and a rejection vector for a malformed value."
-
 ### L-20 Flat scope field wins over scope.options in every reader
 - Count: 1 (#2399). Category: state-precedence.
 - Evidence: "row_conditions() inserts flat keys first, then scope.options (overwriting) ... scope::descriptive() lets flat win" (2399-neon-r1 and reviewer-r1: precedence untested, swap kept all 18 tests green).
@@ -134,3 +129,4 @@ under Ignored rules.
   against reviewed anatomy (review-2218.md).
 - L-12 Point `$ref` at the token uuid of its own scale or state: PR #2254, merged 2026-11-28.
 - L-15 Each new runner assertion or validation branch needs a failing fixture or tmp-suite test: PR #2403, merged 2026-12-04.
+- L-21 Schema, spec text and runner agree on each new contract field; run validate-behaviors.js: PR 2549 (open, owner click), approved A6 2026-12-10.
