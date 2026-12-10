@@ -1,5 +1,5 @@
 # 5m92 card-spacing: structured identity for card spacing records
-STATUS: blocked (owner decision D1: card endpoint mapping)
+STATUS: ready (D1 answered 2026-12-07, A17: add parts header, footer, action-button to card)
 HOST: macbook
 VARIANT: data
 CONFLICT: G1 card (relationships/card.json, maybe components/card.json); run before 5m92-card-type-color

@@ -1,0 +1,12 @@
+STATUS: ready (after the radio, field-label and placeholder slices; shares baselines)
+HOST: macbook
+VARIANT: data
+CONFLICT: G1 button, action-button, close-button (relationships, fixtures/components/<name>/); xd4v SPEC-058 backlog
+
+Goal: repoint the static-colour pairs that reference deprecated transparent-white/black tokens to their replacedBy targets (owner A16 a: accept the replacement values; SWC gen 2 action-button.css already uses them).
+In scope: button, action-button, close-button records using deprecated transparent-white-* / transparent-black-* tokens (e.g. transparent-white-200 0.14 -> transparent-static-white-300 0.16; transparent-black-900 0.93 -> transparent-static-black-950 0.96; 0.85/0.84 -> 0.8). Per-value table in the PR (old token, old alpha, new token, new alpha, state, component). Compare each repointed value with SWC gen 2 (~/Spectrum/spectrum-web-components/gen2/packages/swc/components/{action-button,button,close-button}/*.css) and list any that SWC does NOT use as an open question.
+Out of scope: other components, the icon-size ramp (already approved), non-static colours.
+Constraints: visible change in static-colour states only: render-compare --changed --same-cli summary, list the diffs, show 0 others; baselines with a reason; changeset. Design not confirmed: list as such.
+Stop if: a replacement changes a non-static state, or a repoint has no SWC counterpart and the diff is large.
+
+ADDED 2026-12-09 (owner asked to fix disabled colour bindings): the static-colour DISABLED records bind raw transparent tokens instead of the disabled-* tokens. Found by scanning relationships for isDisabled colour records whose $ref is not a disabled-* token: action-button background 10d31dc6 (transparent-white-25) and 675735f7 (transparent-black-25); button background 4d1dd4b0 (transparent-black-100), 8806b556 (transparent-white-100), and 7496a869 / 9af45229 (names 'light'/'dark': check); close-button content d851324a (transparent-white-400), ea9a8a5e (transparent-black-400). SWC gen 2 action-button.css uses disabled-static-white-background-color, disabled-static-black-background-color, disabled-static-white-content-color (and black). Repoint these in the same slice to the matching disabled-static-* tokens (check each value against the old one and list the diffs: expected renders change only if the values differ; list as in the per-value table). Also include the deprecated-token ones as noted above.

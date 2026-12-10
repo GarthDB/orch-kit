@@ -1,5 +1,5 @@
 # 5m92 card-type-color: card title typography, content-color and min-height identity
-STATUS: blocked (after 5m92-card-spacing merges; owner decision D2)
+STATUS: ready after 5m92-card-spacing merges (D2 answered 2026-12-07, A18: pin to card option else deprecate)
 HOST: macbook
 VARIANT: data
 CONFLICT: G1 card (relationships/card.json)
