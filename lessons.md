@@ -106,6 +106,8 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - L-14 PR body claims: #2488 2488-reviewer-r1-neon: pr-gate header "omits head SHA" and test checkbox unticked (low). #2501 2501-reviewer-r1: "PR body still shows `### pr-gate (33ac59290 vs 34f7ba6cf)` from before commits" (medium, stale after merge of main; fixed r2). 8 occurrences.
 - Mutation check for every new behavior or binding: #2522 (2026-12-09) 2522-reviewer-r1: M4 "drop schema field ... SURVIVES" (vacuous-test, fixed r2); r2 nit: merge-instead-of-replace and hardcoded-source mutants survive the sheet test. 5 occurrences.
 - L-6 Copy the precedent exactly: #2522 2522-reviewer-r2: top-level `intents` uses `#/$defs/name` while every other intent field uses `#/$defs/intent` (nit, no round). 2 occurrences with #2426.
+- Mutation check for every new behavior or binding: #2523 (2026-12-09) 2523-reviewer-r1: author's default-staticColor test "is shadowed by the earlier explicit-pin step ... dropping the non-default condition passes all author tests" (vacuous-test, fixed in r2 commit b0b03fb34); r2 M5 (static_pin moved before explicit_pins) still survives. 6 occurrences.
+- L-14 PR body claims: #2523 2523-reviewer-r1: "body's wasm-visual FAIL / moon ci FAIL rows are stale/load-caused; body should be refreshed with a passing table" (nit, no round). 9 occurrences.
 
 ## Not worker-caused (route to beads, not lessons)
 
