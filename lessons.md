@@ -71,8 +71,8 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Status: PR 2386 merged 2026-12-03 (ask A37, no workflow change). Promoted.
 
 ### L-21 Schema, spec text and runner agree on each new contract field
-- Count: 1 (#2419). Category: gate-mismatch.
-- Evidence: "`tick` with `in: alias` is documented in the spec and supported by the runner, but rejected by `behavior.schema.json`" (2419-reviewer-neon-r1, CHANGES; claude r1 also CHANGES on spec text contradicting the limit). Fixed in round 2.
+- Count: 2 (#2419, #2522). Category: gate-mismatch.
+- Evidence: "`tick` with `in: alias` is documented in the spec and supported by the runner, but rejected by `behavior.schema.json`" (2419-reviewer-neon-r1, CHANGES; claude r1 also CHANGES on spec text contradicting the limit). Fixed in round 2. #2522: new `intents` field; r1 CHANGES: "spec/behavior-contract.md ... still says 'The component-level `intents` labels (`choose`) have no contract field' ... now false", field table had no row, and dropping it from behavior.schema.json "fails no test" (2522-reviewer-r1; fixed in r2).
 - Proposed rule (Author: behavior contracts): "A new step or field is added to the schema, the spec text and the runner together. Add a validate-behaviors vector that uses it and a rejection vector for a malformed value."
 
 ### L-20 Flat scope field wins over scope.options in every reader
@@ -104,6 +104,8 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - L-14 PR body claims: #2466 (2026-12-07) 2466-reviewer-n-r2: "Paragraph 1 ... still says 537 join endpoints ... while the Mismatch report has round-2 counts" and a stale pr-gate header sha (low, no round). #2471 (2026-12-07) 2471-reviewer-r1: "'resolve to a declared part' in the PR body overstates card and coach-mark" (low, no round). 6 occurrences.
 - Mutation check for every new behavior or binding: #2488 (2026-12-08) 2488-reviewer-r1-neon: "Dropping the `when` guard in `Group::trace()` survives all tests" (vacuous-test, medium, fixed in r2). #2501 (2026-12-08) 2501-reviewer-r1: removing the undeclared-component `.filter(...)` "completely passes all 7 unit tests" (medium, fixed in r2). 4 occurrences with #2244, #2419.
 - L-14 PR body claims: #2488 2488-reviewer-r1-neon: pr-gate header "omits head SHA" and test checkbox unticked (low). #2501 2501-reviewer-r1: "PR body still shows `### pr-gate (33ac59290 vs 34f7ba6cf)` from before commits" (medium, stale after merge of main; fixed r2). 8 occurrences.
+- Mutation check for every new behavior or binding: #2522 (2026-12-09) 2522-reviewer-r1: M4 "drop schema field ... SURVIVES" (vacuous-test, fixed r2); r2 nit: merge-instead-of-replace and hardcoded-source mutants survive the sheet test. 5 occurrences.
+- L-6 Copy the precedent exactly: #2522 2522-reviewer-r2: top-level `intents` uses `#/$defs/name` while every other intent field uses `#/$defs/intent` (nit, no round). 2 occurrences with #2426.
 
 ## Not worker-caused (route to beads, not lessons)
 
