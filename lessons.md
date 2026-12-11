@@ -113,6 +113,8 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - "Never `git stash`": avatarsel author (2026-12-10, S3b) ran `git stash -q` once and popped it within seconds, stash list unchanged (self-reported). 2 occurrences with 9315.
 - L-14 PR body claims: #2542 (2026-12-10) 2542-reviewer-n-r1-final: "PR body counts 6 equal/53 ratchet; Neon measured 8 equal/51 ratchet" (low, fixed in r2); r2 "body says 30 tests, now 31" (nit). 12 occurrences.
 - Mutation check for every new behavior or binding: #2542 2542-reviewer-r1-final: "surviving mutant M4 (tab-stop in root rule)" (low, no round). 7 occurrences.
+- L-14 PR body claims: #2544 (2026-12-10) 2544-reviewer-n-r2: "PR body ## Description is corrupted mid-sentence with a duplicate pr-gate table" (medium, body-only round 2). 13 occurrences.
+- Mutation check for every new behavior or binding: #2544 2544-reviewer-r1 / n-r1: "drop r=0 reset -> NO test fails" (low, fixed by test(pr-gate): cover sep reset across headings). 8 occurrences.
 
 ## Not worker-caused (route to beads, not lessons)
 
