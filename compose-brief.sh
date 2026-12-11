@@ -51,6 +51,7 @@ case "$HOST" in
   *) echo "HOST must be grenda or local" >&2; exit 2 ;;
 esac
 echo "labels+host: $HOST" >&2
+echo "profile: create_agent with the Paseo profile \"Worker (Sonnet)\" (settings.modeId=worker, model github-copilot/claude-sonnet-5.5); mechanical work: \"Cheap build\" (Haiku 5.5, modeId worker)" >&2
 if [ "$HOST" = grenda ]; then pre_review=/Volumes/FERRIS-DATA/orch/pre-review.sh; else pre_review=~/orch-kit/pre-review.sh; fi
 if [ "$HOST" = grenda ]; then
   report_line="This host cannot reach ~/orch-kit/reports: there is NO report file. Put the FULL report in the final message."
