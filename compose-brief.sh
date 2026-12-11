@@ -65,6 +65,7 @@ ${env_line}
 ${variant_line}
 Long jobs: the shell tool moves a command that exceeds its timeout to the background. For anything that can run longer than 2 minutes (render-compare, pr-gate, builds) pass an explicit long timeout (milliseconds, e.g. 3600000) or start it with nohup writing to a log and poll with sleep inside the SAME turn until it exits, then read the log. NEVER end your turn while a job runs: the result is lost and the orchestrator must re-prompt you.
 Gate: tools/pr-gate/pr-gate.sh after your last commit and after every merge of origin/main; paste its summary table in the PR body.
+Before asking for review: run ~/orch-kit/pre-review.sh <pr> (needs gh and jq; it checks the PR body and changeset for internal ids, a stale head sha, a pasted FAIL row and missing mutation-check evidence) and fix every FAIL.
 Cleanup: keep your build dir and worktree between rounds. When the orchestrator sends "PR merged: clean up", delete exactly your CARGO_TARGET_DIR (rm -rf on that one path, never a glob) and your own mktemp scratch, report the GB freed and df -h of that volume in one line, and end your turn. The orchestrator then archives your workspace, which removes the worktree.
 
 $(cat "$task")
