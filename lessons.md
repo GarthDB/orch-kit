@@ -90,6 +90,11 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Evidence: "tools/render-compare/selftest.sh:38,46-48 still expects 0 for an accessibility-only sections change (now fails)" (2542-reviewer-n-r1-final, CHANGES; cost round 2). Claude r1 APPROVED and missed it.
 - Proposed rule (Author: tooling/engine changes): "When a change alters what a tool reports (a section no longer neutral, a new FAIL), run that tool's own selftest (for example tools/render-compare/selftest.sh) and update its expectations in the same PR."
 
+### L-25 Adding a field to a shared tool output: grep its consumers and regenerate snapshots
+- Count: 1 (#2546). Category: precedent-not-copied (consumer not updated).
+- Evidence: "adding `attribute` to `statesView` rows breaks `lookup.mjs` (treats it as a state) and leaves the checked-in skill snapshot failing snapshot.test.js" (2546-reviewer-n-r1, CHANGES; cost round 2). Claude r1 APPROVED.
+- Proposed rule (Author: tool output changes): "When a tool or view gains a field, grep every consumer of that output (for example design-data-skill lookup.mjs) and regenerate checked-in snapshots built from it, in the same PR."
+
 ## Ignored rules (already in orchestrated-work.md, broken anyway)
 
 - "Never `git stash`": 9315 "I ran `git stash` by mistake". 1 occurrence.
@@ -116,6 +121,8 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - L-14 PR body claims: #2544 (2026-12-10) 2544-reviewer-n-r2: "PR body ## Description is corrupted mid-sentence with a duplicate pr-gate table" (medium, body-only round 2). 13 occurrences.
 - Mutation check for every new behavior or binding: #2544 2544-reviewer-r1 / n-r1: "drop r=0 reset -> NO test fails" (low, fixed by test(pr-gate): cover sep reset across headings). 8 occurrences.
 - L-14 PR body claims: #2545 (2026-12-10) 2545-reviewer-r1: changeset "Two conformance vectors cover the open and closed cases" while the PR adds one (medium, round 2); 2545-reviewer-r2: pasted pr-gate table ends "PR body freshness | FAIL ... PR head is ec80c0ee6" (medium, round 3 body-only). 14 occurrences.
+- L-14 PR body claims: #2546 (2026-12-10) 2546-reviewer-n-r2: "| PR body freshness | FAIL: PR body table is for 6298b67eb but the PR head is 4f53587ec |" pasted into the body (low, body-only). 15 occurrences.
+- Mutation check for every new behavior or binding: #2546 2546-reviewer-n-r1: new JS tests do not cover componentBindings or seen key dedup (both mutations survive; fixed r2). 9 occurrences.
 
 ## Not worker-caused (route to beads, not lessons)
 
