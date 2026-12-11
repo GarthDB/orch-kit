@@ -115,6 +115,7 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Mutation check for every new behavior or binding: #2542 2542-reviewer-r1-final: "surviving mutant M4 (tab-stop in root rule)" (low, no round). 7 occurrences.
 - L-14 PR body claims: #2544 (2026-12-10) 2544-reviewer-n-r2: "PR body ## Description is corrupted mid-sentence with a duplicate pr-gate table" (medium, body-only round 2). 13 occurrences.
 - Mutation check for every new behavior or binding: #2544 2544-reviewer-r1 / n-r1: "drop r=0 reset -> NO test fails" (low, fixed by test(pr-gate): cover sep reset across headings). 8 occurrences.
+- L-14 PR body claims: #2545 (2026-12-10) 2545-reviewer-r1: changeset "Two conformance vectors cover the open and closed cases" while the PR adds one (medium, round 2); 2545-reviewer-r2: pasted pr-gate table ends "PR body freshness | FAIL ... PR head is ec80c0ee6" (medium, round 3 body-only). 14 occurrences.
 
 ## Not worker-caused (route to beads, not lessons)
 
