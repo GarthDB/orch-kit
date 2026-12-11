@@ -11,3 +11,5 @@ handoff.md
 *.gate.lock*
 disk-history/
 triggers/trigger.log
+usage.csv
+triggers/usage.out
