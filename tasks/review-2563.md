@@ -1,0 +1,2 @@
+Focus: action-bar visual recipe (PR 2563, data-only). Check: recipe vs Figma (S2 Web page Action bar, node 9892:747; FIGMA_TOKEN in the repo .env), option-off render has no phantom gap, mutation-check goldens, the 3 platform-recipe-gaps baseline lines and SPEC-067 x4 are justified, status shows only action-bar L2 to L3, emphasized left unbound on purpose (p6ga.21.14), body claims match this head.
+Required checks: design-data status before/after; render-compare --sample 10 --jobs 2 only (MacBook).

@@ -1,0 +1,2 @@
+Focus: avatar-group visual recipe (PR 2564, data-only). Check: recipe vs Figma (Web POC rNdFQYqXO2Nd3zMWnQD5U4, node 9190:2845, size 500; FIGMA_TOKEN in the repo .env), overlap not drawn is a known engine gap (reported by the author), label=false has no phantom gap, 3 react-spectrum SPEC-076 baseline lines justified, test edits recipe_snapshots.rs and visual_goldens.rs (host count 15 to 16) are minimal, status shows only avatar-group L2 to L3, body claims match this head.
+Required checks: design-data status before/after; render-compare --sample 10 --jobs 2 only (MacBook).
