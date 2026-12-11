@@ -10,3 +10,4 @@ handoff.md
 .beads/proxieddb/
 *.gate.lock*
 disk-history/
+triggers/trigger.log
