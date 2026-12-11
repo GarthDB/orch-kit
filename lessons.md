@@ -85,6 +85,11 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Evidence: "Renaming `token(` to `tk(` ... leaves names=1771 ... exit 0, with tokenCalls falling from 465 to 0 (reproduced)" (2446-reviewer-r1, CHANGES); neon: "`export const <name>Token` silently under-extracts" (2446-reviewer-n-r1, CHANGES).
 - Proposed rule (Author: extractors/scanners): "Every scanner that parses source by pattern fails (nonzero exit) when a known construct, import alias or helper form is present but unmatched. Add a test that renames or aliases a helper and expects failure."
 
+### L-24 Run the selftest of every tool whose output classification you change
+- Count: 1 (#2542). Category: gate-mismatch.
+- Evidence: "tools/render-compare/selftest.sh:38,46-48 still expects 0 for an accessibility-only sections change (now fails)" (2542-reviewer-n-r1-final, CHANGES; cost round 2). Claude r1 APPROVED and missed it.
+- Proposed rule (Author: tooling/engine changes): "When a change alters what a tool reports (a section no longer neutral, a new FAIL), run that tool's own selftest (for example tools/render-compare/selftest.sh) and update its expectations in the same PR."
+
 ## Ignored rules (already in orchestrated-work.md, broken anyway)
 
 - "Never `git stash`": 9315 "I ran `git stash` by mistake". 1 occurrence.
@@ -106,6 +111,8 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - L-14 PR body claims: #2508 (2026-12-09) 2508-reviewer-r1: "body says 37 lines remain without listing them" (card.json records 3-5 and drop-zone 47 unlisted; low, no round); body pr-gate table showed sdk:test/wasm-visual FAIL from host load. 10 occurrences.
 - L-14 PR body claims: #2524 (2026-12-09) 2524-reviewer-r1: "Body lacks a pr-gate table for the head (pr-gate WARN)" (nit, no round). 11 occurrences.
 - "Never `git stash`": avatarsel author (2026-12-10, S3b) ran `git stash -q` once and popped it within seconds, stash list unchanged (self-reported). 2 occurrences with 9315.
+- L-14 PR body claims: #2542 (2026-12-10) 2542-reviewer-n-r1-final: "PR body counts 6 equal/53 ratchet; Neon measured 8 equal/51 ratchet" (low, fixed in r2); r2 "body says 30 tests, now 31" (nit). 12 occurrences.
+- Mutation check for every new behavior or binding: #2542 2542-reviewer-r1-final: "surviving mutant M4 (tab-stop in root rule)" (low, no round). 7 occurrences.
 
 ## Not worker-caused (route to beads, not lessons)
 
