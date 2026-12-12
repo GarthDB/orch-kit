@@ -95,6 +95,16 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Evidence: "adding `attribute` to `statesView` rows breaks `lookup.mjs` (treats it as a state) and leaves the checked-in skill snapshot failing snapshot.test.js" (2546-reviewer-n-r1, CHANGES; cost round 2). Claude r1 APPROVED.
 - Proposed rule (Author: tool output changes): "When a tool or view gains a field, grep every consumer of that output (for example design-data-skill lookup.mjs) and regenerate checked-in snapshots built from it, in the same PR."
 
+### L-26 pr-gate must run the repo-built design-data CLI
+- Count: 2 (#2563, #2564). Category: env-friction.
+- Evidence: "pr-gate warned 'no built CLI in target dir', PATH had design-data 0.63.16 and the test needs 0.63.21+" (2563-reviewer-r1); "pr-gate had no built design-data CLI on PATH ... platform-capture:test FAIL, moon ci FAIL" (2564-reviewer-r1). Both were env, not PR-caused.
+- Proposed change (tooling, not a rule): pr-gate puts the worktree's built CLI first on PATH for platform-capture:test, or stops with the version it needs. Until then, the author runs `moon run platform-capture:test` with the repo CLI first.
+
+### L-27 Reword a normative sentence: re-read every MUST and MUST NOT
+- Count: 1 (#2565). Category: spec-text (new; no existing category fits).
+- Evidence: rules.yaml SPEC-062 assert "MUST ... NOT name `context`": the first clause lost its "MUST" in a major spec release (2565-reviewer-r1 finding 1).
+- Proposed rule (Author: spec text): "After rewording a normative clause in rules.yaml or a spec doc, read each MUST and MUST NOT back against the code and the conformance fixture before pushing."
+
 ## Ignored rules (already in orchestrated-work.md, broken anyway)
 
 - "Never `git stash`": 9315 "I ran `git stash` by mistake". 1 occurrence.
@@ -123,6 +133,13 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - L-14 PR body claims: #2545 (2026-12-10) 2545-reviewer-r1: changeset "Two conformance vectors cover the open and closed cases" while the PR adds one (medium, round 2); 2545-reviewer-r2: pasted pr-gate table ends "PR body freshness | FAIL ... PR head is ec80c0ee6" (medium, round 3 body-only). 14 occurrences.
 - L-14 PR body claims: #2546 (2026-12-10) 2546-reviewer-n-r2: "| PR body freshness | FAIL: PR body table is for 6298b67eb but the PR head is 4f53587ec |" pasted into the body (low, body-only). 15 occurrences.
 - Mutation check for every new behavior or binding: #2546 2546-reviewer-n-r1: new JS tests do not cover componentBindings or seen key dedup (both mutations survive; fixed r2). 9 occurrences.
+- Mutation check for every new behavior or binding: #2565 (2026-12-11) 2565-reviewer-r1 mutation 3: schema `anyOf [part|between]` deleted and "SURVIVES (cli_platform 51 + doctor 9 pass)" (should-fix/test-gap, no round). 10 occurrences.
+- "Every baseline change needs a reason" (L-5, promoted 2026-11-28): #2563 (2026-12-11) 2563-reviewer-r1 finding 1: body gives reasons for 2 of 4 SPEC-067 lines; counter colour and action-group gap unexplained (nit, no round). 1 occurrence.
+- "No dead or duplicate bindings" (L-7, promoted 2026-11-28): #2563 2563-reviewer-r1 finding 3: `align: center` on container and content survives removal (nit, no round). 1 occurrence.
+- L-14 PR body claims: #2554 (2026-12-11) 2554-reviewer-r1 findings 1-2: body says render-compare "4 sheets differ ... floating-action-button is outside its set" (5 on head) and pasted pr-gate table has "PR body freshness FAIL" from an older run (low, no round). 16 occurrences.
+- L-14 PR body claims: #2563 2563-reviewer-r1 finding 2: pr-gate table has no `### pr-gate <sha> vs <base>` heading; body says "PR body scan: skipped: no PR yet" (nit, no round). 17 occurrences.
+- L-14 PR body claims: #2564 2564-reviewer-r1: body table not headed by sha; claims "design-data:validate cached", "sdk:test cached" instead of runs on the final head (nit, no round). 18 occurrences.
+- L-14 PR body claims: #2565 2565-reviewer-r1 finding 8: body says "render-compare was not run" and "AJV was not run"; CI ran render-compare and reviewer ran AJV (nit, no round). 19 occurrences.
 
 ## Not worker-caused (route to beads, not lessons)
 
