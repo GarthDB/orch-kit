@@ -101,8 +101,8 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Proposed change (tooling, not a rule): pr-gate puts the worktree's built CLI first on PATH for platform-capture:test, or stops with the version it needs. Until then, the author runs `moon run platform-capture:test` with the repo CLI first.
 
 ### L-27 Reword a normative sentence: re-read every MUST and MUST NOT
-- Count: 2 (#2565, #2579). Category: spec-text (new; no existing category fits).
-- Evidence: rules.yaml SPEC-062 assert "MUST ... NOT name `context`": the first clause lost its "MUST" in a major spec release (2565-reviewer-r1 finding 1). #2579 spec/manifest.md said "a reference by uuid (... a recipe pin) still resolves", but recipes pin by name selectors, not uuid (2579-reviewer-r1 finding 5, fixed in r2).
+- Count: 3 (#2565, #2579, #2582). Category: spec-text (new; no existing category fits).
+- Evidence: rules.yaml SPEC-062 assert "MUST ... NOT name `context`": the first clause lost its "MUST" in a major spec release (2565-reviewer-r1 finding 1). #2579 spec/manifest.md said "a reference by uuid (... a recipe pin) still resolves", but recipes pin by name selectors, not uuid (2579-reviewer-r1 finding 5, fixed in r2). #2582 wrote a NORMATIVE MUST that 200 and "200" are one name part for `basis.name`; the engine compares them strictly (manifest_canonical.rs:212-222), so the claim was false (2582-reviewer-r1 finding 1, HIGH; the PR was closed unmerged).
 - Proposed rule (Author: spec text): "After rewording a normative clause in rules.yaml or a spec doc, read each MUST and MUST NOT back against the code and the conformance fixture before pushing."
 
 ### L-29 A new validation rule needs a valid layered case
@@ -121,8 +121,8 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Proposed rule (Author: data writers): "A write whose target resolves to several records fails with an error naming the count. Test a multi-match target; a silent first-match is a bug."
 
 ### L-31 Keep formatter and lockfile churn out of the diff
-- Count: 1 (#2579). Category: scope-churn (new; no existing category fits). #2582 showed the same pattern in its lockfile.
-- Evidence: "studio-guide-examples.e2e.test.mjs has about 16 unrelated lines changed (trailing commas removed in unrelated calls) ... prettier --check fails on the head" (2579-reviewer-r1 finding 3).
+- Count: 2 (#2579, #2582). Category: scope-churn (new; no existing category fits).
+- Evidence: "studio-guide-examples.e2e.test.mjs has about 16 unrelated lines changed (trailing commas removed in unrelated calls) ... prettier --check fails on the head" (2579-reviewer-r1 finding 3). #2582: "pnpm-lock.yaml gains a `deprecated:` line for glob@13.0.6 ... a pnpm install side effect" (2582-reviewer-r1 finding 2).
 - Proposed rule (Author: all): "Before the final push, `git diff origin/main --stat` lists only files your slice needs. Revert formatter or lockfile churn you did not mean to change."
 
 ### L-32 Compare tool versions by exact token, not substring
