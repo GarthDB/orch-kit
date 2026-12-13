@@ -105,6 +105,16 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Evidence: rules.yaml SPEC-062 assert "MUST ... NOT name `context`": the first clause lost its "MUST" in a major spec release (2565-reviewer-r1 finding 1).
 - Proposed rule (Author: spec text): "After rewording a normative clause in rules.yaml or a spec doc, read each MUST and MUST NOT back against the code and the conformance fixture before pushing."
 
+### L-29 A new validation rule needs a valid layered case
+- Count: 1 (#2569). Category: false-positive (new; no existing category fits).
+- Evidence: "MANIFEST-012 false positive ... A query override `property=gap` followed by an exception for one uuid it covers warns 'both change <uuid>' (reproduced). That is a legitimate broad-then-specific layering" (2569-reviewer-r1 finding 1; round 2 narrowed the rule).
+- Proposed rule (Author: validation rules): "Every new validation rule ships with one valid input that uses the layering the spec allows (a broad query override plus a specific uuid exception) and asserts no diagnostic."
+
+### L-30 Re-run the studio-guide e2e after changing manifest validation
+- Count: 1 (#2569). Category: gate-mismatch.
+- Evidence: failed log of CI run 48928681032 (head 0650ddc69, job Rust integration tests): "not ok 3 - limit: No collision check ... got exit 1" and "not ok 5 - limit: No `reason` anywhere (variant 1) ... got exit 0". Main had just gained PR 2575, which made the guide executable.
+- Proposed rule (Author: manifest and validation changes): "After changing manifest validation or diagnostics, run `node --test .github/scripts/studio-guide-examples.e2e.test.mjs` on the head you will merge; its limit cases assert exit codes."
+
 ## Ignored rules (already in orchestrated-work.md, broken anyway)
 
 - "Never `git stash`": 9315 "I ran `git stash` by mistake". 1 occurrence.
@@ -140,6 +150,7 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - L-14 PR body claims: #2563 2563-reviewer-r1 finding 2: pr-gate table has no `### pr-gate <sha> vs <base>` heading; body says "PR body scan: skipped: no PR yet" (nit, no round). 17 occurrences.
 - L-14 PR body claims: #2564 2564-reviewer-r1: body table not headed by sha; claims "design-data:validate cached", "sdk:test cached" instead of runs on the final head (nit, no round). 18 occurrences.
 - L-14 PR body claims: #2565 2565-reviewer-r1 finding 8: body says "render-compare was not run" and "AJV was not run"; CI ran render-compare and reviewer ran AJV (nit, no round). 19 occurrences.
+- Mutation check for every new behavior or binding: #2569 (2026-12-11) 2569-reviewer-r1: mutants 010 `all`->`any` and the 011 name-subset branch survive the full suite (vacuous-test, round 2). r2: one mutant (dropping `t == target`) still survives.
 
 ## Not worker-caused (route to beads, not lessons)
 
