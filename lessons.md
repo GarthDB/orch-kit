@@ -101,8 +101,8 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Proposed change (tooling, not a rule): pr-gate puts the worktree's built CLI first on PATH for platform-capture:test, or stops with the version it needs. Until then, the author runs `moon run platform-capture:test` with the repo CLI first.
 
 ### L-27 Reword a normative sentence: re-read every MUST and MUST NOT
-- Count: 1 (#2565). Category: spec-text (new; no existing category fits).
-- Evidence: rules.yaml SPEC-062 assert "MUST ... NOT name `context`": the first clause lost its "MUST" in a major spec release (2565-reviewer-r1 finding 1).
+- Count: 2 (#2565, #2579). Category: spec-text (new; no existing category fits).
+- Evidence: rules.yaml SPEC-062 assert "MUST ... NOT name `context`": the first clause lost its "MUST" in a major spec release (2565-reviewer-r1 finding 1). #2579 spec/manifest.md said "a reference by uuid (... a recipe pin) still resolves", but recipes pin by name selectors, not uuid (2579-reviewer-r1 finding 5, fixed in r2).
 - Proposed rule (Author: spec text): "After rewording a normative clause in rules.yaml or a spec doc, read each MUST and MUST NOT back against the code and the conformance fixture before pushing."
 
 ### L-29 A new validation rule needs a valid layered case
@@ -114,6 +114,16 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Count: 1 (#2569). Category: gate-mismatch.
 - Evidence: failed log of CI run 48928681032 (head 0650ddc69, job Rust integration tests): "not ok 3 - limit: No collision check ... got exit 1" and "not ok 5 - limit: No `reason` anywhere (variant 1) ... got exit 0". Main had just gained PR 2575, which made the guide executable.
 - Proposed rule (Author: manifest and validation changes): "After changing manifest validation or diagnostics, run `node --test .github/scripts/studio-guide-examples.e2e.test.mjs` on the head you will merge; its limit cases assert exit codes."
+
+### L-28 A rename or write whose target matches several records must fail
+- Count: 1 (#2579). Category: silent-failure (new; no existing category fits).
+- Evidence: "a legacy-slug target on a scale or colorScheme set renames one member and leaves the set split ... `Ok`, no warning" (2579-reviewer-r1 finding 1; fixed in round 2 by MANIFEST-013, "renames 2 tokens; a rename targets one token").
+- Proposed rule (Author: data writers): "A write whose target resolves to several records fails with an error naming the count. Test a multi-match target; a silent first-match is a bug."
+
+### L-31 Keep formatter and lockfile churn out of the diff
+- Count: 1 (#2579). Category: scope-churn (new; no existing category fits). #2582 showed the same pattern in its lockfile.
+- Evidence: "studio-guide-examples.e2e.test.mjs has about 16 unrelated lines changed (trailing commas removed in unrelated calls) ... prettier --check fails on the head" (2579-reviewer-r1 finding 3).
+- Proposed rule (Author: all): "Before the final push, `git diff origin/main --stat` lists only files your slice needs. Revert formatter or lockfile churn you did not mean to change."
 
 ## Ignored rules (already in orchestrated-work.md, broken anyway)
 
@@ -151,6 +161,7 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - L-14 PR body claims: #2564 2564-reviewer-r1: body table not headed by sha; claims "design-data:validate cached", "sdk:test cached" instead of runs on the final head (nit, no round). 18 occurrences.
 - L-14 PR body claims: #2565 2565-reviewer-r1 finding 8: body says "render-compare was not run" and "AJV was not run"; CI ran render-compare and reviewer ran AJV (nit, no round). 19 occurrences.
 - Mutation check for every new behavior or binding: #2569 (2026-12-11) 2569-reviewer-r1: mutants 010 `all`->`any` and the 011 name-subset branch survive the full suite (vacuous-test, round 2). r2: one mutant (dropping `t == target`) still survives.
+- Mutation check for every new behavior or binding: #2579 (2026-12-12) 2579-reviewer-r1: four mutants survive the 1638-test suite (legacy-key-and-axes collision arm, MANIFEST-010 ignoring `name`, MANIFEST-013 removed from the diagnose list, non-object `name` guard). r2 kills them; one survivor remains (`concept_id_index` branch) (vacuous-test).
 
 ## Not worker-caused (route to beads, not lessons)
 
