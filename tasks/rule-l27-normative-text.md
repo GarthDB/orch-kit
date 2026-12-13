@@ -1,0 +1,10 @@
+# Rule: re-read every MUST against the code after rewording spec text
+STATUS: ready
+HOST: local
+VARIANT: quick-fix
+CONFLICT: .ai/rules/orchestrated-work.md only (plus the generated copies pnpm ai:sync writes: never hand-edit .github/instructions/, .cursor/rules/ or the .claude/.cursor symlinks).
+
+Goal: add ONE bullet to the "Author: gates by change type" list in .ai/rules/orchestrated-work.md, with this exact meaning (keep the wording, adjust only for list style): "After rewording a normative clause in rules.yaml or a spec doc, read each MUST and MUST NOT back against the code and the conformance fixture before you push. A spec sentence that claims a behavior the engine does not implement (for example an exact comparison the code does by text) is a defect."
+In scope: that one bullet, in the surrounding style (single bullet, plain wording, no em dashes, US spelling), placed next to the other spec/rule bullets (read the file first: near "A new behavior step or field is added to the schema, the spec text and the runner together" and "Each new runner assertion..."). Then `pnpm ai:sync` and commit the generated outputs it produces. Another rule-file PR (about changing only the files a slice needs) may follow; keep your diff to this one bullet so the two merge cleanly.
+Out of scope: any other rule, scripts.
+Constraints: quick-fix: no sdk/, no render matrix; `pnpm ai:check` must pass; changeset: confirm what the repo does for a .ai/rules change (earlier docs(ai) rule commits carry none) and run the linter; no internal ids (bead, ask, PR numbers, lesson ids) in the rule text, PR body or commits: describe it in words; pr-gate on the final head: paste the REAL table with EVERY printed row once (never hand-edit or omit a row; re-run after the body edit so the body rows are real); CLA and tests boxes ticked; ONE body edit; edit files with the edit tool or python3, never sed -i; before the final push `git diff origin/main --stat` lists only the rule file and its generated copies. This PR is a rule file change: it needs the owner's merge click.

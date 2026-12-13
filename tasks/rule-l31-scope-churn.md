@@ -1,0 +1,10 @@
+# Rule: only the files your slice needs in the final diff
+STATUS: ready
+HOST: local
+VARIANT: quick-fix
+CONFLICT: .ai/rules/orchestrated-work.md only (plus the generated copies pnpm ai:sync writes: never hand-edit .github/instructions/, .cursor/rules/ or the .claude/.cursor symlinks). Another rule-file PR (about re-reading every MUST against the code, a bullet in the "Author: gates by change type" list) is open at the same time: put YOUR bullet in the "Author: changesets and PR" list and keep your diff to that one bullet so the two merge cleanly (if the other lands first, merge origin/main and keep both).
+
+Goal: add ONE bullet to the "Author: changesets and PR" list in .ai/rules/orchestrated-work.md with this meaning (keep the wording, adjust only for list style): "Before the final push, run `git diff origin/main --stat` and confirm it lists only files your slice needs. Revert formatter reflows and lockfile changes (a `pnpm install` can add a `deprecated:` line to pnpm-lock.yaml) that are not part of the change."
+In scope: that one bullet in the surrounding style (single bullet, plain wording, no em dashes, US spelling), placed with the other pre-push checks in that list (read the file first). Then `pnpm ai:sync` and commit the generated outputs it produces.
+Out of scope: any other rule, scripts.
+Constraints: quick-fix: no sdk/, no render matrix; `pnpm ai:check` must pass; confirm what the repo does for a .ai/rules change regarding changesets (earlier docs(ai) rule commits carry none) and run the linter; no internal ids (bead, ask, PR numbers, lesson ids) in the rule text, PR body or commits: describe it in words; pr-gate on the final head: paste the REAL table with EVERY printed row once (never hand-edit or omit a row; re-run after the body edit so the body rows are real); CLA and tests boxes ticked; ONE body edit; edit files with the edit tool or python3, never sed -i; before the final push `git diff origin/main --stat` lists only the rule file and its generated copies (this is the rule you are adding: apply it to yourself). Needs the owner's merge click.
