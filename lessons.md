@@ -125,6 +125,11 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Evidence: "studio-guide-examples.e2e.test.mjs has about 16 unrelated lines changed (trailing commas removed in unrelated calls) ... prettier --check fails on the head" (2579-reviewer-r1 finding 3).
 - Proposed rule (Author: all): "Before the final push, `git diff origin/main --stat` lists only files your slice needs. Revert formatter or lockfile churn you did not mean to change."
 
+### L-32 Compare tool versions by exact token, not substring
+- Count: 1 (#2580). Category: correctness (new; no existing category fits).
+- Evidence: "Version check is a substring match: `[[ "$3" == *"$4"* ]]`. Repo 0.63.2 accepts PATH 0.63.26 or 10.63.2x; repo 0.63.26 accepts '0.63.26-beta.1'" (2580-reviewer-r1 finding 1; r2 switched to an exact token match).
+- Proposed rule (Author: tooling): "Compare version strings by equality on the parsed token, never by substring. Test a prefix pair (0.63.2 against 0.63.26) and expect a failure."
+
 ## Ignored rules (already in orchestrated-work.md, broken anyway)
 
 - "Never `git stash`": 9315 "I ran `git stash` by mistake". 1 occurrence.
@@ -162,6 +167,8 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - L-14 PR body claims: #2565 2565-reviewer-r1 finding 8: body says "render-compare was not run" and "AJV was not run"; CI ran render-compare and reviewer ran AJV (nit, no round). 19 occurrences.
 - Mutation check for every new behavior or binding: #2569 (2026-12-11) 2569-reviewer-r1: mutants 010 `all`->`any` and the 011 name-subset branch survive the full suite (vacuous-test, round 2). r2: one mutant (dropping `t == target`) still survives.
 - Mutation check for every new behavior or binding: #2579 (2026-12-12) 2579-reviewer-r1: four mutants survive the 1638-test suite (legacy-key-and-axes collision arm, MANIFEST-010 ignoring `name`, MANIFEST-013 removed from the diagnose list, non-object `name` guard). r2 kills them; one survivor remains (`concept_id_index` branch) (vacuous-test).
+- L-14 PR body claims: #2580 (2026-12-12) 2580-reviewer-r1 finding 3: the table row "WARN: no built CLI in target dir (target not affected)" is not the run's output; the real line names both versions. CLA and tests boxes unticked (low, fixed in r2).
+- Mutation check for every new behavior or binding: #2580 (2026-12-12) 2580-reviewer-r1: pr-gate.sh glue has no test; dropping the no-CLI echo, the `exit 1` and the `cli_missing_result` call all survive (vacuous-test). r2 kills the last two; the built-branch echo still survives.
 
 ## Not worker-caused (route to beads, not lessons)
 
