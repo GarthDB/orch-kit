@@ -121,6 +121,7 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Proposed rule (Author: data writers): "A write whose target resolves to several records fails with an error naming the count. Test a multi-match target; a silent first-match is a bug."
 
 ### L-31 Keep formatter and lockfile churn out of the diff
+- PROMOTED 2026-12-13 (owner click, PR 2595 merged).
 - Count: 2 (#2579, #2582). Category: scope-churn (new; no existing category fits).
 - Evidence: "studio-guide-examples.e2e.test.mjs has about 16 unrelated lines changed (trailing commas removed in unrelated calls) ... prettier --check fails on the head" (2579-reviewer-r1 finding 3). #2582: "pnpm-lock.yaml gains a `deprecated:` line for glob@13.0.6 ... a pnpm install side effect" (2582-reviewer-r1 finding 2).
 - Proposed rule (Author: all): "Before the final push, `git diff origin/main --stat` lists only files your slice needs. Revert formatter or lockfile churn you did not mean to change."
