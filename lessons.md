@@ -101,6 +101,7 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Proposed change (tooling, not a rule): pr-gate puts the worktree's built CLI first on PATH for platform-capture:test, or stops with the version it needs. Until then, the author runs `moon run platform-capture:test` with the repo CLI first.
 
 ### L-27 Reword a normative sentence: re-read every MUST and MUST NOT
+- PROMOTED 2026-12-13 (owner click, PR 2594 merged).
 - Count: 3 (#2565, #2579, #2582). Category: spec-text (new; no existing category fits).
 - Evidence: rules.yaml SPEC-062 assert "MUST ... NOT name `context`": the first clause lost its "MUST" in a major spec release (2565-reviewer-r1 finding 1). #2579 spec/manifest.md said "a reference by uuid (... a recipe pin) still resolves", but recipes pin by name selectors, not uuid (2579-reviewer-r1 finding 5, fixed in r2). #2582 wrote a NORMATIVE MUST that 200 and "200" are one name part for `basis.name`; the engine compares them strictly (manifest_canonical.rs:212-222), so the claim was false (2582-reviewer-r1 finding 1, HIGH; the PR was closed unmerged).
 - Proposed rule (Author: spec text): "After rewording a normative clause in rules.yaml or a spec doc, read each MUST and MUST NOT back against the code and the conformance fixture before pushing."
