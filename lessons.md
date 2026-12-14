@@ -132,6 +132,11 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Evidence: "Version check is a substring match: `[[ "$3" == *"$4"* ]]`. Repo 0.63.2 accepts PATH 0.63.26 or 10.63.2x; repo 0.63.26 accepts '0.63.26-beta.1'" (2580-reviewer-r1 finding 1; r2 switched to an exact token match).
 - Proposed rule (Author: tooling): "Compare version strings by equality on the parsed token, never by substring. Test a prefix pair (0.63.2 against 0.63.26) and expect a failure."
 
+### L-33 A loader must not swap a non-empty source for an empty one silently
+- Count: 1 (#2593). Category: silent-failure.
+- Evidence: "a registry that parses and has the right shape but `values: []` is accepted silently, replacing the embedded vocabulary with nothing (`states` empty adds 541 validate warnings and breaks `behavior test` vectors with no registry warning)" (2593-reviewer-r1 F2; r2 added the empty-values fallback with one warning).
+- Proposed rule (Author: data readers): "A reader that replaces a built-in vocabulary with a file warns and falls back when the file is empty or unreadable. Test an empty file and check that every command reading it shows the warning."
+
 ## Ignored rules (already in orchestrated-work.md, broken anyway)
 
 - "Never `git stash`": 9315 "I ran `git stash` by mistake". 1 occurrence.
@@ -170,6 +175,10 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Mutation check for every new behavior or binding: #2569 (2026-12-11) 2569-reviewer-r1: mutants 010 `all`->`any` and the 011 name-subset branch survive the full suite (vacuous-test, round 2). r2: one mutant (dropping `t == target`) still survives.
 - Mutation check for every new behavior or binding: #2579 (2026-12-12) 2579-reviewer-r1: four mutants survive the 1638-test suite (legacy-key-and-axes collision arm, MANIFEST-010 ignoring `name`, MANIFEST-013 removed from the diagnose list, non-object `name` guard). r2 kills them; one survivor remains (`concept_id_index` branch) (vacuous-test).
 - L-14 PR body claims: #2580 (2026-12-12) 2580-reviewer-r1 finding 3: the table row "WARN: no built CLI in target dir (target not affected)" is not the run's output; the real line names both versions. CLA and tests boxes unticked (low, fixed in r2).
+- Mutation check for every new behavior or binding: #2593 (2026-12-13) 2593-reviewer-r1 F1: the cache-hit `load_dataset_registry` call and the migrated `behavior::run_dir` both survive the whole core suite (fixed in r2). The rule predates the PR; 1 round lost.
+- L-14 PR body claims: #2592 (2026-12-13) 2592-reviewer-r1: body headline "5x" holds for `platform doctor ios` only; `validate ios` is unchanged (1.57 s both), and the pr-gate table still says "PR body scan: skipped: no PR yet". Rule: "Every number ... is pasted from a command run on the final head."
+- L-14 PR body freshness: #2593 (2026-12-13) 2593-reviewer-r2 (5): the body table was written before the final push (freshness WARN, "22 min" moon ci); body needed one more edit. Rule: "Re-check after merging main" and final-head paste.
+- L-14 PR body freshness: #2594 (2026-12-13) merged with pr-gate row "PR body freshness FAIL: table is for 4a0184abb but the head is bd3eb77e1" after a merge of main. Rule: "Re-check after merging main."
 - Mutation check for every new behavior or binding: #2580 (2026-12-12) 2580-reviewer-r1: pr-gate.sh glue has no test; dropping the no-CLI echo, the `exit 1` and the `cli_missing_result` call all survive (vacuous-test). r2 kills the last two; the built-branch echo still survives.
 
 ## Not worker-caused (route to beads, not lessons)
