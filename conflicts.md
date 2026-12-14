@@ -28,3 +28,7 @@ edge plus a bead note naming the branch. When the blocker merges, `bd ready` sur
 
 The retro agent proposes new rows when a review round or a merge of main hit a
 conflict that is not covered here.
+
+## Proposed rows
+
+- G7 rule files | `.ai/rules/orchestrated-work.md` and its generated copies `.cursor/rules/orchestrated-work.mdc`, `.github/instructions/orchestrated-work.instructions.md` | Serialize rule-file PRs. Two rule PRs that each add one bullet to the same section conflict (PR 2595 author: "Merge conflict with the other rule-file PR... keep both bullets"; PR 2594 merged origin/main). Proposed by retro sweep 2026-12-14 from PRs 2594 and 2595.
