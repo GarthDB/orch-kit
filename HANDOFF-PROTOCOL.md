@@ -59,6 +59,8 @@ Before you write it, also:
   `{"orch.role": "orchestrator-retired"}`), so nothing routes to you after the new session
   labels itself.
 
+Bead metadata (`orch.profile`, `orch.variant`, `orch.host`, `orch.reviewer`, `orch.brief`, `orch.note`) carries each planned bead's run recommendation across sessions (SESSION-START.md, "Grooming and planning"). The outgoing session makes sure every bead it groomed has it set, and does not copy it into handoff.md.
+
 ## Archiving the old session (read before you archive anything)
 
 Every orchestrator session lives in the SAME Paseo workspace ("Orchestrator", the repo checkout),

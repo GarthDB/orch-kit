@@ -33,6 +33,10 @@ round=r${ROUND}
 labels=$(printf '{"role":"worker","orch.role":"%s","orch.kind":"%s","orch.slug":"%s","orch.round":"%s","orch.pr":"%s","orch.bead":"%s"}' \
   "$role" "$variant" "$slug" "$ROUND" "${pr:-}" "${BEAD:-}")
 echo "labels: $labels" >&2
+# Bead run recommendation (orch.* metadata), if the bead has one: informational, set by grooming.
+if [ -n "${BEAD:-}" ] && command -v bd >/dev/null 2>&1; then
+  (cd ~/repos/spectrum-design-data 2>/dev/null && bd show "spectrum-design-data-$BEAD" --json 2>/dev/null | python3 -c 'import json,sys; d=json.load(sys.stdin); d=d[0] if isinstance(d,list) else d; m={k:v for k,v in (d.get("metadata") or {}).items() if k.startswith("orch.")}; print("bead metadata:", m) if m else None' >&2) || true
+fi
 
 # Machine-readable questions: extract-questions.mjs turns this block into ask payloads.
 read -r -d '' questions_spec <<'Q' || true

@@ -36,6 +36,28 @@ Do these in order at the start of every session, before spawning anyone.
 6. Count running authors per host (`paseo ls -g` and the same with `--host`), then fill to
    capacity from `bd ready` (next section), checking each start against `conflicts.md`.
 
+## Grooming and planning: model metadata on every planned bead (2026-12-14)
+
+When you groom or plan a bead (writing its slices, a task file, or choosing the next start), set its
+run recommendation as bead metadata, so a handoff or a fresh session does not lose it:
+
+    bd update <id> --set-metadata orch.variant=sdk|data|quick-fix \
+      --set-metadata orch.host=grenda|local \
+      --set-metadata orch.profile=sonnet|haiku|opus-plan \
+      --set-metadata orch.reviewer=sonnet|haiku \
+      [--set-metadata orch.brief=tasks/<slug>.md] [--set-metadata orch.note="..."]
+
+- Defaults: engine, spec and anything judged: `sonnet` author and `sonnet` reviewer. Mechanical work
+  (data regeneration, file moves, one-line fix rounds, tooling-only config): `haiku`. Haiku reviewer
+  is a trial for data-only and tooling-only PRs; engine and spec PRs keep a Sonnet reviewer.
+- `opus-plan` only for memos the owner asked for. Spikes are `sonnet`, read-only.
+- Find work by recommendation: `bd list --metadata-field orch.profile=haiku`, or
+  `bd list --has-metadata-key orch.profile --status open`.
+- Use `--append-notes`, never `--notes` (it replaces the existing notes).
+- When you start the author, read the metadata first (`bd show <id> --json`) and use it for the
+  profile, host and variant; change it on the bead if you override it, with a reason in `orch.note`.
+- Jira sync: not verified whether metadata reaches Jira; do not rely on it there.
+
 ## Fill to capacity (standing rule, 2026-11-28)
 
 Keep every author slot busy: up to 4 authors on Grenda and 3 on the MacBook (see
