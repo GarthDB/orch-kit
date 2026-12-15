@@ -137,6 +137,21 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Evidence: "a registry that parses and has the right shape but `values: []` is accepted silently, replacing the embedded vocabulary with nothing (`states` empty adds 541 validate warnings and breaks `behavior test` vectors with no registry warning)" (2593-reviewer-r1 F2; r2 added the empty-values fallback with one warning).
 - Proposed rule (Author: data readers): "A reader that replaces a built-in vocabulary with a file warns and falls back when the file is empty or unreadable. Test an empty file and check that every command reading it shows the warning."
 
+### L-34 A destructive --out must refuse the source dataset
+- Count: 1 (#2605). Category: data-loss (new; no existing category fits).
+- Evidence: "`apply --out <the source dataset> --force` (by reading, not run): the dirs are deleted after load, then fields/ and registry/ are copied from a source that no longer exists" (2605-reviewer-r1, Low 2). Fixed in r2: "all refused before deletion with 'unsafe --out ... overlaps the dataset'" for the root, a child, the parent, a `..` path and a symlink (2605-reviewer-r2).
+- Proposed rule (Author: commands that delete or overwrite a directory): "A command that deletes or overwrites its output dir refuses an output that is, contains, or sits inside its source, after resolving symlinks. Test each overlap form."
+
+### L-35 Run mutants in a real copy, never through a symlink
+- Count: 1 (#2605). Category: env-friction.
+- Evidence: "My first mutant run used a scratch tree whose `packages/` was a symlink to the real worktree, so the author's own failure repeated: the mutated apply overwrote tracked files under packages/design-data in the PR worktree (336 files)" (2605-reviewer-r2). The author's earlier failure is named there but its report is not on disk.
+- Proposed rule (Reviewer and author): "Mutation runs use a copy of each data dir, never a symlink into the worktree. Check `git status` in the worktree after every mutant."
+
+### L-36 Bump the cache schema when a cached table's shape changes
+- Count: 1 (#2606). Category: correctness (new; no existing category fits).
+- Evidence: "No CACHE_SCHEMA_VERSION bump is not safe ... Reproduced: base CLI builds the cache ... then the head CLI reads that cache ... and reports every mode set with no modes" (2606-reviewer-r1, finding 1, should-fix). r2 bumped to 5 (2606-reviewer-r2).
+- Proposed rule (Author: cache and index writers): "A change to what a cache stores bumps the cache schema version, even when the source format is unchanged. Test an old-binary cache read by the new binary."
+
 ## Ignored rules (already in orchestrated-work.md, broken anyway)
 
 - "Never `git stash`": 9315 "I ran `git stash` by mistake". 1 occurrence.
@@ -180,6 +195,10 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - L-14 PR body freshness: #2593 (2026-12-13) 2593-reviewer-r2 (5): the body table was written before the final push (freshness WARN, "22 min" moon ci); body needed one more edit. Rule: "Re-check after merging main" and final-head paste.
 - L-14 PR body freshness: #2594 (2026-12-13) merged with pr-gate row "PR body freshness FAIL: table is for 4a0184abb but the head is bd3eb77e1" after a merge of main. Rule: "Re-check after merging main."
 - Mutation check for every new behavior or binding: #2580 (2026-12-12) 2580-reviewer-r1: pr-gate.sh glue has no test; dropping the no-CLI echo, the `exit 1` and the `cli_missing_result` call all survive (vacuous-test). r2 kills the last two; the built-branch echo still survives.
+
+- Mutation check for every new behavior or binding (rule since #2205): #2604 (2026-12-14) 2604-reviewer-r1: surviving mutants on TokenIndex::build, facet_counts and specificity::refinements (vacuous-test; fixed in r2). #2605 (2026-12-14) 2605-reviewer-r1: `write_registry` skip filter and `--force` cleanup mutants survive (vacuous-test; fixed in r2). Both are in the same PR family as the rule's earlier hits.
+- L-14 PR body claims (4 more, 2026-12-14): #2604 r1 body lacked the `### pr-gate <sha>` heading (freshness WARN); #2605 r1 body still said "skipped (no PR yet)" after the rows passed; #2606 r1 body pr-gate ran before the PR existed; #2607 r1 body rows stale ("skipped: no PR yet" now PASS, CLI row differs). Each fixed without a new round or with the body-only fix in r2.
+- "Re-read every MUST against the code after rewording spec text" (L-27 rule, commit 3962a100e 2026-12-13, before PR 2607 opened 2026-12-14): #2607 2607-reviewer-r1 finding 1 (MEDIUM): manifest.md says an applied facet term reaches "the behavior rules and `behavior test`", but `run_behavior_test` and `validate-dataset --platform` read foundation registries only; the author did not check the CLI path. Cost round 2 (CHANGES;APPROVE). 1 occurrence since promotion.
 
 ## Not worker-caused (route to beads, not lessons)
 
