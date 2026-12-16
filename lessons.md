@@ -96,8 +96,8 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Proposed rule (Author: tool output changes): "When a tool or view gains a field, grep every consumer of that output (for example design-data-skill lookup.mjs) and regenerate checked-in snapshots built from it, in the same PR."
 
 ### L-26 pr-gate must run the repo-built design-data CLI
-- Count: 2 (#2563, #2564). Category: env-friction.
-- Evidence: "pr-gate warned 'no built CLI in target dir', PATH had design-data 0.63.16 and the test needs 0.63.21+" (2563-reviewer-r1); "pr-gate had no built design-data CLI on PATH ... platform-capture:test FAIL, moon ci FAIL" (2564-reviewer-r1). Both were env, not PR-caused.
+- Count: 3 (#2563, #2564, #2614). Category: env-friction.
+- Evidence: "pr-gate warned 'no built CLI in target dir', PATH had design-data 0.63.16 and the test needs 0.63.21+" (2563-reviewer-r1); "pr-gate had no built design-data CLI on PATH ... platform-capture:test FAIL, moon ci FAIL" (2564-reviewer-r1); "pr-gate on my run used a stale CLI (`/opt/homebrew/bin` 0.63.16, because the target dir was empty), so `root:test-swc-manifest-tokens` failed with ENOENT" (2614-reviewer-r1). All were env, not PR-caused.
 - Proposed change (tooling, not a rule): pr-gate puts the worktree's built CLI first on PATH for platform-capture:test, or stops with the version it needs. Until then, the author runs `moon run platform-capture:test` with the repo CLI first.
 
 ### L-27 Reword a normative sentence: re-read every MUST and MUST NOT
