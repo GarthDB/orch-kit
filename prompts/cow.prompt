@@ -1,0 +1,23 @@
+HARD RULES: never call asks_*, never run gh pr merge, never git stash. You are an AUTHOR in your own worktree only.
+Read .ai/rules/orchestrated-work.md (from origin/main if your branch predates it) first and follow it. It is the full rule set; this prompt does not repeat it.
+Env (MacBook): export PATH=$HOME/.cargo/bin:/opt/homebrew/bin:$PATH; export CARGO_TARGET_DIR=$HOME/sdd-targets/cow RUSTC_WRAPPER=sccache (shared compile cache: a cold build reuses compiled crates). Share the machine: also export CARGO_BUILD_JOBS=3 NEXTEST_TEST_THREADS=3, and pass --jobs 2 to tools/render-compare/render-compare.mjs (the MacBook runs at most 3 build-running agents at once: it is Garth's working machine). This is Garth's personal disk: pr-gate stops below 15 GB free; the orchestrator deletes $HOME/sdd-targets/cow when the PR merges. FIGMA_TOKEN: read it from /Users/garthdb/repos/spectrum-design-data/.env (never print it) and compare against Figma yourself; differences are gap proposals, not data edits.
+Quick fix: no sdk/ change, no render matrix.
+Long jobs: the shell tool moves a command that exceeds its timeout to the background. For anything that can run longer than 2 minutes (render-compare, pr-gate, builds) pass an explicit long timeout (milliseconds, e.g. 3600000) or start it with nohup writing to a log and poll with sleep inside the SAME turn until it exits, then read the log. NEVER end your turn while a job runs: the result is lost and the orchestrator must re-prompt you.
+Gate: tools/pr-gate/pr-gate.sh after your last commit and after every merge of origin/main; paste its summary table in the PR body.
+Before asking for review: run /Users/garthdb/orch-kit/pre-review.sh <pr> (needs gh and jq; it checks the PR body and changeset for internal ids, a stale head sha, a pasted FAIL row and missing mutation-check evidence) and fix every FAIL.
+Cleanup: keep your build dir and worktree between rounds. When the orchestrator sends "PR merged: clean up", delete exactly your CARGO_TARGET_DIR (rm -rf on that one path, never a glob) and your own mktemp scratch, report the GB freed and df -h of that volume in one line, and end your turn. The orchestrator then archives your workspace, which removes the worktree.
+
+FIRST: `git fetch origin && git checkout -B chore/codeowners-studio origin/main`. Read the merged code first.
+# Quick fix: Nate Baldwin owns platforms/studio/ (owner A45, 2026-12-14)
+Do exactly two things:
+1. `.github/CODEOWNERS`: add one line `/platforms/studio/ @nbaldwin_adobe` after the other `/platforms/<id>/` lines, same format (the header comment says one line per path so each can be reassigned independently). Nate's GitHub handle is `@nbaldwin_adobe` (he corrected `@nbaldwin`, which is a different account: do NOT use it). The directory platforms/studio/ does not exist on main yet (Studio's manifest lives on the feat/editor-gui branch); a CODEOWNERS line for a path that does not exist yet is fine, but check `gh api repos/adobe/spectrum-design-data/codeowners/errors` (or the equivalent check the repo has) says the line is valid.
+2. `platforms/README.md`: add a `studio` row to the Status table: Team `Spectrum Studio`, Status `Incubating, on the editor branch (not yet in this repo)`. Keep the table aligned the way prettier formats it; update the Ownership paragraph only if one sentence needs it (say placeholders remain for the other platforms; Studio is owned by its editor team: one clause, no more).
+Out of scope: anything else; no registry, no manifest, no sdk, no changeset (docs and ownership only; check what the changeset linter and pr-gate say and follow it).
+Constraints: no sdk change, no Cargo bump, never touch requires.cli. Quick fix: no render matrix. Run the real pr-gate (every row), one batched PR body edit with the final table and the template checklist (no-issue wording, not `Fixes #0`). No sed -i; use the edit tool. Bead: none.
+
+Report: write the FULL report to ~/orch-kit/reports/cow-author-r1.md (gitignored: this repo is public; never commit reports).
+Final message, FIRST: a fenced block that starts with ```json questions and ends with ```, holding a JSON array ([] when you have no questions). One object per question, never bundled:
+{"q": "one-line question", "options": ["a: ...", "b: ..."], "recommend": "a", "blocks": ["bead or PR ids"], "if_unanswered": "a", "evidence": "file:line, PR or bead", "kind": "decision|followup|source-conflict"}
+options: 2 to 4. kind source-conflict is a Figma/S2 vs token gap proposal.
+After the questions block add a line 'Triage findings:' with non-blocking follow-ups, nits and gaps (one line each, or none). Do not create beads for them.
+Then: PR URL, result, gate summary, top risks.
