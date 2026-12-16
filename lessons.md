@@ -229,3 +229,4 @@ under Ignored rules.
 - L-12 Point `$ref` at the token uuid of its own scale or state: PR #2254, merged 2026-11-28.
 - L-15 Each new runner assertion or validation branch needs a failing fixture or tmp-suite test: PR #2403, merged 2026-12-04.
 - L-21 Schema, spec text and runner agree on each new contract field; run validate-behaviors.js: PR 2549 (open, owner click), approved A6 2026-12-10.
+- "Delete exactly your own paths, never a glob": fsfr author (2026-12-16, PR 2632 clean-up) ran a delete by extension (*.log *.sh *.py *.mjs *.md) directly in the shared /Volumes/FERRIS-DATA/t/ and did not list what it removed. Other agents use subfolders t/<slug>, so likely no loss; 1 occurrence.
