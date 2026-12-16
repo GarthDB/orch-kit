@@ -152,6 +152,11 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Evidence: "No CACHE_SCHEMA_VERSION bump is not safe ... Reproduced: base CLI builds the cache ... then the head CLI reads that cache ... and reports every mode set with no modes" (2606-reviewer-r1, finding 1, should-fix). r2 bumped to 5 (2606-reviewer-r2).
 - Proposed rule (Author: cache and index writers): "A change to what a cache stores bumps the cache schema version, even when the source format is unchanged. Test an old-binary cache read by the new binary."
 
+### L-37 Rename many entries in two phases, and refuse reserved target keys
+- Count: 1 (#2621). Category: engine-gap.
+- Evidence: "`IdentitySide::rename_mode_set` is applied one entry at a time over a HashMap ... swap [A->bb, B->aa]: identity ends `bb -> B's id` and `aa` has none" and "renaming platform set `aa` to `property` rewrites a token ... token data destroyed" (2621-reviewer-r1, CHANGES). Fixed in r2 (two-phase, MANIFEST-013).
+- Proposed rule (Author: engine renames): "A rename over several entries applies in two phases (remove all old keys, then insert all new), with a test for a swap and a chain. A new name must not be a reserved or existing key of the name object; refuse it with a rule ID and never overwrite."
+
 ## Ignored rules (already in orchestrated-work.md, broken anyway)
 
 - "Never `git stash`": 9315 "I ran `git stash` by mistake". 1 occurrence.
