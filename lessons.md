@@ -102,8 +102,8 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 
 ### L-27 Reword a normative sentence: re-read every MUST and MUST NOT
 - PROMOTED 2026-12-13 (owner click, PR 2594 merged).
-- Count: 3 (#2565, #2579, #2582). Category: spec-text (new; no existing category fits).
-- Evidence: rules.yaml SPEC-062 assert "MUST ... NOT name `context`": the first clause lost its "MUST" in a major spec release (2565-reviewer-r1 finding 1). #2579 spec/manifest.md said "a reference by uuid (... a recipe pin) still resolves", but recipes pin by name selectors, not uuid (2579-reviewer-r1 finding 5, fixed in r2). #2582 wrote a NORMATIVE MUST that 200 and "200" are one name part for `basis.name`; the engine compares them strictly (manifest_canonical.rs:212-222), so the claim was false (2582-reviewer-r1 finding 1, HIGH; the PR was closed unmerged).
+- Count: 4 (#2565, #2579, #2582, #2620). Category: spec-text (new; no existing category fits).
+- Evidence: rules.yaml SPEC-062 assert "MUST ... NOT name `context`": the first clause lost its "MUST" in a major spec release (2565-reviewer-r1 finding 1). #2579 spec/manifest.md said "a reference by uuid (... a recipe pin) still resolves", but recipes pin by name selectors, not uuid (2579-reviewer-r1 finding 5, fixed in r2). #2582 wrote a NORMATIVE MUST that 200 and "200" are one name part for `basis.name`; the engine compares them strictly (manifest_canonical.rs:212-222), so the claim was false (2582-reviewer-r1 finding 1, HIGH; the PR was closed unmerged). #2620 r1 finding 4: manifest.md said a recipe matches by uuid, but recipes have no uuid and follow the component name (2620-reviewer-r1 finding 4, nit); its swap_name MUST named only component-bearing fields while the code replaces any string equal to the name (2620-reviewer-r1 finding 3).
 - Proposed rule (Author: spec text): "After rewording a normative clause in rules.yaml or a spec doc, read each MUST and MUST NOT back against the code and the conformance fixture before pushing."
 
 ### L-29 A new validation rule needs a valid layered case
