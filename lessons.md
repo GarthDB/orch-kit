@@ -157,6 +157,11 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Evidence: "`IdentitySide::rename_mode_set` is applied one entry at a time over a HashMap ... swap [A->bb, B->aa]: identity ends `bb -> B's id` and `aa` has none" and "renaming platform set `aa` to `property` rewrites a token ... token data destroyed" (2621-reviewer-r1, CHANGES). Fixed in r2 (two-phase, MANIFEST-013).
 - Proposed rule (Author: engine renames): "A rename over several entries applies in two phases (remove all old keys, then insert all new), with a test for a swap and a chain. A new name must not be a reserved or existing key of the name object; refuse it with a rule ID and never overwrite."
 
+### L-38 Compare a rerun's target copy without the operation's own bookkeeping
+- Count: 1 (#2627). Category: engine-gap.
+- Evidence: "rerunning an interrupted token move with any different `--version`, `--proposal` path or `--date` ... is BLOCKED as 'already holds a token with different content (MANIFEST-009)'" (2627-reviewer-r1 finding 2). r2 fixed it: the copy is compared minus its own move entries, and the rerun completes.
+- Proposed rule (Engine changes): "A multi-file operation that is rerun after an interrupt must compare the target copy with its own bookkeeping entries removed, so new flags can finish it. Test the rerun with different flags."
+
 ## Ignored rules (already in orchestrated-work.md, broken anyway)
 
 - "Never `git stash`": 9315 "I ran `git stash` by mistake". 1 occurrence.
@@ -208,6 +213,8 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - L-27 spec text (rule commit 3962a100e, 2026-12-13): #2626 (merged 2026-12-16) 2626-reviewer-r1 finding 1 (medium): manifest.md says "SPEC-137 reports a value of the wrong type" for manifest values, but validate-manifest, validate --platform and query never run it. Overstated until #2625 landed. 1 round lost.
 - "Mutation check for every new behavior or binding" (rule since #2205, 2026-11-26): #2626 2626-reviewer-r1 finding 5: the scaleIndex fallback branch survives (M3, dead code with the embedded registry). Fixed r2 with a test.
 - CLI bump (conflicts.md G5, check `git ls-remote --tags origin 'design-data-cli@*'`): #2626 2626-reviewer-r1 (finding 9) approved "no CLI bump" on the author's "0.64.2 untagged" claim without checking the tags. r2 found design-data-cli@0.64.2 tagged and required the 0.64.3 bump. 1 round lost.
+- "Mutation check for every new behavior or binding" (rule since #2205, 2026-11-26): #2627 2627-reviewer-r1 finding 1 (should-fix): mutants 12 (source still points at the record), 13 (scope.component check) and 14 (default version taken from the source) all survive. Fixed r2 with tests.
+- L-27 spec text (rule commit 3962a100e, 2026-12-13): #2627 2627-reviewer-r1 finding 3 (minor): artifact-moves.md says MANIFEST-009 is info when copies are equal and error when they differ; for a token the interrupted state is the error case. Fixed r2.
 
 ## Not worker-caused (route to beads, not lessons)
 
