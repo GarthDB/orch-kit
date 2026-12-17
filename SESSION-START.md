@@ -89,11 +89,12 @@ longer prompt.
   JSON as `labels` to create_agent. It keeps `role=worker` (the Asks fork gives those agents
   no asks MCP) and adds `orch.role`, `orch.kind`, `orch.slug`, `orch.round`, `orch.pr` and
   `orch.bead`. When a PR number is known, update_agent the author's `orch.pr`.
-- Claim the bead as part of starting the author, in the same step as create_agent (2026-12-16):
-  `bd update <id> --claim` and `bd update <id> --append-notes "Author <agent id> (<host>, <workspace>, branch <b>) started <date>"`.
-  Beads that are not on this host (Grenda briefs say "Bead: none") are claimed here by the orchestrator.
-  On merge, `bd close <id>`; if an author is abandoned, `bd update <id> --status open`. Check with
-  `bd list --status in_progress` at every wake: each row must have a running or idle author.
+- Start every author with `~/orch-kit/start-author.sh <bead> <local|grenda> <branch> <prompt-file> "<title>" [haiku|sonnet]`
+  (2026-12-16): it refuses a closed bead, claims it (`bd update --claim`), starts the Worker author in a new
+  worktree off origin/main with labels (role=worker, orch.role=author, orch.bead), appends the agent id to the
+  bead notes, and reopens the bead if the agent fails to start. Do not start authors by hand. It prints the agent id.
+  CLI-started agents send no finish notice: check them at every wake. On merge `bd close <id>`; if an author is
+  abandoned, `bd update <id> --status open`. Each row of `bd list --status in_progress` needs a running or idle author.
 - To find a PR's agents later: `paseo ls -g -a --label orch.pr=<n> -q`. The CLI filters
   labels; the MCP list_agents does not.
 
