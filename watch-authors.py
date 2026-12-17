@@ -34,6 +34,28 @@ def agents(host):
     if rc: log(f"WARN paseo ls failed ({'grenda' if host else 'local'}): {err.strip()[:120]}"); return None
     return json.loads(out)
 
+STATE = f"{HOME}/orch-kit/reports/watch-authors.notified"
+
+def notify_finished(everything):
+    """One short message per finished reviewer to the orchestrator (label orch.role=orchestrator).
+    Reviewers started by this script send no finish notice themselves; without this, finished
+    reviews sit unread until the next wake. One message = one model turn, only when a review ends."""
+    if not APPLY: return
+    done = set(open(STATE).read().split()) if os.path.exists(STATE) else set()
+    orch = [a for a in everything if a.get("labels", {}).get("orch.role") == "orchestrator" and a.get("status") in ("running", "idle")]
+    for a in everything:
+        l = a.get("labels", {})
+        if l.get("orch.role") != "reviewer" or a.get("status") != "idle" or a["id"] in done: continue
+        if "watch-authors" not in (a.get("name", "") + l.get("orch.src", "")): continue
+        n = l.get("orch.pr")
+        report = f"{HOME}/orch-kit/reports/{n}-reviewer-r1.md"
+        if not os.path.exists(report): continue
+        verdict = next((x.strip() for x in open(report) if "VERDICT" in x), "VERDICT: see report")[:80]
+        if orch:
+            sh(["paseo", "send", orch[0]["id"], "--no-wait", f"[watch-authors] review of PR {n} finished: {verdict}. Report {report}. Act on it: archive the reviewer workspace, send the author the findings or file the merge ask."])
+            log(f"notified orchestrator: PR {n} {verdict}")
+        with open(STATE, "a") as f: f.write(a["id"] + "\n")
+
 def main():
     if datetime.datetime.now() >= STOP:
         log("expired (credit break after 2026-12-18 18:00); nothing done"); return
@@ -87,10 +109,11 @@ Report: write the FULL report to {report}. Final message: first line `VERDICT: A
         rc, out, err = sh(["paseo", "run", "--no-wait", "-q", "--title", title, "--provider", SONNET, "--mode", "worker",
                            "--new-workspace", "worktree", "--worktree-mode", "checkout-pr", "--pr-number", n, "--cwd", REPO,
                            "--label", "role=worker", "--label", "orch.role=reviewer", "--label", f"orch.pr={n}",
-                           "--label", "orch.round=1", "--label", f"orch.bead={bead}", prompt], timeout=300)
+                           "--label", "orch.round=1", "--label", "orch.src=watch-authors", "--label", f"orch.bead={bead}", prompt], timeout=300)
         if rc: log(f"ERROR starting reviewer for PR {n}: {err.strip()[:200]}")
         else:
             log(f"started reviewer {out.strip()[:40]} for PR {n} (author {a['id'][:8]})"); reviewed.add(n); started += 1
+    notify_finished(everything)
     if not started and not APPLY: log("dry run done")
 
 if __name__ == "__main__":
