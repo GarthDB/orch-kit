@@ -95,6 +95,7 @@ longer prompt.
   bead notes, and reopens the bead if the agent fails to start. Do not start authors by hand. It prints the agent id.
   CLI-started agents send no finish notice: check them at every wake. On merge `bd close <id>`; if an author is
   abandoned, `bd update <id> --status open`. Each row of `bd list --status in_progress` needs a running or idle author.
+- `watch-authors.py` (launchd com.garthdb.orch-watch-authors, every 10 min, no model; expires itself 2026-12-18 18:00) starts a Sonnet round-1 reviewer for every idle author whose open PR has never had one, and logs to reports/watch-authors.log. Read the log at each wake; it never messages you. Round 2+ and hand-tuned engine focus stay manual. Test: `python3 watch-authors.py --ignore-reviewed` (dry run).
 - To find a PR's agents later: `paseo ls -g -a --label orch.pr=<n> -q`. The CLI filters
   labels; the MCP list_agents does not.
 
