@@ -215,6 +215,7 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - CLI bump (conflicts.md G5, check `git ls-remote --tags origin 'design-data-cli@*'`): #2626 2626-reviewer-r1 (finding 9) approved "no CLI bump" on the author's "0.64.2 untagged" claim without checking the tags. r2 found design-data-cli@0.64.2 tagged and required the 0.64.3 bump. 1 round lost.
 - "Mutation check for every new behavior or binding" (rule since #2205, 2026-11-26): #2627 2627-reviewer-r1 finding 1 (should-fix): mutants 12 (source still points at the record), 13 (scope.component check) and 14 (default version taken from the source) all survive. Fixed r2 with tests.
 - "Mutation check for every new behavior or binding" (rule since #2205, 2026-11-26): #2647 2647-reviewer-r1 finding 1 (should-fix): mutants M7 (replacedBy as array) and M8 (empty-string deprecatedIn filter) survive. Author timeline unreadable, so the round fix is unverified.
+- "Mutation check for every new behavior or binding" (rule since #2205, 2026-11-26): #2649 2649-reviewer-r1 finding 2 (should-fix): alias loop, ctx.insert and seen guard mutants all survive the 8 tests. Author timeline unreadable.
 - L-27 spec text (rule commit 3962a100e, 2026-12-13): #2627 2627-reviewer-r1 finding 3 (minor): artifact-moves.md says MANIFEST-009 is info when copies are equal and error when they differ; for a token the interrupted state is the error case. Fixed r2.
 
 ## Not worker-caused (route to beads, not lessons)
@@ -223,6 +224,11 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Changelog growth overflowing figma-spec-plugin payload (PR 2234).
 - Load-sensitive timeouts: design-data-mcp AVA, design-data-glue, wasm-visual latency.
 - Release PR #2200 failed CI 4 times for these.
+
+### L-39 A CLI-visible default change needs a changeset in the same PR
+- Count: 1 (#2649). Category: pr-body-or-changeset. Rule check: not confirmed in orchestrated-work.md; reviewer r1 cited AGENTS.md ("pnpm changeset").
+- Evidence: "`git diff origin/main --name-only -- .changeset` is empty; the PR changes CLI-visible default output (breaking, per its own body)" (2649-reviewer-r1, CHANGES).
+- Proposed rule (Author: changeset): "A change to default CLI output or flags gets a changeset in the same PR, naming the new default and the flag that restores the old output."
 
 ## Promoted
 
