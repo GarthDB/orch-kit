@@ -1,7 +1,7 @@
 #!/bin/sh
 # Daily Copilot plan usage: drive the interactive CLI in tmux, run /usage, parse the Plan line.
 # No token handling. A run costs a few AI credits (the CLI session start), so keep it to 2 a day.
-export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+export PATH="$HOME/.proto/shims:$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 dir=$(cd "$(dirname "$0")/.." && pwd)
 csv="$dir/usage.csv"
 s=usage-report-$$
@@ -18,3 +18,4 @@ prev=$(tail -1 "$csv" | cut -d, -f3)
 echo "$(date +%F),$(date +%H:%M),$used,$cap" >> "$csv"
 delta=""; case "$prev" in ''|used) ;; *) delta=" (+$((used - prev)) since last)";; esac
 echo "Copilot plan: $used / $cap AIC$delta"
+node "$dir/pace.mjs" --oneline 2>/dev/null

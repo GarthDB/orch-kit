@@ -1,0 +1,2 @@
+# Zero-allowance days for pace.mjs: one date or a..b range per line (YYYY-MM-DD).
+# Example: 2026-12-24..2027-01-02
