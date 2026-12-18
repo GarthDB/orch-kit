@@ -91,7 +91,7 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - Proposed rule (Author: tooling/engine changes): "When a change alters what a tool reports (a section no longer neutral, a new FAIL), run that tool's own selftest (for example tools/render-compare/selftest.sh) and update its expectations in the same PR."
 
 ### L-25 Adding a field to a shared tool output: grep its consumers and regenerate snapshots
-- Count: 1 (#2546). Category: precedent-not-copied (consumer not updated).
+- Count: 2 (#2546, #2651). #2651: a changed CLI default (#2649, `query` compact) missed a caller in tools/platform-usage/report.mjs; reviewer r1 CHANGES, the PR title said "every caller". Category: precedent-not-copied (consumer not updated).
 - Evidence: "adding `attribute` to `statesView` rows breaks `lookup.mjs` (treats it as a state) and leaves the checked-in skill snapshot failing snapshot.test.js" (2546-reviewer-n-r1, CHANGES; cost round 2). Claude r1 APPROVED.
 - Proposed rule (Author: tool output changes): "When a tool or view gains a field, grep every consumer of that output (for example design-data-skill lookup.mjs) and regenerate checked-in snapshots built from it, in the same PR."
 
@@ -214,6 +214,7 @@ Seeded 2026-11-28 from session 10 (orchestrator answers and 14 author timelines)
 - "Mutation check for every new behavior or binding" (rule since #2205, 2026-11-26): #2626 2626-reviewer-r1 finding 5: the scaleIndex fallback branch survives (M3, dead code with the embedded registry). Fixed r2 with a test.
 - CLI bump (conflicts.md G5, check `git ls-remote --tags origin 'design-data-cli@*'`): #2626 2626-reviewer-r1 (finding 9) approved "no CLI bump" on the author's "0.64.2 untagged" claim without checking the tags. r2 found design-data-cli@0.64.2 tagged and required the 0.64.3 bump. 1 round lost.
 - "Mutation check for every new behavior or binding" (rule since #2205, 2026-11-26): #2627 2627-reviewer-r1 finding 1 (should-fix): mutants 12 (source still points at the record), 13 (scope.component check) and 14 (default version taken from the source) all survive. Fixed r2 with tests.
+- "Mutation check for every new behavior or binding" (rule since #2205, 2026-11-26): #2647 2647-reviewer-r1 finding 1 (should-fix): mutants M7 (replacedBy as array) and M8 (empty-string deprecatedIn filter) survive. Author timeline unreadable, so the round fix is unverified.
 - L-27 spec text (rule commit 3962a100e, 2026-12-13): #2627 2627-reviewer-r1 finding 3 (minor): artifact-moves.md says MANIFEST-009 is info when copies are equal and error when they differ; for a token the interrupted state is the error case. Fixed r2.
 
 ## Not worker-caused (route to beads, not lessons)
